@@ -6,7 +6,7 @@ import { Moon, Sun } from "lucide-react";
 const STORAGE_KEY = "incepture-ui-theme";
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -18,8 +18,7 @@ export function ThemeToggle() {
       }
     })();
 
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = stored === "dark" || (!stored && prefersDark);
+    const isDark = stored !== "light";
 
     if (stored === "light" || stored === "dark") {
       document.documentElement.setAttribute("data-theme", stored);

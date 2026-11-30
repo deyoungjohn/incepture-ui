@@ -1,7 +1,36 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
+
+  /* AMOLED Jet-Black default: #000000 ground so OLED pixels stay completely off */
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-elevated: #111111;
+  --header-bg: rgb(0 0 0 / 0.86);
+
+  --ink: #f4f0ea;
+  --ink-secondary: #a8a096;
+  --ink-muted: #787169;
+
+  --accent: #ef8a5b;
+  --accent-soft: rgb(239 138 91 / 0.16);
+
+  --line: rgb(255 255 255 / 0.11);
+  --line-strong: rgb(255 255 255 / 0.24);
+
+  --btn-bg: #f4f0ea;
+  --btn-ink: #000000;
+  --btn-bg-hover: #ffffff;
+
+  --code-bg: #080808;
+  --code-ink: #ece7df;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 
   --bg: #f5f2eb;
   --surface: #ece7dc;
@@ -22,62 +51,8 @@
   --btn-ink: #f5f2eb;
   --btn-bg-hover: #2c2925;
 
-  --code-bg: #181715;
+  --code-bg: #141413;
   --code-ink: #ece7df;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg: #11100f;
-  --surface: #1a1816;
-  --surface-elevated: #211e1c;
-  --header-bg: rgb(17 16 15 / 0.85);
-
-  --ink: #f3eee7;
-  --ink-secondary: #aba297;
-  --ink-muted: #7d756c;
-
-  --accent: #ef8a5b;
-  --accent-soft: rgb(239 138 91 / 0.15);
-
-  --line: rgb(243 238 231 / 0.11);
-  --line-strong: rgb(243 238 231 / 0.24);
-
-  --btn-bg: #f3eee7;
-  --btn-ink: #11100f;
-  --btn-bg-hover: #ffffff;
-
-  --code-bg: #0b0a09;
-  --code-ink: #ece7df;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-
-    --bg: #11100f;
-    --surface: #1a1816;
-    --surface-elevated: #211e1c;
-    --header-bg: rgb(17 16 15 / 0.85);
-
-    --ink: #f3eee7;
-    --ink-secondary: #aba297;
-    --ink-muted: #7d756c;
-
-    --accent: #ef8a5b;
-    --accent-soft: rgb(239 138 91 / 0.15);
-
-    --line: rgb(243 238 231 / 0.11);
-    --line-strong: rgb(243 238 231 / 0.24);
-
-    --btn-bg: #f3eee7;
-    --btn-ink: #11100f;
-    --btn-bg-hover: #ffffff;
-
-    --code-bg: #0b0a09;
-    --code-ink: #ece7df;
-  }
 }
 
 @theme inline {
@@ -109,5 +84,5 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #faf8f3;
+  color: #000000;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { PrismPillars } from "@/registry/prism-pillars";
 import { HeroSplit } from "@/registry/hero-split";
 import { NavbarCommand } from "@/registry/navbar-command";
 import { PricingTiers } from "@/registry/pricing-tiers";
@@ -11,6 +12,8 @@ import { WaitlistAction } from "@/registry/waitlist-action";
 
 export function RegistryPreview({ slug }: { slug: string }) {
   switch (slug) {
+    case "prism-pillars":
+      return <PrismPillars />;
     case "hero-split":
       return <HeroSplit />;
     case "navbar-command":
