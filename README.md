@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ui.incepture.dev
 
-## Getting Started
+Reusable React + Tailwind CSS v4 page sections, UI components, and full-stack Next.js server blocks built for rapid shipping and hackathons.
 
-First, run the development server:
+## Quick Import
+
+Import any block directly into a Next.js + Tailwind project via the shadcn CLI:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx shadcn@latest add https://ui.incepture.dev/r/hero-split.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Browse all available registry entries at [`/r/registry.json`](https://ui.incepture.dev/r/registry.json).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local Development
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+- `src/registry/` — Self-contained React + Tailwind reusable components and sections.
+- `src/app/api/demo/` — Real Next.js Route Handlers backing full-stack blocks (streaming chat, waitlist API) so server-rendered blocks run live on Vercel.
+- `src/lib/registry.ts` — Single-source-of-truth catalog metadata and source reader.
+- `src/app/r/registry.json/route.ts` & `src/app/r/[slug]/route.ts` — shadcn-compatible JSON registry endpoints with CORS enabled.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy on Vercel (`ui.incepture.dev`)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Import `deyoungjohn/incepture-ui` as a new Vercel project (Framework Preset: **Next.js**).
+2. Add custom domain `ui.incepture.dev` in Vercel Project Settings → Domains (CNAME `ui` → `cname.vercel-dns.com`).
+3. Both static pages and server-rendered Route Handlers deploy automatically.

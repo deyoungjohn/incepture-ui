@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+
+  --bg: #f5f2eb;
+  --surface: #ece7dc;
+  --surface-elevated: #faf8f3;
+  --header-bg: rgb(245 242 235 / 0.85);
+
+  --ink: #161513;
+  --ink-secondary: #58524b;
+  --ink-muted: #847c73;
+
+  --accent: #c84b28;
+  --accent-soft: rgb(200 75 40 / 0.12);
+
+  --line: rgb(22 21 19 / 0.11);
+  --line-strong: rgb(22 21 19 / 0.22);
+
+  --btn-bg: #161513;
+  --btn-ink: #f5f2eb;
+  --btn-bg-hover: #2c2925;
+
+  --code-bg: #181715;
+  --code-ink: #ece7df;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #11100f;
+  --surface: #1a1816;
+  --surface-elevated: #211e1c;
+  --header-bg: rgb(17 16 15 / 0.85);
+
+  --ink: #f3eee7;
+  --ink-secondary: #aba297;
+  --ink-muted: #7d756c;
+
+  --accent: #ef8a5b;
+  --accent-soft: rgb(239 138 91 / 0.15);
+
+  --line: rgb(243 238 231 / 0.11);
+  --line-strong: rgb(243 238 231 / 0.24);
+
+  --btn-bg: #f3eee7;
+  --btn-ink: #11100f;
+  --btn-bg-hover: #ffffff;
+
+  --code-bg: #0b0a09;
+  --code-ink: #ece7df;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #11100f;
+    --surface: #1a1816;
+    --surface-elevated: #211e1c;
+    --header-bg: rgb(17 16 15 / 0.85);
+
+    --ink: #f3eee7;
+    --ink-secondary: #aba297;
+    --ink-muted: #7d756c;
+
+    --accent: #ef8a5b;
+    --accent-soft: rgb(239 138 91 / 0.15);
+
+    --line: rgb(243 238 231 / 0.11);
+    --line-strong: rgb(243 238 231 / 0.24);
+
+    --btn-bg: #f3eee7;
+    --btn-ink: #11100f;
+    --btn-bg-hover: #ffffff;
+
+    --code-bg: #0b0a09;
+    --code-ink: #ece7df;
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-elevated: var(--surface-elevated);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: #faf8f3;
 }
