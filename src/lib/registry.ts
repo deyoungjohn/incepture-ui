@@ -24,8 +24,26 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
     ],
   },
   {
-    slug: "hero-split",
+    slug: "faq-accordion",
     index: "02",
+    title: "Smooth FAQ Accordion",
+    category: "Sections",
+    runtime: "client",
+    summary:
+      "AMOLED jet-black FAQ accordion using CSS Grid row transitions (0fr → 1fr) and rotating plus triggers for jank-free expand/collapse motion.",
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        srcRelativePath: "registry/faq-accordion.tsx",
+        targetPath: "components/incepture/faq-accordion.tsx",
+        label: "faq-accordion.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    slug: "hero-split",
+    index: "03",
     title: "Editorial Split Hero",
     category: "Sections",
     runtime: "client",
@@ -43,7 +61,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "navbar-command",
-    index: "03",
+    index: "04",
     title: "Command Navbar",
     category: "Sections",
     runtime: "client",
@@ -61,7 +79,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "pricing-tiers",
-    index: "04",
+    index: "05",
     title: "Pricing Tiers",
     category: "Sections",
     runtime: "client",
@@ -79,7 +97,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "metrics-strip",
-    index: "05",
+    index: "06",
     title: "Architectural Metrics Strip",
     category: "Sections",
     runtime: "client",
@@ -97,7 +115,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "auth-card",
-    index: "06",
+    index: "07",
     title: "Auth Card",
     category: "Components",
     runtime: "client",
@@ -115,7 +133,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "command-palette",
-    index: "07",
+    index: "08",
     title: "Command Palette",
     category: "Components",
     runtime: "client",
@@ -133,7 +151,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "ai-chat-stream",
-    index: "08",
+    index: "09",
     title: "Streaming AI Chat",
     category: "Full-Stack",
     runtime: "fullstack",
@@ -157,7 +175,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "waitlist-action",
-    index: "09",
+    index: "10",
     title: "Waitlist Capture + API",
     category: "Full-Stack",
     runtime: "fullstack",

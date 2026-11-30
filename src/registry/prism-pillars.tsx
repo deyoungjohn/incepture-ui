@@ -30,15 +30,15 @@ export interface PrismPillarsProps {
 
 const DEFAULT_ITEMS: PrismPillarItem[] = [
   {
-    id: "finance",
+    id: "pillar-one",
     index: "01",
-    title: "On-chain Finance and Trading",
+    title: "First Pillar Title",
     subtitle:
-      "Built from real financial needs to deliver operational on-chain products.",
+      "Short supporting summary explaining the primary focus and value of this category.",
     bullets: [
-      "On-chain lending, trading, and market-making tools",
-      "Credit Assessment and On-Chain Credit Applications",
-      "Transparent and verifiable financial interaction process",
+      "Primary feature or capability highlight for this track",
+      "Secondary workflow detail or integration point",
+      "Key outcome or measurable benefit for end users",
     ],
     collapsedHeight: 356,
     pillarGradient:
@@ -52,15 +52,15 @@ const DEFAULT_ITEMS: PrismPillarItem[] = [
     bulletColor: "#38a3ff",
   },
   {
-    id: "consumer",
+    id: "pillar-two",
     index: "02",
-    title: "Consumer Products and Payments",
+    title: "Second Pillar Title",
     subtitle:
-      "Make blockchain invisible in seamless, everyday products.",
+      "Concise overview describing how this area solves everyday problems for users.",
     bullets: [
-      "Intuitive apps where users never worry about underlying chains",
-      "Make payments as natural as sending a message",
-      "Redesign how people spend, split payments, and subscribe",
+      "Streamlined user flow with minimal setup friction",
+      "Flexible configuration tailored to real-world use cases",
+      "Consistent experience across desktop and mobile devices",
     ],
     collapsedHeight: 382,
     pillarGradient:
@@ -74,15 +74,15 @@ const DEFAULT_ITEMS: PrismPillarItem[] = [
     bulletColor: "#78c8ff",
   },
   {
-    id: "devtools",
+    id: "pillar-three",
     index: "03",
-    title: "Developer Tools and Infrastructure",
+    title: "Third Pillar Title",
     subtitle:
-      "Great tools help the entire ecosystem move faster.",
+      "Focused description highlighting the tooling, speed, or architecture behind this pillar.",
     bullets: [
-      "Build developer SDKs and workflows that make getting started effortless",
-      "Power custom use cases with modular rollups and execution layers",
-      "Make on-chain data easier to index, query, and observe",
+      "Modular building blocks designed for rapid iteration",
+      "Clean abstractions that reduce boilerplate code",
+      "Built-in observability, testing, and deployment hooks",
     ],
     collapsedHeight: 422,
     pillarGradient:
@@ -96,15 +96,15 @@ const DEFAULT_ITEMS: PrismPillarItem[] = [
     bulletColor: "#54e8b4",
   },
   {
-    id: "ai-trust",
+    id: "pillar-four",
     index: "04",
-    title: "AI and Trust Infrastructure",
+    title: "Fourth Pillar Title",
     subtitle:
-      "AI needs a verifiable foundation before we can truly rely on it.",
+      "Brief summary introducing the next-generation capabilities in this fourth category.",
     bullets: [
-      "Give every person and every AI agent a verifiable identity",
-      "Own your data and decide how it is fed to AI pipelines",
-      "Make AI-generated content verifiable with traceable provenance",
+      "Automated workflows powered by structured pipelines",
+      "Verifiable state and transparent audit trails",
+      "Extensible foundation ready for future integrations",
     ],
     collapsedHeight: 374,
     pillarGradient:
@@ -120,7 +120,7 @@ const DEFAULT_ITEMS: PrismPillarItem[] = [
 ];
 
 export function PrismPillars({
-  heading = "What Will You Build?",
+  heading = "Section Heading Goes Here",
   items = DEFAULT_ITEMS,
   defaultActiveIndex = 0,
 }: PrismPillarsProps) {
