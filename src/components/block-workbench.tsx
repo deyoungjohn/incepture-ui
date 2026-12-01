@@ -74,7 +74,7 @@ export function BlockWorkbench({
   return (
     <article
       id={item.slug}
-      className="scroll-mt-24 rounded-xl border border-[var(--line)] bg-[var(--surface-elevated)] overflow-hidden"
+      className="scroll-mt-24 rounded-xl border border-[var(--line)] bg-[var(--surface-elevated)] overflow-x-clip"
     >
       {/* Top metadata & controls bar */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--line)] px-5 py-4">
@@ -226,7 +226,7 @@ export function BlockWorkbench({
 
       {/* Stage: Preview or Code */}
       {tab === "preview" ? (
-        <div className="bg-[var(--surface)] overflow-x-auto">
+        <div className="bg-[var(--surface)] overflow-x-clip">
           <div className={`transition-all duration-300 ${VIEWPORT_WIDTH[viewport]}`}>
             <RegistryPreview
               slug={item.slug}

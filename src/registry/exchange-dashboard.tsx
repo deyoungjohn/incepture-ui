@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   ArrowDownLeft,
   ArrowRight,
@@ -22,6 +22,15 @@ import {
 export interface ExchangeDashboardProps {
   accentColor?: string;
 }
+
+const NAV_ITEMS = [
+  { icon: Home, label: "Overview" },
+  { icon: FileText, label: "Orders" },
+  { icon: Users, label: "Referrals" },
+  { icon: BarChart3, label: "Markets" },
+  { icon: Lock, label: "Vault" },
+  { icon: RefreshCw, label: "Swap" },
+];
 
 const WATCHLIST = [
   { symbol: "SNXXB", price: "$13.96", change: "-3.66%", positive: false, badge: "#ef4444" },
@@ -113,15 +122,23 @@ const HOLDINGS = [
   { symbol: "MSFTx", pct: "15%", color: "#3f3f46" },
 ];
 
+const SCROLL_DOTS = 3;
+
 export function ExchangeDashboard({
   accentColor = "#f6e83a",
 }: ExchangeDashboardProps) {
+  const [activeNav, setActiveNav] = useState("Overview");
   const [timeframe, setTimeframe] = useState<"1D" | "1W" | "1M" | "1Y">("1D");
   const [activeDay, setActiveDay] = useState(3);
   const [marketTab, setMarketTab] = useState<"Stocks" | "ETFs" | "Trending">("Stocks");
   const [activitySearch, setActivitySearch] = useState("");
   const [sellToken, setSellToken] = useState("ETHAon");
   const [buyToken, setBuyToken] = useState("SNXXB");
+
+  // Custom dot scroll indicator state for Recent Activity table
+  const activityScrollRef = useRef<HTMLDivElement>(null);
+  const [activityCanScroll, setActivityCanScroll] = useState(false);
+  const [activityDot, setActivityDot] = useState(0);
 
   const filteredActivity = useMemo(() => {
     const q = activitySearch.trim().toLowerCase();
@@ -133,6 +150,53 @@ export function ExchangeDashboard({
         r.status.toLowerCase().includes(q)
     );
   }, [activitySearch]);
+
+  useEffect(() => {
+    const el = activityScrollRef.current;
+    if (!el) return;
+
+    const update = () => {
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      setActivityCanScroll(maxScroll > 4);
+      if (maxScroll > 4) {
+        const ratio = el.scrollLeft / maxScroll;
+        const idx = Math.min(
+          SCROLL_DOTS - 1,
+          Math.max(0, Math.round(ratio * (SCROLL_DOTS - 1)))
+        );
+        setActivityDot(idx);
+      } else {
+        setActivityDot(0);
+      }
+    };
+
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [filteredActivity.length]);
+
+  function handleActivityScroll() {
+    const el = activityScrollRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 4) return;
+    const ratio = el.scrollLeft / maxScroll;
+    setActivityDot(
+      Math.min(SCROLL_DOTS - 1, Math.max(0, Math.round(ratio * (SCROLL_DOTS - 1))))
+    );
+  }
+
+  function scrollActivityToDot(idx: number) {
+    const el = activityScrollRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    el.scrollTo({
+      left: (maxScroll * idx) / (SCROLL_DOTS - 1),
+      behavior: "smooth",
+    });
+    setActivityDot(idx);
+  }
 
   const themeVars = {
     "--dash-accent": accentColor,
@@ -146,76 +210,61 @@ export function ExchangeDashboard({
   return (
     <section
       style={themeVars}
-      className="@container w-full bg-black text-white p-3 @2xl:p-5 @5xl:p-6"
+      className="@container relative w-full bg-black text-white p-3 @2xl:p-5 @5xl:p-6"
     >
       <div className="mx-auto max-w-[1320px] flex flex-col @5xl:flex-row gap-4">
-        {/* Left Icon Rail */}
-        <aside className="flex @5xl:flex-col items-center justify-between @5xl:justify-start gap-3 rounded-2xl border border-white/10 bg-[#0a0a0c] px-3.5 py-2.5 @5xl:py-5 @5xl:w-16 shrink-0">
-          <div
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-black font-black text-sm shrink-0"
-            style={{ backgroundColor: "var(--dash-accent)" }}
-            aria-label="Exchange brand"
-          >
-            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M4 5h6l4 6-4 6H4l4-6-4-6Zm10 0h6l-4 6 4 6h-6l-4-6 4-6Z" />
-            </svg>
-          </div>
-
-          <nav
-            aria-label="Dashboard navigation"
-            className="flex @5xl:flex-col items-center gap-1.5 @2xl:gap-3 @5xl:mt-6"
-          >
-            {[
-              { icon: Home, label: "Overview", active: true },
-              { icon: FileText, label: "Orders", active: false },
-              { icon: Users, label: "Referrals", active: false },
-              { icon: BarChart3, label: "Markets", active: false },
-              { icon: Lock, label: "Vault", active: false },
-              { icon: RefreshCw, label: "Swap", active: false },
-            ].map(({ icon: Icon, label, active }) => (
-              <button
-                key={label}
-                type="button"
-                aria-label={label}
-                className={`flex h-8 w-8 @2xl:h-9 @2xl:w-9 items-center justify-center rounded-full transition ${
-                  active
-                    ? "bg-white/15 text-white"
-                    : "text-neutral-500 hover:bg-white/5 hover:text-neutral-200"
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-              </button>
-            ))}
-          </nav>
-        </aside>
-
         {/* Main Workspace */}
-        <div className="flex-1 min-w-0 space-y-4">
-          {/* Top Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-            <div className="flex flex-wrap items-center gap-3 @2xl:gap-4 min-w-0">
-              <h2 className="text-xl font-semibold tracking-tight text-white">
-                Portfolio
-              </h2>
-              <div className="relative flex-1 @2xl:flex-none">
+        <div className="flex-1 min-w-0 space-y-4 order-1 @5xl:order-2">
+          {/* Top Bar: Portfolio + Connect Wallet on row 1; Search bar sits cleanly below on mobile */}
+          <div className="flex flex-col @2xl:flex-row @2xl:items-center @2xl:justify-between gap-3 px-0.5">
+            <div className="flex items-center justify-between @2xl:justify-start gap-3">
+              <div className="flex items-center gap-2.5">
+                <div
+                  className="flex @5xl:hidden h-8 w-8 items-center justify-center rounded-lg text-black shrink-0"
+                  style={{ backgroundColor: "var(--dash-accent)" }}
+                  aria-label="Exchange brand"
+                >
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M4 5h6l4 6-4 6H4l4-6-4-6Zm10 0h6l-4 6 4 6h-6l-4-6 4-6Z" />
+                  </svg>
+                </div>
+                <h2 className="text-xl font-semibold tracking-tight text-white">
+                  Portfolio
+                </h2>
+              </div>
+
+              {/* Mobile Connect Wallet on the same row as Portfolio */}
+              <button
+                type="button"
+                className="inline-flex @2xl:hidden items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-black transition hover:brightness-95 cursor-pointer shrink-0"
+                style={{ backgroundColor: "var(--dash-accent)" }}
+              >
+                <Wallet className="h-3.5 w-3.5" />
+                <span>Connect Wallet</span>
+              </button>
+            </div>
+
+            {/* Search bar below on mobile, inline on larger containers */}
+            <div className="flex items-center gap-3 @2xl:flex-1 @2xl:justify-between @2xl:pl-3">
+              <div className="relative w-full @2xl:w-64">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-500" />
                 <input
                   type="text"
                   placeholder="Search stocks, ETFs..."
                   aria-label="Search stocks and ETFs"
-                  className="h-9 w-full @2xl:w-64 rounded-full border border-white/10 bg-[#0d0d10] pl-9 pr-4 text-xs text-white placeholder:text-neutral-500 outline-none focus:border-white/25"
+                  className="h-9 w-full rounded-full border border-white/10 bg-[#0d0d10] pl-9 pr-4 text-xs text-white placeholder:text-neutral-500 outline-none focus:border-white/25"
                 />
               </div>
-            </div>
 
-            <button
-              type="button"
-              className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-black transition hover:brightness-95 cursor-pointer"
-              style={{ backgroundColor: "var(--dash-accent)" }}
-            >
-              <Wallet className="h-3.5 w-3.5" />
-              <span>Connect Wallet</span>
-            </button>
+              <button
+                type="button"
+                className="hidden @2xl:inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-black transition hover:brightness-95 cursor-pointer shrink-0"
+                style={{ backgroundColor: "var(--dash-accent)" }}
+              >
+                <Wallet className="h-3.5 w-3.5" />
+                <span>Connect Wallet</span>
+              </button>
+            </div>
           </div>
 
           {/* 3-Column Bento Grid */}
@@ -294,7 +343,7 @@ export function ExchangeDashboard({
 
                 <button
                   type="button"
-                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/15 py-2 text-xs text-neutral-300 transition hover:border-white/30 hover:text-white"
+                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/15 py-2 text-xs text-neutral-300 transition hover:border-white/30 hover:text-white cursor-pointer"
                 >
                   <span>See More</span>
                   <ArrowRight className="h-3 w-3" />
@@ -519,7 +568,7 @@ export function ExchangeDashboard({
                 </div>
               </div>
 
-              {/* Recent Activity */}
+              {/* Recent Activity (Native scrollbar hidden; sleek dot scroll indicators below) */}
               <div className="rounded-2xl border border-white/10 bg-[#101013] p-4 @2xl:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-3">
@@ -541,8 +590,12 @@ export function ExchangeDashboard({
                   </span>
                 </div>
 
-                <div className="mt-4 overflow-x-auto">
-                  <table className="w-full min-w-[410px] text-left text-[11px]">
+                <div
+                  ref={activityScrollRef}
+                  onScroll={handleActivityScroll}
+                  className="mt-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                  <table className="w-full min-w-[430px] text-left text-[11px]">
                     <thead>
                       <tr className="border-b border-white/10 text-[10px] text-neutral-500">
                         <th className="pb-2.5 pr-2 font-medium">Asset</th>
@@ -615,6 +668,37 @@ export function ExchangeDashboard({
                     </tbody>
                   </table>
                 </div>
+
+                {/* Dot scroll indicators when table overflows horizontally */}
+                {activityCanScroll && (
+                  <div
+                    className="mt-3 flex items-center justify-center gap-1.5"
+                    role="tablist"
+                    aria-label="Recent activity scroll position"
+                  >
+                    {Array.from({ length: SCROLL_DOTS }).map((_, idx) => {
+                      const active = idx === activityDot;
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          aria-label={`Scroll activity table to section ${idx + 1}`}
+                          onClick={() => scrollActivityToDot(idx)}
+                          style={
+                            active
+                              ? { backgroundColor: "var(--dash-accent)" }
+                              : undefined
+                          }
+                          className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                            active ? "w-5" : "w-1.5 bg-white/20 hover:bg-white/40"
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
 
@@ -788,7 +872,7 @@ export function ExchangeDashboard({
 
                 <button
                   type="button"
-                  className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/15 py-2 text-xs text-neutral-300 transition hover:border-white/30 hover:text-white"
+                  className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/15 py-2 text-xs text-neutral-300 transition hover:border-white/30 hover:text-white cursor-pointer"
                 >
                   <span>View all holdings</span>
                   <ArrowRight className="h-3 w-3" />
@@ -814,6 +898,44 @@ export function ExchangeDashboard({
             </div>
           </div>
         </div>
+
+        {/* Navigation Rail: Bottom-anchored floating dock on mobile/tablet, left vertical rail on desktop */}
+        <aside className="order-2 @5xl:order-1 sticky bottom-3 @5xl:static z-20 flex @5xl:flex-col items-center justify-around @5xl:justify-start gap-2 rounded-2xl border border-white/15 @5xl:border-white/10 bg-[#0c0c10]/90 @5xl:bg-[#0a0a0c] px-3 py-2.5 @5xl:py-5 @5xl:w-16 backdrop-blur-md shadow-2xl @5xl:shadow-none shrink-0">
+          <div
+            className="hidden @5xl:flex h-9 w-9 items-center justify-center rounded-xl text-black font-black text-sm shrink-0"
+            style={{ backgroundColor: "var(--dash-accent)" }}
+            aria-label="Exchange brand"
+          >
+            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4 5h6l4 6-4 6H4l4-6-4-6Zm10 0h6l-4 6 4 6h-6l-4-6 4-6Z" />
+            </svg>
+          </div>
+
+          <nav
+            aria-label="Dashboard navigation"
+            className="flex w-full @5xl:w-auto @5xl:flex-col items-center justify-around @5xl:justify-start gap-1 @5xl:gap-3 @5xl:mt-6"
+          >
+            {NAV_ITEMS.map(({ icon: Icon, label }) => {
+              const active = activeNav === label;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  aria-label={label}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setActiveNav(label)}
+                  className={`flex h-9 w-9 items-center justify-center rounded-full transition outline-none focus-visible:ring-2 focus-visible:ring-white/40 cursor-pointer ${
+                    active
+                      ? "bg-white/15 text-white"
+                      : "text-neutral-500 hover:bg-white/5 hover:text-neutral-200"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                </button>
+              );
+            })}
+          </nav>
+        </aside>
       </div>
     </section>
   );
