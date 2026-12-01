@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -9,6 +9,7 @@ import {
   Copy,
   Eye,
   Monitor,
+  Palette,
   Server,
   Smartphone,
   Tablet,
@@ -38,9 +39,22 @@ export function BlockWorkbench({
   const [activeFileIdx, setActiveFileIdx] = useState(0);
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
+  const [accentColor, setAccentColor] = useState<string>(
+    item.accentConfig?.defaultColor ?? ""
+  );
 
   const cliCommand = `npx shadcn@latest add ${REGISTRY_BASE_URL}/r/${item.slug}.json`;
   const activeSource = item.sources[activeFileIdx] ?? item.sources[0];
+
+  // Dynamically reflect the picked accentColor in the code snippet & copy payload
+  const displayedCode = useMemo(() => {
+    if (!item.accentConfig || !accentColor) return activeSource.content;
+    const def = item.accentConfig.defaultColor;
+    if (accentColor.toLowerCase() === def.toLowerCase()) {
+      return activeSource.content;
+    }
+    return activeSource.content.replaceAll(def, accentColor);
+  }, [activeSource.content, item.accentConfig, accentColor]);
 
   async function copyText(text: string, which: "code" | "cli") {
     try {
@@ -88,6 +102,49 @@ export function BlockWorkbench({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {/* Live Accent Color Picker (updates preview + code simultaneously) */}
+          {item.accentConfig && (
+            <div
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1"
+              aria-label={`Accent color picker for ${item.title}`}
+            >
+              <Palette className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
+              <div className="flex items-center gap-1">
+                {item.accentConfig.presets.map((preset) => {
+                  const selected =
+                    accentColor.toLowerCase() === preset.value.toLowerCase();
+                  return (
+                    <button
+                      key={preset.value}
+                      type="button"
+                      title={preset.label}
+                      aria-label={`Set accent color to ${preset.label}`}
+                      onClick={() => setAccentColor(preset.value)}
+                      style={{ backgroundColor: preset.value }}
+                      className={`h-4 w-4 rounded-full transition cursor-pointer ${
+                        selected
+                          ? "ring-2 ring-white ring-offset-1 ring-offset-black scale-110"
+                          : "opacity-80 hover:opacity-100"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+              <label className="ml-1 inline-flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="color"
+                  value={accentColor}
+                  onChange={(e) => setAccentColor(e.target.value)}
+                  aria-label="Custom accent hex color"
+                  className="h-4 w-4 cursor-pointer rounded border-0 bg-transparent p-0"
+                />
+                <span className="font-mono text-[11px] uppercase text-[var(--ink-secondary)] tabular-nums">
+                  {accentColor}
+                </span>
+              </label>
+            </div>
+          )}
+
           {/* Preview / Code switch */}
           <div
             className="inline-flex rounded-lg border border-[var(--line)] bg-[var(--bg)] p-0.5"
@@ -99,7 +156,7 @@ export function BlockWorkbench({
               role="tab"
               aria-selected={tab === "preview"}
               onClick={() => setTab("preview")}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                 tab === "preview"
                   ? "bg-[var(--btn-bg)] text-[var(--btn-ink)]"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"
@@ -113,7 +170,7 @@ export function BlockWorkbench({
               role="tab"
               aria-selected={tab === "code"}
               onClick={() => setTab("code")}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                 tab === "code"
                   ? "bg-[var(--btn-bg)] text-[var(--btn-ink)]"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"
@@ -143,7 +200,7 @@ export function BlockWorkbench({
                   onClick={() => setViewport(id)}
                   title={label}
                   aria-label={`${label} viewport`}
-                  className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition ${
+                  className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition cursor-pointer ${
                     viewport === id
                       ? "bg-[var(--surface)] text-[var(--ink)]"
                       : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -171,7 +228,10 @@ export function BlockWorkbench({
       {tab === "preview" ? (
         <div className="bg-[var(--surface)] overflow-x-auto">
           <div className={`transition-all duration-300 ${VIEWPORT_WIDTH[viewport]}`}>
-            <RegistryPreview slug={item.slug} />
+            <RegistryPreview
+              slug={item.slug}
+              accentColor={item.accentConfig ? accentColor : undefined}
+            />
           </div>
         </div>
       ) : (
@@ -183,7 +243,7 @@ export function BlockWorkbench({
                   key={src.targetPath}
                   type="button"
                   onClick={() => setActiveFileIdx(idx)}
-                  className={`rounded px-2.5 py-1 font-mono text-xs transition ${
+                  className={`rounded px-2.5 py-1 font-mono text-xs transition cursor-pointer ${
                     idx === activeFileIdx
                       ? "bg-white/15 text-white"
                       : "text-stone-400 hover:text-stone-200"
@@ -196,8 +256,8 @@ export function BlockWorkbench({
 
             <button
               type="button"
-              onClick={() => copyText(activeSource.content, "code")}
-              className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-2.5 py-1 font-mono text-xs text-stone-200 transition hover:bg-white/10"
+              onClick={() => copyText(displayedCode, "code")}
+              className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-2.5 py-1 font-mono text-xs text-stone-200 transition hover:bg-white/10 cursor-pointer"
             >
               {copiedCode ? (
                 <>
@@ -214,7 +274,7 @@ export function BlockWorkbench({
           </div>
 
           <pre className="max-h-[460px] overflow-auto p-4 font-mono text-xs leading-relaxed">
-            <code>{activeSource.content}</code>
+            <code>{displayedCode}</code>
           </pre>
         </div>
       )}
@@ -236,7 +296,7 @@ export function BlockWorkbench({
           <button
             type="button"
             onClick={() => copyText(cliCommand, "cli")}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--line)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink)] transition hover:border-[var(--line-strong)]"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--line)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink)] transition hover:border-[var(--line-strong)] cursor-pointer"
           >
             {copiedCli ? (
               <>

@@ -6,8 +6,64 @@ export * from "./registry-meta";
 
 export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   {
-    slug: "prism-pillars",
+    slug: "aurora-hero",
     index: "01",
+    title: "Aurora Fluted Hero",
+    category: "Sections",
+    runtime: "client",
+    summary:
+      "Responsive dark SaaS hero with fluted vertical light beams, navigation bar, feature pills, floating angled cards, and a logo strip. Includes live color picker.",
+    dependencies: ["lucide-react"],
+    accentConfig: {
+      defaultColor: "#42b84a",
+      presets: [
+        { label: "Emerald", value: "#42b84a" },
+        { label: "Cyan", value: "#06b6d4" },
+        { label: "Electric Blue", value: "#3b82f6" },
+        { label: "Amber", value: "#f59e0b" },
+        { label: "Crimson", value: "#ef4444" },
+      ],
+    },
+    files: [
+      {
+        srcRelativePath: "registry/aurora-hero.tsx",
+        targetPath: "components/incepture/aurora-hero.tsx",
+        label: "aurora-hero.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    slug: "exchange-dashboard",
+    index: "02",
+    title: "Portfolio & Exchange Dashboard",
+    category: "Sections",
+    runtime: "client",
+    summary:
+      "Full 3-column AMOLED crypto & tokenized-stocks portfolio dashboard with watchlist, interactive swap card, glowing bar chart, sparklines, holdings donut, and filterable activity table.",
+    dependencies: ["lucide-react"],
+    accentConfig: {
+      defaultColor: "#f6e83a",
+      presets: [
+        { label: "Solar Yellow", value: "#f6e83a" },
+        { label: "Mint", value: "#4ade80" },
+        { label: "Sky", value: "#38bdf8" },
+        { label: "Ember", value: "#f97316" },
+        { label: "Rose", value: "#fb7185" },
+      ],
+    },
+    files: [
+      {
+        srcRelativePath: "registry/exchange-dashboard.tsx",
+        targetPath: "components/incepture/exchange-dashboard.tsx",
+        label: "exchange-dashboard.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    slug: "prism-pillars",
+    index: "03",
     title: "3D Isometric Accordion Pillars",
     category: "Sections",
     runtime: "client",
@@ -25,7 +81,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "faq-accordion",
-    index: "02",
+    index: "04",
     title: "Smooth FAQ Accordion",
     category: "Sections",
     runtime: "client",
@@ -43,7 +99,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "hero-split",
-    index: "03",
+    index: "05",
     title: "Editorial Split Hero",
     category: "Sections",
     runtime: "client",
@@ -61,7 +117,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "navbar-command",
-    index: "04",
+    index: "06",
     title: "Command Navbar",
     category: "Sections",
     runtime: "client",
@@ -79,7 +135,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "pricing-tiers",
-    index: "05",
+    index: "07",
     title: "Pricing Tiers",
     category: "Sections",
     runtime: "client",
@@ -97,7 +153,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "metrics-strip",
-    index: "06",
+    index: "08",
     title: "Architectural Metrics Strip",
     category: "Sections",
     runtime: "client",
@@ -115,7 +171,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "auth-card",
-    index: "07",
+    index: "09",
     title: "Auth Card",
     category: "Components",
     runtime: "client",
@@ -133,7 +189,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "command-palette",
-    index: "08",
+    index: "10",
     title: "Command Palette",
     category: "Components",
     runtime: "client",
@@ -151,7 +207,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "ai-chat-stream",
-    index: "09",
+    index: "11",
     title: "Streaming AI Chat",
     category: "Full-Stack",
     runtime: "fullstack",
@@ -175,7 +231,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "waitlist-action",
-    index: "10",
+    index: "12",
     title: "Waitlist Capture + API",
     category: "Full-Stack",
     runtime: "fullstack",

@@ -12,6 +12,11 @@ export interface RegistryFileSpec {
   type: "registry:component" | "registry:block" | "registry:page";
 }
 
+export interface AccentColorConfig {
+  defaultColor: string;
+  presets: { label: string; value: string }[];
+}
+
 export interface RegistryItemMeta {
   slug: string;
   index: string;
@@ -20,6 +25,7 @@ export interface RegistryItemMeta {
   runtime: BlockRuntime;
   summary: string;
   dependencies: string[];
+  accentConfig?: AccentColorConfig;
   files: RegistryFileSpec[];
 }
 

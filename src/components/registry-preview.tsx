@@ -1,5 +1,7 @@
 "use client";
 
+import { AuroraHero } from "@/registry/aurora-hero";
+import { ExchangeDashboard } from "@/registry/exchange-dashboard";
 import { PrismPillars } from "@/registry/prism-pillars";
 import { FaqAccordion } from "@/registry/faq-accordion";
 import { HeroSplit } from "@/registry/hero-split";
@@ -11,8 +13,18 @@ import { CommandPalette } from "@/registry/command-palette";
 import { AiChatStream } from "@/registry/ai-chat-stream";
 import { WaitlistAction } from "@/registry/waitlist-action";
 
-export function RegistryPreview({ slug }: { slug: string }) {
+export function RegistryPreview({
+  slug,
+  accentColor,
+}: {
+  slug: string;
+  accentColor?: string;
+}) {
   switch (slug) {
+    case "aurora-hero":
+      return <AuroraHero accentColor={accentColor} />;
+    case "exchange-dashboard":
+      return <ExchangeDashboard accentColor={accentColor} />;
     case "prism-pillars":
       return <PrismPillars />;
     case "faq-accordion":
