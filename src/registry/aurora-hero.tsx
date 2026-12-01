@@ -72,7 +72,7 @@ export function AuroraHero({
   return (
     <section
       style={themeVars}
-      className="relative w-full overflow-hidden bg-[#060807] text-white"
+      className="@container relative w-full overflow-hidden bg-[#060807] text-white"
     >
       {/* Vertical fluted aurora light curtain */}
       <div
@@ -97,8 +97,8 @@ export function AuroraHero({
       />
 
       {/* Top Navigation */}
-      <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 pt-6 pb-4">
-        <a href="#top" className="inline-flex items-center gap-2.5">
+      <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 @2xl:px-8 pt-5 @2xl:pt-6 pb-4">
+        <a href="#top" className="inline-flex items-center gap-2 shrink-0">
           <span
             className="flex h-8 w-8 items-center justify-center rounded-lg shadow-lg"
             style={{
@@ -125,7 +125,7 @@ export function AuroraHero({
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-7 text-sm text-white/80">
+        <nav className="hidden @3xl:flex items-center gap-7 text-sm text-white/80">
           {NAV_LINKS.map((link) => (
             <a
               key={link}
@@ -141,7 +141,7 @@ export function AuroraHero({
         <div className="flex items-center gap-2 shrink-0">
           <a
             href="#start"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-white transition hover:brightness-110"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 @2xl:px-5 py-2 @2xl:py-2.5 text-xs @2xl:text-sm font-medium text-white transition hover:brightness-110"
             style={{
               background:
                 "linear-gradient(180deg, color-mix(in srgb, var(--hero-accent) 88%, white 18%) 0%, color-mix(in srgb, var(--hero-accent) 82%, black 22%) 100%)",
@@ -157,7 +157,7 @@ export function AuroraHero({
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label="Toggle navigation"
-            className="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/40 text-white backdrop-blur-sm"
+            className="inline-flex @3xl:hidden h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/40 text-white backdrop-blur-sm cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -165,7 +165,7 @@ export function AuroraHero({
       </header>
 
       {mobileMenuOpen && (
-        <div className="relative z-20 mx-5 mb-4 rounded-2xl border border-white/15 bg-black/85 p-4 backdrop-blur-md md:hidden">
+        <div className="relative z-20 mx-4 mb-4 rounded-2xl border border-white/15 bg-black/85 p-4 backdrop-blur-md @3xl:hidden">
           <nav className="flex flex-col gap-3 text-sm text-white/85">
             {NAV_LINKS.map((link) => (
               <a
@@ -182,7 +182,7 @@ export function AuroraHero({
       )}
 
       {/* Main Hero Copy & Feature Pills */}
-      <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8 pt-10 sm:pt-16 pb-16 sm:pb-24 text-center">
+      <div className="relative z-10 mx-auto max-w-4xl px-5 @2xl:px-8 pt-10 @2xl:pt-16 pb-14 @2xl:pb-24 text-center">
         <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-black/55 px-4 py-1.5 text-xs font-medium text-white/90 backdrop-blur-md">
           <Sparkles
             className="h-3.5 w-3.5"
@@ -191,22 +191,22 @@ export function AuroraHero({
           <span>{badgeText}</span>
         </div>
 
-        <h1 className="mt-6 text-3xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.035em] leading-[1.08] text-white">
+        <h1 className="mt-6 text-3xl @2xl:text-5xl @5xl:text-[3.5rem] font-semibold tracking-[-0.035em] leading-[1.08] text-white">
           <span className="block">{headlineTop}</span>
           <span className="block">{headlineBottom}</span>
         </h1>
 
-        <p className="mx-auto mt-5 max-w-xl text-sm sm:text-base text-white/65 leading-relaxed">
+        <p className="mx-auto mt-5 max-w-xl text-sm @2xl:text-base text-white/65 leading-relaxed">
           {subtitle}
         </p>
 
         {/* Staggered 2-row feature pills */}
-        <div className="mt-10 sm:mt-12 flex flex-col items-center gap-3">
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <div className="mt-9 @2xl:mt-12 flex flex-col items-center gap-2.5 @2xl:gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2 @2xl:gap-3">
             {FEATURE_PILLS_ROW_1.map(({ label, icon: Icon }) => (
               <span
                 key={label}
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs sm:text-sm text-white/90 backdrop-blur-md transition hover:border-white/20 hover:bg-white/[0.1]"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 @2xl:px-4 py-2 text-xs @2xl:text-sm text-white/90 backdrop-blur-md transition hover:border-white/20 hover:bg-white/[0.1]"
               >
                 <Icon
                   className="h-3.5 w-3.5"
@@ -217,11 +217,11 @@ export function AuroraHero({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2 @2xl:gap-3">
             {FEATURE_PILLS_ROW_2.map(({ label, icon: Icon }) => (
               <span
                 key={label}
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs sm:text-sm text-white/90 backdrop-blur-md transition hover:border-white/20 hover:bg-white/[0.1]"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 @2xl:px-4 py-2 text-xs @2xl:text-sm text-white/90 backdrop-blur-md transition hover:border-white/20 hover:bg-white/[0.1]"
               >
                 <Icon
                   className="h-3.5 w-3.5"
@@ -234,10 +234,10 @@ export function AuroraHero({
         </div>
       </div>
 
-      {/* Floating Tilted Edge Cards (Desktop) */}
+      {/* Floating Tilted Edge Cards (Desktop containers >= 1024px) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute -left-10 bottom-20 w-56 -rotate-[18deg] rounded-2xl border bg-[#0e110f]/90 p-4 shadow-2xl backdrop-blur-md"
+        className="pointer-events-none hidden @5xl:block absolute -left-10 bottom-20 w-56 -rotate-[18deg] rounded-2xl border bg-[#0e110f]/90 p-4 shadow-2xl backdrop-blur-md"
         style={{
           borderColor: "color-mix(in srgb, var(--hero-accent) 45%, transparent)",
         }}
@@ -267,7 +267,7 @@ export function AuroraHero({
 
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute -right-10 bottom-20 w-60 rotate-[18deg] rounded-2xl border bg-[#0e110f]/90 p-4 shadow-2xl backdrop-blur-md"
+        className="pointer-events-none hidden @5xl:block absolute -right-10 bottom-20 w-60 rotate-[18deg] rounded-2xl border bg-[#0e110f]/90 p-4 shadow-2xl backdrop-blur-md"
         style={{
           borderColor: "color-mix(in srgb, var(--hero-accent) 45%, transparent)",
         }}
@@ -294,16 +294,16 @@ export function AuroraHero({
       </div>
 
       {/* Trusted By & Logo Strip */}
-      <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8 pb-12">
+      <div className="relative z-10 mx-auto max-w-5xl px-5 @2xl:px-8 pb-12">
         <div className="flex items-center justify-center gap-4 text-xs text-white/75">
           <span className="h-px flex-1 max-w-[140px] bg-gradient-to-r from-transparent to-white/25" />
           <span className="h-1 w-1 rounded-full bg-white/70" />
-          <span>{trustedLabel}</span>
+          <span className="whitespace-nowrap">{trustedLabel}</span>
           <span className="h-1 w-1 rounded-full bg-white/70" />
           <span className="h-px flex-1 max-w-[140px] bg-gradient-to-l from-transparent to-white/25" />
         </div>
 
-        <div className="mt-7 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 items-center justify-items-center gap-6 text-white/60">
+        <div className="mt-7 grid grid-cols-2 @2xl:grid-cols-3 @3xl:grid-cols-5 items-center justify-items-center gap-6 text-white/60">
           {[
             { id: "logo-1", shape: "circle" },
             { id: "logo-2", shape: "diamond" },

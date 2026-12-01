@@ -146,11 +146,11 @@ export function ExchangeDashboard({
   return (
     <section
       style={themeVars}
-      className="w-full bg-black text-white p-3 sm:p-5 lg:p-6"
+      className="@container w-full bg-black text-white p-3 @2xl:p-5 @5xl:p-6"
     >
-      <div className="mx-auto max-w-[1320px] flex flex-col lg:flex-row gap-4">
+      <div className="mx-auto max-w-[1320px] flex flex-col @5xl:flex-row gap-4">
         {/* Left Icon Rail */}
-        <aside className="flex lg:flex-col items-center justify-between lg:justify-start gap-4 rounded-2xl border border-white/10 bg-[#0a0a0c] px-4 py-3 lg:py-5 lg:w-16 shrink-0">
+        <aside className="flex @5xl:flex-col items-center justify-between @5xl:justify-start gap-3 rounded-2xl border border-white/10 bg-[#0a0a0c] px-3.5 py-2.5 @5xl:py-5 @5xl:w-16 shrink-0">
           <div
             className="flex h-9 w-9 items-center justify-center rounded-xl text-black font-black text-sm shrink-0"
             style={{ backgroundColor: "var(--dash-accent)" }}
@@ -163,7 +163,7 @@ export function ExchangeDashboard({
 
           <nav
             aria-label="Dashboard navigation"
-            className="flex lg:flex-col items-center gap-2 sm:gap-3 lg:mt-6"
+            className="flex @5xl:flex-col items-center gap-1.5 @2xl:gap-3 @5xl:mt-6"
           >
             {[
               { icon: Home, label: "Overview", active: true },
@@ -177,7 +177,7 @@ export function ExchangeDashboard({
                 key={label}
                 type="button"
                 aria-label={label}
-                className={`flex h-9 w-9 items-center justify-center rounded-full transition ${
+                className={`flex h-8 w-8 @2xl:h-9 @2xl:w-9 items-center justify-center rounded-full transition ${
                   active
                     ? "bg-white/15 text-white"
                     : "text-neutral-500 hover:bg-white/5 hover:text-neutral-200"
@@ -193,17 +193,17 @@ export function ExchangeDashboard({
         <div className="flex-1 min-w-0 space-y-4">
           {/* Top Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3 @2xl:gap-4 min-w-0">
               <h2 className="text-xl font-semibold tracking-tight text-white">
                 Portfolio
               </h2>
-              <div className="relative">
+              <div className="relative flex-1 @2xl:flex-none">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-500" />
                 <input
                   type="text"
                   placeholder="Search stocks, ETFs..."
                   aria-label="Search stocks and ETFs"
-                  className="h-9 w-52 sm:w-64 rounded-full border border-white/10 bg-[#0d0d10] pl-9 pr-4 text-xs text-white placeholder:text-neutral-500 outline-none focus:border-white/25"
+                  className="h-9 w-full @2xl:w-64 rounded-full border border-white/10 bg-[#0d0d10] pl-9 pr-4 text-xs text-white placeholder:text-neutral-500 outline-none focus:border-white/25"
                 />
               </div>
             </div>
@@ -219,9 +219,9 @@ export function ExchangeDashboard({
           </div>
 
           {/* 3-Column Bento Grid */}
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+          <div className="grid grid-cols-1 @5xl:grid-cols-12 gap-4 items-start">
             {/* Column 1: Watchlist + Quick Exchange */}
-            <div className="xl:col-span-3 space-y-4">
+            <div className="@5xl:col-span-3 space-y-4 min-w-0">
               {/* Stocks watchlist */}
               <div className="rounded-2xl border border-white/10 bg-[#101013] p-4">
                 <h3 className="text-sm font-medium text-neutral-200">
@@ -245,15 +245,15 @@ export function ExchangeDashboard({
                   </div>
 
                   <dl className="mt-3 space-y-1.5 border-t border-white/10 pt-2.5 text-[11px]">
-                    <div className="flex justify-between">
+                    <div className="flex justify-between gap-2">
                       <dt className="text-neutral-500">Trading volume:</dt>
                       <dd className="font-mono text-neutral-200">$8,945</dd>
                     </div>
-                    <div className="flex justify-between">
+                    <div className="flex justify-between gap-2">
                       <dt className="text-neutral-500">Market capitalization:</dt>
                       <dd className="font-mono text-neutral-200">$532,122</dd>
                     </div>
-                    <div className="flex justify-between">
+                    <div className="flex justify-between gap-2">
                       <dt className="text-neutral-500">Market dominance:</dt>
                       <dd className="font-mono text-neutral-300">offhours</dd>
                     </div>
@@ -347,12 +347,12 @@ export function ExchangeDashboard({
             </div>
 
             {/* Column 2: Portfolio Value + Recent Activity */}
-            <div className="xl:col-span-6 space-y-4">
+            <div className="@5xl:col-span-6 space-y-4 min-w-0">
               {/* Portfolio value */}
-              <div className="rounded-2xl border border-white/10 bg-[#101013] p-5">
+              <div className="rounded-2xl border border-white/10 bg-[#101013] p-4 @2xl:p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-medium tracking-tight">
+                    <h3 className="text-xl @2xl:text-2xl font-medium tracking-tight">
                       Portfolio value
                     </h3>
                     <p className="mt-0.5 text-xs text-neutral-500">
@@ -361,7 +361,7 @@ export function ExchangeDashboard({
                   </div>
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-white"
+                    className="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-white shrink-0"
                   >
                     <span>Week</span>
                     <ChevronDown className="h-3.5 w-3.5" />
@@ -369,16 +369,16 @@ export function ExchangeDashboard({
                 </div>
 
                 {/* 3 KPI Mini-Cards */}
-                <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="mt-5 grid grid-cols-1 @xl:grid-cols-3 gap-3">
                   <div
                     className="rounded-xl p-3.5 text-black"
                     style={{ backgroundColor: "var(--dash-accent)" }}
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="text-[11px] font-medium opacity-75">
                         Invested
                       </span>
-                      <span className="rounded-full bg-black px-2 py-0.5 text-[10px] font-medium text-white">
+                      <span className="rounded-full bg-black px-2 py-0.5 text-[10px] font-medium text-white shrink-0">
                         Cashout
                       </span>
                     </div>
@@ -386,11 +386,11 @@ export function ExchangeDashboard({
                   </div>
 
                   <div className="rounded-xl border border-white/10 bg-[#232328] p-3.5 text-white">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="text-[11px] text-neutral-400">
                         Today&apos;s return
                       </span>
-                      <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-black">
+                      <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-black shrink-0">
                         Activity
                       </span>
                     </div>
@@ -398,11 +398,11 @@ export function ExchangeDashboard({
                   </div>
 
                   <div className="rounded-xl bg-white p-3.5 text-black">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="text-[11px] text-neutral-600">
                         Buying power
                       </span>
-                      <span className="rounded-full bg-black px-2 py-0.5 text-[10px] font-medium text-white">
+                      <span className="rounded-full bg-black px-2 py-0.5 text-[10px] font-medium text-white shrink-0">
                         Fees
                       </span>
                     </div>
@@ -437,8 +437,8 @@ export function ExchangeDashboard({
                 </div>
 
                 {/* Chart + Summary Row */}
-                <div className="mt-6 grid grid-cols-1 sm:grid-cols-12 gap-6 items-end">
-                  <div className="sm:col-span-4 space-y-3">
+                <div className="mt-6 grid grid-cols-1 @xl:grid-cols-12 gap-6 items-end">
+                  <div className="@xl:col-span-4 space-y-3">
                     <button
                       type="button"
                       className="rounded-full border border-white/25 px-3.5 py-1.5 text-[11px] text-neutral-200 transition hover:border-white/50"
@@ -453,7 +453,7 @@ export function ExchangeDashboard({
                     </p>
                   </div>
 
-                  <div className="sm:col-span-8 flex items-end justify-between gap-2 h-48 pt-6">
+                  <div className="@xl:col-span-8 flex items-end justify-between gap-1.5 @2xl:gap-2 h-48 pt-6">
                     {WEEK_BARS.map((bar, idx) => {
                       const isSelected = idx === activeDay;
                       return (
@@ -473,7 +473,7 @@ export function ExchangeDashboard({
                           )}
 
                           <div
-                            className="relative flex w-8 justify-center rounded-t-md transition-all duration-300"
+                            className="relative flex w-7 @2xl:w-8 justify-center rounded-t-md transition-all duration-300"
                             style={{
                               height: `${bar.height}%`,
                               background: isSelected
@@ -520,9 +520,9 @@ export function ExchangeDashboard({
               </div>
 
               {/* Recent Activity */}
-              <div className="rounded-2xl border border-white/10 bg-[#101013] p-5">
+              <div className="rounded-2xl border border-white/10 bg-[#101013] p-4 @2xl:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <h3 className="text-base font-medium">Recent activity</h3>
                     <div className="relative">
                       <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-neutral-500" />
@@ -532,7 +532,7 @@ export function ExchangeDashboard({
                         onChange={(e) => setActivitySearch(e.target.value)}
                         placeholder="Search..."
                         aria-label="Search recent activity"
-                        className="h-7 w-32 sm:w-40 rounded-full border border-white/10 bg-black/50 pl-7 pr-3 text-[11px] text-white placeholder:text-neutral-500 outline-none focus:border-white/25"
+                        className="h-7 w-32 @2xl:w-40 rounded-full border border-white/10 bg-black/50 pl-7 pr-3 text-[11px] text-white placeholder:text-neutral-500 outline-none focus:border-white/25"
                       />
                     </div>
                   </div>
@@ -556,7 +556,7 @@ export function ExchangeDashboard({
                     <tbody className="divide-y divide-white/5">
                       {filteredActivity.map((row) => (
                         <tr key={`${row.asset}-${row.total}`} className="text-neutral-200">
-                          <td className="py-3 font-medium">
+                          <td className="py-3 pr-2 font-medium">
                             <span className="inline-flex items-center gap-2">
                               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 font-mono text-[10px]">
                                 {row.asset[0]}
@@ -564,7 +564,7 @@ export function ExchangeDashboard({
                               {row.asset}
                             </span>
                           </td>
-                          <td className="py-3">
+                          <td className="py-3 pr-2 whitespace-nowrap">
                             <span
                               className={`inline-flex items-center gap-1 ${
                                 row.type === "Buy"
@@ -580,8 +580,8 @@ export function ExchangeDashboard({
                               )}
                             </span>
                           </td>
-                          <td className="py-3 font-mono tabular-nums">{row.total}</td>
-                          <td className="py-3">
+                          <td className="py-3 pr-2 font-mono tabular-nums whitespace-nowrap">{row.total}</td>
+                          <td className="py-3 pr-2 whitespace-nowrap">
                             {row.status === "Completed" ? (
                               <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-neutral-200">
                                 <Check className="h-3 w-3" />
@@ -604,10 +604,10 @@ export function ExchangeDashboard({
                               </span>
                             )}
                           </td>
-                          <td className="py-3 font-mono text-neutral-400 tabular-nums">
+                          <td className="py-3 pr-2 font-mono text-neutral-400 tabular-nums whitespace-nowrap">
                             {row.fee}
                           </td>
-                          <td className="py-3 text-right text-neutral-400">
+                          <td className="py-3 text-right text-neutral-400 whitespace-nowrap">
                             {row.date}
                           </td>
                         </tr>
@@ -619,7 +619,7 @@ export function ExchangeDashboard({
             </div>
 
             {/* Column 3: Tokenized Stocks + Your Holdings */}
-            <div className="xl:col-span-3 space-y-4">
+            <div className="@5xl:col-span-3 space-y-4 min-w-0">
               {/* Tokenized Stocks */}
               <div className="rounded-2xl border border-white/10 bg-[#101013] p-4">
                 <h3 className="text-sm font-medium text-neutral-200">
