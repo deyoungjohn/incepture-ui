@@ -69,7 +69,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
     runtime: "client",
     summary:
       "Interactive 3D beveled isometric pillar accordion on pure AMOLED black—click any staggered gradient pillar to smoothly expand its detail card.",
-    dependencies: [],
+    dependencies: ["lucide-react"],
     files: [
       {
         srcRelativePath: "registry/prism-pillars.tsx",
