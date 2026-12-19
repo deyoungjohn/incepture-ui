@@ -2,13 +2,21 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 
+const PRIMARY_NAV = [
+  { href: "/hero", label: "Hero" },
+  { href: "/features", label: "Features" },
+  { href: "/carousel", label: "Carousel" },
+  { href: "/footer", label: "Footer" },
+  { href: "/dashboard", label: "Dashboard" },
+];
+
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--header-bg)] backdrop-blur-md">
       <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.025em] text-[var(--ink)]"
+          className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.025em] text-[var(--ink)] shrink-0"
         >
           <svg
             className="h-5 w-5 text-[var(--accent)]"
@@ -35,26 +43,24 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-7 text-sm text-[var(--ink-secondary)]">
-          <Link href="/#catalog" className="transition hover:text-[var(--ink)]">
-            Catalog
-          </Link>
-          <Link href="/#how-it-works" className="transition hover:text-[var(--ink)]">
-            CLI &amp; SSR
-          </Link>
+        <nav
+          aria-label="Primary categories"
+          className="hidden md:flex items-center gap-6 text-sm text-[var(--ink-secondary)]"
+        >
+          {PRIMARY_NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="transition hover:text-[var(--ink)]"
+            >
+              {item.label}
+            </Link>
+          ))}
           <a
             href="/r/registry.json"
-            className="font-mono text-xs transition hover:text-[var(--ink)]"
+            className="font-mono text-xs text-[var(--ink-muted)] transition hover:text-[var(--ink)]"
           >
             /r/registry.json
-          </a>
-          <a
-            href="https://incepture.dev"
-            rel="noopener"
-            className="inline-flex items-center gap-1 transition hover:text-[var(--ink)]"
-          >
-            <span>incepture.dev</span>
-            <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
           </a>
         </nav>
 

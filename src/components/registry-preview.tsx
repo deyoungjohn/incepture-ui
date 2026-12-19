@@ -1,9 +1,12 @@
 "use client";
 
 import { AuroraHero } from "@/registry/aurora-hero";
+import { RotatingLogoSphere } from "@/registry/rotating-logo-sphere";
 import { ExchangeDashboard } from "@/registry/exchange-dashboard";
 import { PrismPillars } from "@/registry/prism-pillars";
+import { SpotlightCarousel } from "@/registry/spotlight-carousel";
 import { FaqAccordion } from "@/registry/faq-accordion";
+import { ArchitecturalFooter } from "@/registry/architectural-footer";
 import { HeroSplit } from "@/registry/hero-split";
 import { NavbarCommand } from "@/registry/navbar-command";
 import { PricingTiers } from "@/registry/pricing-tiers";
@@ -21,14 +24,21 @@ export function RegistryPreview({
   accentColor?: string;
 }) {
   switch (slug) {
+    case "aurora-fluted-hero":
     case "aurora-hero":
       return <AuroraHero accentColor={accentColor} />;
+    case "rotating-logo-sphere":
+      return <RotatingLogoSphere />;
     case "exchange-dashboard":
       return <ExchangeDashboard accentColor={accentColor} />;
     case "prism-pillars":
       return <PrismPillars />;
+    case "spotlight-carousel":
+      return <SpotlightCarousel />;
     case "faq-accordion":
       return <FaqAccordion />;
+    case "architectural-footer":
+      return <ArchitecturalFooter />;
     case "hero-split":
       return <HeroSplit />;
     case "navbar-command":

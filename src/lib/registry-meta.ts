@@ -1,5 +1,92 @@
-export type BlockCategory = "Sections" | "Components" | "Full-Stack";
+export type CategorySlug =
+  | "hero"
+  | "features"
+  | "carousel"
+  | "footer"
+  | "dashboard"
+  | "navigation"
+  | "pricing"
+  | "components"
+  | "fullstack";
+
 export type BlockRuntime = "client" | "fullstack";
+
+export interface CategoryMeta {
+  slug: CategorySlug;
+  label: string;
+  title: string;
+  description: string;
+}
+
+export const CATEGORIES: CategoryMeta[] = [
+  {
+    slug: "hero",
+    label: "Hero",
+    title: "Hero Sections",
+    description:
+      "Above-the-fold landing heroes with fluted aurora lighting, split layouts, and responsive navigation.",
+  },
+  {
+    slug: "features",
+    label: "Features",
+    title: "Features & Showcases",
+    description:
+      "Interactive 3D logo spheres, isometric prism accordions, smooth FAQs, and architectural metric bands.",
+  },
+  {
+    slug: "carousel",
+    label: "Carousel",
+    title: "Carousels",
+    description:
+      "Smooth hardware-accelerated spotlight carousels with keyboard, arrow, and dot navigation.",
+  },
+  {
+    slug: "footer",
+    label: "Footer",
+    title: "Footers",
+    description:
+      "Clean multi-column AMOLED footers with status indicators, navigation columns, and colophon bars.",
+  },
+  {
+    slug: "dashboard",
+    label: "Dashboard",
+    title: "Dashboards",
+    description:
+      "Full-featured portfolio and exchange workspaces with charts, watchlists, and mobile bottom docks.",
+  },
+  {
+    slug: "navigation",
+    label: "Navigation",
+    title: "Navigation",
+    description:
+      "Sticky frosted headers with command triggers, mobile drawers, and keyboard-first search.",
+  },
+  {
+    slug: "pricing",
+    label: "Pricing",
+    title: "Pricing",
+    description:
+      "Predictable multi-tier pricing tables with interactive billing interval toggles.",
+  },
+  {
+    slug: "components",
+    label: "Components",
+    title: "UI Components",
+    description:
+      "Focused interactive primitives like auth cards and instant-filter command palettes.",
+  },
+  {
+    slug: "fullstack",
+    label: "Full-Stack",
+    title: "Full-Stack (SSR / API)",
+    description:
+      "End-to-end client components paired with real Next.js Route Handlers ready for Vercel.",
+  },
+];
+
+export function getCategoryMeta(slug: string): CategoryMeta | undefined {
+  return CATEGORIES.find((c) => c.slug === slug);
+}
 
 export interface RegistryFileSpec {
   /** Path relative to src/ to read source from */
@@ -19,11 +106,14 @@ export interface AccentColorConfig {
 
 export interface RegistryItemMeta {
   slug: string;
+  aliases?: string[];
   index: string;
   title: string;
-  category: BlockCategory;
+  categorySlug: CategorySlug;
+  category: string;
   runtime: BlockRuntime;
   summary: string;
+  keywords?: string[];
   dependencies: string[];
   accentConfig?: AccentColorConfig;
   files: RegistryFileSpec[];
@@ -39,3 +129,7 @@ export interface RegistryItemWithCode extends RegistryItemMeta {
 }
 
 export const REGISTRY_BASE_URL = "https://ui.incepture.dev";
+
+export function getBlockHref(item: Pick<RegistryItemMeta, "categorySlug" | "slug">): string {
+  return `/${item.categorySlug}/${item.slug}`;
+}

@@ -1,18 +1,25 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { RegistryItemMeta, RegistryItemWithCode } from "./registry-meta";
+import type {
+  CategorySlug,
+  RegistryItemMeta,
+  RegistryItemWithCode,
+} from "./registry-meta";
 
 export * from "./registry-meta";
 
 export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   {
-    slug: "aurora-hero",
+    slug: "aurora-fluted-hero",
+    aliases: ["aurora-hero"],
     index: "01",
     title: "Aurora Fluted Hero",
-    category: "Sections",
+    categorySlug: "hero",
+    category: "Hero",
     runtime: "client",
     summary:
       "Responsive dark SaaS hero with fluted vertical light beams, navigation bar, feature pills, floating angled cards, and a logo strip. Includes live color picker.",
+    keywords: ["aurora", "green", "fluted", "saas", "landing", "synthchat", "beams"],
     dependencies: ["lucide-react"],
     accentConfig: {
       defaultColor: "#42b84a",
@@ -27,20 +34,42 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
     files: [
       {
         srcRelativePath: "registry/aurora-hero.tsx",
-        targetPath: "components/incepture/aurora-hero.tsx",
-        label: "aurora-hero.tsx",
+        targetPath: "components/incepture/aurora-fluted-hero.tsx",
+        label: "aurora-fluted-hero.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    slug: "rotating-logo-sphere",
+    index: "02",
+    title: "Rotating 3D Logo Sphere",
+    categorySlug: "features",
+    category: "Features",
+    runtime: "client",
+    summary:
+      "Interactive Fibonacci 3D sphere of integration logos that conform to the spherical surface with auto-rotation, pointer drag momentum, and depth perspective.",
+    keywords: ["sphere", "3d", "logos", "integrations", "orbit", "globe", "toolcraft"],
+    dependencies: [],
+    files: [
+      {
+        srcRelativePath: "registry/rotating-logo-sphere.tsx",
+        targetPath: "components/incepture/rotating-logo-sphere.tsx",
+        label: "rotating-logo-sphere.tsx",
         type: "registry:block",
       },
     ],
   },
   {
     slug: "exchange-dashboard",
-    index: "02",
+    index: "03",
     title: "Portfolio & Exchange Dashboard",
-    category: "Sections",
+    categorySlug: "dashboard",
+    category: "Dashboard",
     runtime: "client",
     summary:
-      "Full 3-column AMOLED crypto & tokenized-stocks portfolio dashboard with watchlist, interactive swap card, glowing bar chart, sparklines, holdings donut, and filterable activity table.",
+      "Full 3-column AMOLED crypto & tokenized-stocks portfolio dashboard with watchlist, interactive swap card, glowing bar chart, sparklines, holdings donut, and bottom mobile dock.",
+    keywords: ["crypto", "trading", "stocks", "wallet", "bento", "charts", "fintech"],
     dependencies: ["lucide-react"],
     accentConfig: {
       defaultColor: "#f6e83a",
@@ -63,12 +92,14 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "prism-pillars",
-    index: "03",
+    index: "04",
     title: "3D Isometric Accordion Pillars",
-    category: "Sections",
+    categorySlug: "features",
+    category: "Features",
     runtime: "client",
     summary:
-      "Interactive 3D beveled isometric pillar accordion on pure AMOLED black—click any staggered gradient pillar to smoothly expand its detail card.",
+      "Interactive 3D beveled isometric cuboid accordion on pure AMOLED black—retains 3D cuboid geometry on both desktop pillars and stacked mobile slabs.",
+    keywords: ["3d", "isometric", "accordion", "cuboid", "pillars", "tracks"],
     dependencies: ["lucide-react"],
     files: [
       {
@@ -80,13 +111,35 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
     ],
   },
   {
+    slug: "spotlight-carousel",
+    index: "05",
+    title: "Spotlight Carousel",
+    categorySlug: "carousel",
+    category: "Carousel",
+    runtime: "client",
+    summary:
+      "Smooth AMOLED spotlight carousel with spring slide transitions, metric callout panel, arrow navigation, and interactive dot indicators.",
+    keywords: ["slider", "slides", "carousel", "showcase", "metrics"],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        srcRelativePath: "registry/spotlight-carousel.tsx",
+        targetPath: "components/incepture/spotlight-carousel.tsx",
+        label: "spotlight-carousel.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
     slug: "faq-accordion",
-    index: "04",
+    index: "06",
     title: "Smooth FAQ Accordion",
-    category: "Sections",
+    categorySlug: "features",
+    category: "Features",
     runtime: "client",
     summary:
       "AMOLED jet-black FAQ accordion using CSS Grid row transitions (0fr → 1fr) and rotating plus triggers for jank-free expand/collapse motion.",
+    keywords: ["faq", "questions", "accordion", "help", "support"],
     dependencies: ["lucide-react"],
     files: [
       {
@@ -98,13 +151,35 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
     ],
   },
   {
+    slug: "architectural-footer",
+    index: "07",
+    title: "Architectural Footer",
+    categorySlug: "footer",
+    category: "Footer",
+    runtime: "client",
+    summary:
+      "Multi-column AMOLED footer with brand mark, live system status pill, structured navigation columns, and colophon strip.",
+    keywords: ["footer", "links", "colophon", "sitemap", "bottom"],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        srcRelativePath: "registry/architectural-footer.tsx",
+        targetPath: "components/incepture/architectural-footer.tsx",
+        label: "architectural-footer.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
     slug: "hero-split",
-    index: "05",
+    index: "08",
     title: "Editorial Split Hero",
-    category: "Sections",
+    categorySlug: "hero",
+    category: "Hero",
     runtime: "client",
     summary:
       "Asymmetric two-column hero with eyebrow, tight-tracked display headline, dual CTAs, checklist highlights, and a live telemetry card.",
+    keywords: ["hero", "split", "editorial", "cta", "landing"],
     dependencies: ["lucide-react"],
     files: [
       {
@@ -117,12 +192,14 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "navbar-command",
-    index: "06",
+    index: "09",
     title: "Command Navbar",
-    category: "Sections",
+    categorySlug: "navigation",
+    category: "Navigation",
     runtime: "client",
     summary:
       "Sticky frosted navigation bar with keyboard search trigger (⌘K), CTA button, and accessible mobile menu drawer.",
+    keywords: ["navbar", "header", "menu", "navigation", "drawer"],
     dependencies: ["lucide-react"],
     files: [
       {
@@ -135,12 +212,14 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "pricing-tiers",
-    index: "07",
+    index: "10",
     title: "Pricing Tiers",
-    category: "Sections",
+    categorySlug: "pricing",
+    category: "Pricing",
     runtime: "client",
     summary:
       "Three-tier pricing layout with an interactive Monthly / Annual billing switch and highlighted recommended plan.",
+    keywords: ["pricing", "plans", "billing", "tiers", "saas"],
     dependencies: ["lucide-react"],
     files: [
       {
@@ -153,12 +232,14 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "metrics-strip",
-    index: "08",
+    index: "11",
     title: "Architectural Metrics Strip",
-    category: "Sections",
+    categorySlug: "features",
+    category: "Features",
     runtime: "client",
     summary:
       "Hairline-divided four-column KPI band with tabular numerals and zero client JavaScript — renders as a pure Server Component.",
+    keywords: ["metrics", "kpi", "stats", "numbers", "strip"],
     dependencies: [],
     files: [
       {
@@ -171,12 +252,14 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "auth-card",
-    index: "09",
+    index: "12",
     title: "Auth Card",
+    categorySlug: "components",
     category: "Components",
     runtime: "client",
     summary:
       "Sign-in and sign-up card with OAuth buttons, email/password validation, and instant mode switching.",
+    keywords: ["auth", "login", "signup", "form", "oauth"],
     dependencies: ["lucide-react"],
     files: [
       {
@@ -189,12 +272,14 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "command-palette",
-    index: "10",
+    index: "13",
     title: "Command Palette",
+    categorySlug: "components",
     category: "Components",
     runtime: "client",
     summary:
       "Instant-filter command menu with keyboard shortcut badges and action feedback for power-user hackathon apps.",
+    keywords: ["command", "palette", "search", "cmdk", "shortcuts"],
     dependencies: ["lucide-react"],
     files: [
       {
@@ -207,12 +292,14 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "ai-chat-stream",
-    index: "11",
+    index: "14",
     title: "Streaming AI Chat",
+    categorySlug: "fullstack",
     category: "Full-Stack",
     runtime: "fullstack",
     summary:
       "End-to-end streaming chat panel paired with a Next.js Route Handler using ReadableStream. Deployable straight to Vercel.",
+    keywords: ["ai", "chat", "stream", "sse", "llm", "server", "api"],
     dependencies: ["lucide-react"],
     files: [
       {
@@ -231,12 +318,14 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
   {
     slug: "waitlist-action",
-    index: "12",
+    index: "15",
     title: "Waitlist Capture + API",
+    categorySlug: "fullstack",
     category: "Full-Stack",
     runtime: "fullstack",
     summary:
       "Email waitlist form wired to a server-validated Next.js POST Route Handler with loading, success, and error states.",
+    keywords: ["waitlist", "email", "signup", "api", "server", "form"],
     dependencies: ["lucide-react"],
     files: [
       {
@@ -255,9 +344,15 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   },
 ];
 
-export function getRegistryItem(slug: string): RegistryItemWithCode | null {
+export function findRegistryMeta(slug: string): RegistryItemMeta | undefined {
   const cleanSlug = slug.replace(/\.json$/, "");
-  const meta = REGISTRY_ITEMS.find((item) => item.slug === cleanSlug);
+  return REGISTRY_ITEMS.find(
+    (item) => item.slug === cleanSlug || item.aliases?.includes(cleanSlug)
+  );
+}
+
+export function getRegistryItem(slug: string): RegistryItemWithCode | null {
+  const meta = findRegistryMeta(slug);
   if (!meta) return null;
 
   const sources = meta.files.map((file) => {
@@ -276,4 +371,8 @@ export function getRegistryItem(slug: string): RegistryItemWithCode | null {
 
 export function getAllRegistryItemsWithCode(): RegistryItemWithCode[] {
   return REGISTRY_ITEMS.map((meta) => getRegistryItem(meta.slug)!);
+}
+
+export function getRegistryItemsByCategory(categorySlug: CategorySlug): RegistryItemMeta[] {
+  return REGISTRY_ITEMS.filter((item) => item.categorySlug === categorySlug);
 }
