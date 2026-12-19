@@ -1,0 +1,118 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, ChevronUp, Layers } from "lucide-react";
+import type { TemplatePageSpec } from "@/lib/registry-meta";
+import { SkylineSaasLanding } from "./skyline-saas/landing-page";
+import {
+  SkylineAppShell,
+  SkylineDemoPage,
+  SkylineDocsPage,
+  SkylineHowItWorksPage,
+} from "./skyline-saas/subpages";
+
+function renderTemplatePage(slug: string, subpath: string[]) {
+  const basePath = `/templates/${slug}/preview`;
+  const head = subpath[0] ?? "";
+
+  if (slug === "skyline-saas") {
+    if (head === "") return <SkylineSaasLanding basePath={basePath} />;
+    if (head === "app") return <SkylineAppShell basePath={basePath} subpath={subpath} />;
+    if (head === "how-it-works")
+      return <SkylineHowItWorksPage basePath={basePath} subpath={subpath} />;
+    if (head === "demo") return <SkylineDemoPage basePath={basePath} subpath={subpath} />;
+    if (head === "docs") return <SkylineDocsPage basePath={basePath} subpath={subpath} />;
+    return <SkylineSaasLanding basePath={basePath} />;
+  }
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-black text-white p-8 text-sm">
+      Template preview unavailable for &ldquo;{slug}&rdquo;.
+    </div>
+  );
+}
+
+/**
+ * Frameless multi-page preview host for `/templates/[slug]/preview` and
+ * `/templates/[slug]/preview/[...path]`.
+ * Renders the template cleanly at 100vw with an unobtrusive collapsible route switcher
+ * in the bottom-right corner so humans can hop across Landing, App Shell, Docs, Demo, etc.
+ */
+export function TemplatePreviewRouter({
+  slug,
+  subpath,
+  pages,
+}: {
+  slug: string;
+  subpath: string[];
+  pages: TemplatePageSpec[];
+}) {
+  const [open, setOpen] = useState(false);
+  const currentKey = subpath[0] ?? "";
+
+  return (
+    <div className="relative min-h-screen">
+      {renderTemplatePage(slug, subpath)}
+
+      {/* Collapsible Floating Route Switcher */}
+      <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
+        {open && (
+          <div className="w-60 rounded-2xl border border-white/15 bg-neutral-950/95 p-2 text-white shadow-2xl backdrop-blur-md">
+            <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-white/10">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+                Template Routes
+              </span>
+              <Link
+                href={`/templates/${slug}`}
+                className="inline-flex items-center gap-1 font-mono text-[10px] text-amber-400 hover:underline"
+              >
+                <ArrowLeft className="h-3 w-3" />
+                Workbench
+              </Link>
+            </div>
+            <div className="mt-1.5 space-y-0.5">
+              {pages.map((pg) => {
+                const href = pg.subpath
+                  ? `/templates/${slug}/preview/${pg.subpath}`
+                  : `/templates/${slug}/preview`;
+                const isActive = currentKey === pg.subpath;
+                return (
+                  <Link
+                    key={pg.subpath || "root"}
+                    href={href}
+                    onClick={() => setOpen(false)}
+                    className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs transition ${
+                      isActive
+                        ? "bg-white/15 font-semibold text-white"
+                        : "text-neutral-300 hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    <span>{pg.label}</span>
+                    <span className="font-mono text-[10px] text-neutral-400">
+                      /{pg.subpath}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-neutral-950/90 px-3.5 py-2 font-mono text-[11px] font-medium text-white shadow-xl backdrop-blur-md transition hover:bg-neutral-900 cursor-pointer"
+        >
+          <Layers className="h-3.5 w-3.5 text-[#3b93ff]" />
+          <span>/{currentKey || "landing"}</span>
+          <ChevronUp
+            className={`h-3.5 w-3.5 text-neutral-400 transition-transform ${
+              open ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+      </div>
+    </div>
+  );
+}

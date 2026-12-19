@@ -1,4 +1,5 @@
 export type CategorySlug =
+  | "templates"
   | "hero"
   | "cta"
   | "features"
@@ -20,6 +21,13 @@ export interface CategoryMeta {
 }
 
 export const CATEGORIES: CategoryMeta[] = [
+  {
+    slug: "templates",
+    label: "Templates",
+    title: "Full-Page Templates",
+    description:
+      "Complete multi-page product templates with locked design tokens, typography specs, frameless previews, and in-app shells ready to port on demand.",
+  },
   {
     slug: "hero",
     label: "Hero",
@@ -112,6 +120,35 @@ export interface AccentColorConfig {
   presets: { label: string; value: string }[];
 }
 
+export interface DesignSystemFont {
+  role: string;
+  family: string;
+  weights: string;
+  usage: string;
+}
+
+export interface DesignSystemColor {
+  name: string;
+  value: string;
+  usage: string;
+}
+
+export interface DesignSystemSpec {
+  aesthetic: string;
+  themeMode: "light" | "dark" | "dual";
+  fonts: DesignSystemFont[];
+  colors: DesignSystemColor[];
+  radii: { token: string; value: string }[];
+  edgeCasesHandled: string[];
+}
+
+export interface TemplatePageSpec {
+  /** Subpath under /templates/[slug]/preview ("" for landing page, "app" for /preview/app, etc.) */
+  subpath: string;
+  label: string;
+  description: string;
+}
+
 export interface RegistryItemMeta {
   slug: string;
   aliases?: string[];
@@ -124,6 +161,8 @@ export interface RegistryItemMeta {
   keywords?: string[];
   dependencies: string[];
   accentConfig?: AccentColorConfig;
+  designSystem?: DesignSystemSpec;
+  templatePages?: TemplatePageSpec[];
   files: RegistryFileSpec[];
 }
 

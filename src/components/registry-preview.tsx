@@ -1,5 +1,6 @@
 "use client";
 
+import { SkylineSaasLanding } from "@/registry/templates/skyline-saas/landing-page";
 import { HowItWorksFlip } from "@/registry/how-it-works-flip";
 import { OpenrailGlobeHero } from "@/registry/openrail-globe-hero";
 import { OpenrailRingCarousel } from "@/registry/openrail-ring-carousel";
@@ -30,6 +31,8 @@ export function RegistryPreview({
   accentColor?: string;
 }) {
   switch (slug) {
+    case "skyline-saas":
+      return <SkylineSaasLanding />;
     case "how-it-works-flip":
       return <HowItWorksFlip />;
     case "openrail-globe-hero":

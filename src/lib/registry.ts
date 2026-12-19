@@ -10,6 +10,130 @@ export * from "./registry-meta";
 
 export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   {
+    slug: "skyline-saas",
+    index: "01",
+    title: "Skyline Cloud SaaS Template",
+    categorySlug: "templates",
+    category: "Templates",
+    runtime: "client",
+    summary:
+      "Complete 10-section sky-blue light-mode SaaS landing page + multi-page kit (In-App Shell, How It Works, Interactive Demo, Docs) with locked design tokens, mixed sans/italic-serif display typography, and zero external UI lock-in.",
+    keywords: [
+      "template",
+      "saas",
+      "landing",
+      "sky",
+      "blue",
+      "light",
+      "dashboard",
+      "multi-page",
+      "app-shell",
+    ],
+    dependencies: ["lucide-react"],
+    designSystem: {
+      aesthetic:
+        "Airy high-trust light-mode SaaS pairing an electric azure-to-cloud hero with crisp #FFFFFF ground, ice-blue #F5F8FF bento cards, vibrant cobalt #1870FF accents, and one high-contrast #0B0D12 testimonial anchor.",
+      themeMode: "light",
+      fonts: [
+        {
+          role: "Display / UI Sans",
+          family: "Inter",
+          weights: "400, 500, 600, 700",
+          usage: "Headlines (-0.03em tracking), body copy, UI controls, and tabular metrics.",
+        },
+        {
+          role: "Editorial Italic Accent",
+          family: "Instrument Serif (Italic)",
+          weights: "400 italic",
+          usage: "Expressive hero emphasis phrase paired inline with geometric sans.",
+        },
+        {
+          role: "Monospace",
+          family: "Geist Mono",
+          weights: "400, 500",
+          usage: "Route labels, keyboard hints, eyebrows, and tabular numeric columns.",
+        },
+      ],
+      colors: [
+        { name: "Primary Cobalt", value: "#1870FF", usage: "Buttons, active pills, checkmarks, center hub" },
+        { name: "Deep Cobalt", value: "#0B57EB", usage: "Gradient depth & hover states" },
+        { name: "Sky Bright", value: "#3B93FF", usage: "Hero sky & card gradient highlights" },
+        { name: "Pure Ground", value: "#FFFFFF", usage: "Main page ground & elevated cards" },
+        { name: "Ice Surface", value: "#F5F8FF", usage: "Bento containers, FAQ & secondary cards" },
+        { name: "Ink Primary", value: "#0F172A", usage: "Primary headings & table titles" },
+        { name: "Hairline Border", value: "#E5EDF8", usage: "1px crisp card & table dividers" },
+        { name: "Contrast Anchor", value: "#0B0D12", usage: "Featured dark testimonial & code blocks" },
+      ],
+      radii: [
+        { token: "sm", value: "8px" },
+        { token: "md", value: "14px" },
+        { token: "lg", value: "20px" },
+        { token: "xl", value: "24px" },
+        { token: "pill", value: "9999px" },
+      ],
+      edgeCasesHandled: [
+        "Container-query (@container) responsiveness works identically in 390px mobile previews and 1440px full-viewport screens",
+        "Hero cloud photo fades seamlessly into pure #FFFFFF with a bottom gradient mask—zero hard seam at any aspect ratio",
+        "Interactive states built in: AI card selector, live workflow toggle, integration category filter, Monthly/Annual billing switch, smooth CSS-grid FAQ accordion, and newsletter state",
+        "Zero external brand assets or third-party dependencies beyond lucide-react",
+        "Multi-page route map pre-wired (/app/*, /how-it-works, /demo, /docs) so new product pages drop straight into the same shell",
+      ],
+    },
+    templatePages: [
+      {
+        subpath: "",
+        label: "Landing Page",
+        description: "Full 10-section marketing landing page with hero dashboard, bento grid, integrations, pricing, testimonials, FAQ, CTA, and footer.",
+      },
+      {
+        subpath: "app",
+        label: "In-App Workspace Shell",
+        description: "Interactive SaaS app shell (/app, /app/projects, /app/analytics, /app/settings) matching the hero window.",
+      },
+      {
+        subpath: "how-it-works",
+        label: "How It Works",
+        description: "Dedicated 3-step onboarding walkthrough styled with identical skyline tokens.",
+      },
+      {
+        subpath: "demo",
+        label: "Interactive Demo",
+        description: "Live workflow simulation sandbox for prospects and stakeholders.",
+      },
+      {
+        subpath: "docs",
+        label: "Documentation",
+        description: "Quickstart and token reference layout with sidebar navigation.",
+      },
+    ],
+    files: [
+      {
+        srcRelativePath: "registry/templates/skyline-saas/landing-page.tsx",
+        targetPath: "components/incepture/templates/skyline-saas/landing-page.tsx",
+        label: "landing-page.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/skyline-saas/subpages.tsx",
+        targetPath: "components/incepture/templates/skyline-saas/subpages.tsx",
+        label: "subpages.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/skyline-saas/tokens.css",
+        targetPath: "components/incepture/templates/skyline-saas/tokens.css",
+        label: "tokens.css",
+        type: "registry:component",
+      },
+      {
+        srcRelativePath: "registry/templates/skyline-saas/fonts.ts",
+        targetPath: "components/incepture/templates/skyline-saas/fonts.ts",
+        label: "fonts.ts",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
     slug: "how-it-works-flip",
     index: "01",
     title: "3D Flip How It Works",

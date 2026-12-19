@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 
 const PRIMARY_NAV = [
+  { href: "/templates", label: "Templates" },
   { href: "/hero", label: "Hero" },
   { href: "/cta", label: "CTA" },
   { href: "/features", label: "Features" },

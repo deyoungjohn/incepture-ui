@@ -22,6 +22,8 @@ export async function GET(
     title: item.title,
     description: item.summary,
     dependencies: item.dependencies,
+    ...(item.designSystem ? { designSystem: item.designSystem } : {}),
+    ...(item.templatePages ? { templatePages: item.templatePages } : {}),
     files: item.sources.map((file) => ({
       path: file.targetPath,
       type: file.type,

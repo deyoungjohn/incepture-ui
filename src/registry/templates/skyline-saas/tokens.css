@@ -1,0 +1,42 @@
+/* Skyline SaaS Template — Design Tokens
+ * Copy into your app/globals.css or import in your root layout.
+ */
+:root {
+  /* Surfaces */
+  --sky-ground: #ffffff;
+  --sky-surface: #f5f8ff;
+  --sky-surface-muted: #f7f9fc;
+  --sky-surface-dark: #0b0d12;
+
+  /* Brand & Accent Blues */
+  --sky-primary: #1870ff;
+  --sky-primary-deep: #0b57eb;
+  --sky-primary-bright: #3b93ff;
+  --sky-primary-soft: #eaf2ff;
+
+  /* Ink */
+  --sky-ink: #0f172a;
+  --sky-ink-secondary: #475569;
+  --sky-ink-muted: #64748b;
+
+  /* Borders */
+  --sky-border: #e5edf8;
+  --sky-border-strong: #cddcf2;
+
+  /* Gradients */
+  --sky-hero-gradient: linear-gradient(180deg, #0b63f6 0%, #2a85ff 46%, #a8d4ff 76%, #ffffff 100%);
+  --sky-card-gradient: linear-gradient(145deg, #2b82ff 0%, #0d57eb 100%);
+  --sky-cta-gradient: linear-gradient(135deg, #0057ff 0%, #2677ff 52%, #7ba9ff 100%);
+
+  /* Radii */
+  --sky-radius-sm: 8px;
+  --sky-radius-md: 14px;
+  --sky-radius-lg: 20px;
+  --sky-radius-xl: 24px;
+  --sky-radius-pill: 9999px;
+
+  /* Elevation */
+  --sky-shadow-card: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+  --sky-shadow-window: 0 28px 70px -18px rgba(11, 56, 145, 0.24);
+  --sky-shadow-blue: 0 18px 40px -12px rgba(24, 112, 255, 0.35);
+}
