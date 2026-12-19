@@ -303,10 +303,16 @@ export function HowItWorksFlip({
   const uid = useId().replace(/:/g, "");
   const runwayRef = useRef<HTMLDivElement | null>(null);
   const lastScrollY = useRef<number>(0);
+  const animRafRef = useRef<number>(0);
 
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [manualState, setManualState] = useState<"banner" | "steps" | null>(null);
+  const [progress, setProgress] = useState(0);
+  const progressRef = useRef(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  const setSyncedProgress = (value: number) => {
+    progressRef.current = value;
+    setProgress(value);
+  };
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -319,11 +325,11 @@ export function HowItWorksFlip({
   useEffect(() => {
     if (prefersReducedMotion) return;
 
-    let rafId = 0;
+    let scrollRafId = 0;
     lastScrollY.current = window.scrollY;
 
     const updateFromScroll = () => {
-      rafId = 0;
+      scrollRafId = 0;
       const el = runwayRef.current;
       if (!el) return;
 
@@ -331,16 +337,19 @@ export function HowItWorksFlip({
       const stickyOffset = 72;
       const travel = Math.max(1, el.offsetHeight - window.innerHeight * 0.72);
       const raw = clamp((stickyOffset - rect.top) / travel, 0, 1);
-      setScrollProgress(raw);
+      setSyncedProgress(raw);
     };
 
     const onScroll = () => {
-      if (Math.abs(window.scrollY - lastScrollY.current) > 14) {
-        setManualState(null);
+      if (Math.abs(window.scrollY - lastScrollY.current) > 10) {
+        if (animRafRef.current) {
+          window.cancelAnimationFrame(animRafRef.current);
+          animRafRef.current = 0;
+        }
         lastScrollY.current = window.scrollY;
       }
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateFromScroll);
+      if (!scrollRafId) {
+        scrollRafId = window.requestAnimationFrame(updateFromScroll);
       }
     };
 
@@ -349,29 +358,49 @@ export function HowItWorksFlip({
     window.addEventListener("resize", onScroll, { passive: true });
 
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
+      if (scrollRafId) window.cancelAnimationFrame(scrollRafId);
+      if (animRafRef.current) window.cancelAnimationFrame(animRafRef.current);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
   }, [prefersReducedMotion]);
 
-  const progress =
-    manualState === "steps"
-      ? 1
-      : manualState === "banner"
-        ? 0
-        : scrollProgress;
-
-  const isFlipped = progress > 0.5;
-  const isManualTransition = manualState !== null;
+  const isFlipped = progress > 0.55;
 
   function handleToggleFlip() {
-    setManualState((prev) => {
-      if (prev === "steps") return "banner";
-      if (prev === "banner") return "steps";
-      return scrollProgress > 0.5 ? "banner" : "steps";
-    });
+    if (animRafRef.current) {
+      window.cancelAnimationFrame(animRafRef.current);
+      animRafRef.current = 0;
+    }
+
+    const from = progressRef.current;
+    const to = from > 0.55 ? 0 : 1;
+    const duration = 920;
+    const startTime = performance.now();
+
+    const step = (now: number) => {
+      const elapsed = clamp((now - startTime) / duration, 0, 1);
+      const eased = smoothstep(elapsed);
+      setSyncedProgress(from + (to - from) * eased);
+
+      if (elapsed < 1) {
+        animRafRef.current = window.requestAnimationFrame(step);
+      } else {
+        animRafRef.current = 0;
+      }
+    };
+
+    animRafRef.current = window.requestAnimationFrame(step);
   }
+
+  // Uniform 3-phase choreography (zero stagger across cards):
+  // Phase 1 (0.00 -> 0.22): Unified panoramic image shrinks slightly as one whole piece
+  // Phase 2 (0.22 -> 0.44): Breaks cleanly into 3 rounded cards with horizontal separation
+  // Phase 3 (0.44 -> 0.92): All 3 cards flip 180deg uniformly while outer cards tilt simultaneously
+  const shrinkT = smoothstep(progress / 0.22);
+  const splitT = smoothstep((progress - 0.22) / 0.22);
+  const flipAndTiltT = smoothstep((progress - 0.44) / 0.48);
+  const stageScale = 1 - 0.085 * shrinkT;
 
   return (
     <section
@@ -477,21 +506,19 @@ export function HowItWorksFlip({
             <div className="sticky top-16 py-6">
               <div
                 className="relative mx-auto w-full"
-                style={{ perspective: "1600px" }}
+                style={{
+                  perspective: "1600px",
+                  transform: `scale(${stageScale})`,
+                  transformOrigin: "center center",
+                  willChange: "transform",
+                }}
               >
                 <div className="grid grid-cols-3">
                   {steps.map((step, idx) => {
-                    const start = 0.08 + idx * 0.09;
-                    const end = 0.62 + idx * 0.09;
-                    const flipT = smoothstep((progress - start) / (end - start));
-                    const splitT = smoothstep(progress / 0.45);
-                    const fanT = smoothstep((progress - 0.52) / 0.42);
-
-                    const rotateY = flipT * 180;
-                    const splitX = idx === 0 ? -6 * splitT : idx === 2 ? 6 * splitT : 0;
-                    const fanZ = idx === 0 ? -4.2 * fanT : idx === 2 ? 4.2 * fanT : 0;
-                    const fanY = idx === 1 ? -6 * fanT : 12 * fanT;
-                    const scale = 1 - 0.08 * splitT;
+                    const rotateY = flipAndTiltT * 180;
+                    const splitX = idx === 0 ? -22 * splitT : idx === 2 ? 22 * splitT : 0;
+                    const fanZ = idx === 0 ? -4.2 * flipAndTiltT : idx === 2 ? 4.2 * flipAndTiltT : 0;
+                    const fanY = idx === 1 ? -6 * flipAndTiltT : 12 * flipAndTiltT;
 
                     const innerRadius = Math.round(24 * splitT);
                     const frontRadius =
@@ -502,6 +529,8 @@ export function HowItWorksFlip({
                           : `${innerRadius}px 24px 24px ${innerRadius}px`;
 
                     const bgPos = idx === 0 ? "0% center" : idx === 1 ? "50% center" : "100% center";
+                    // Smooth subpixel overlap prevents any vertical crease when joined, easing cleanly to 1 as cards split
+                    const seamScaleX = 1 + 0.004 * (1 - splitT);
 
                     return (
                       <div
@@ -518,15 +547,12 @@ export function HowItWorksFlip({
                         }}
                         style={{
                           transformStyle: "preserve-3d",
-                          transform: `translate3d(${splitX}px, ${fanY}px, 0) rotateZ(${fanZ}deg) scale(${scale}) rotateY(${rotateY}deg)`,
-                          transition: isManualTransition
-                            ? `transform 760ms cubic-bezier(0.22, 1, 0.36, 1) ${idx * 70}ms`
-                            : "none",
+                          transform: `translate3d(${splitX}px, ${fanY}px, 0) rotateZ(${fanZ}deg) rotateY(${rotateY}deg)`,
                           willChange: "transform",
                         }}
                         className="relative h-[430px] @5xl:h-[470px] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-white/80 rounded-[24px]"
                       >
-                        {/* Front Face (1/3 slice of unified panoramic banner) */}
+                        {/* Front Face (1/3 slice of unified panoramic banner, zero crease when joined) */}
                         <div
                           style={{
                             backfaceVisibility: "hidden",
@@ -535,17 +561,18 @@ export function HowItWorksFlip({
                             backgroundImage: `url(${imageSrc})`,
                             backgroundSize: "300% 100%",
                             backgroundPosition: bgPos,
-                            transition: isManualTransition
-                              ? "border-radius 500ms ease"
-                              : "none",
+                            transform: `scaleX(${seamScaleX})`,
                           }}
-                          className="absolute inset-0 overflow-hidden bg-[#05070e] shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+                          className="absolute inset-0 overflow-hidden bg-[#05070e]"
                         >
-                          {/* Subtle edge border & hairline seam */}
+                          {/* Card border fades in only after the banner splits into 3 cards */}
                           <div
                             aria-hidden="true"
-                            style={{ borderRadius: frontRadius }}
-                            className="pointer-events-none absolute inset-0 border border-white/[0.08]"
+                            style={{
+                              borderRadius: frontRadius,
+                              borderColor: `rgba(255, 255, 255, ${0.1 * splitT})`,
+                            }}
+                            className="pointer-events-none absolute inset-0 border"
                           />
 
                           {/* Dark contrast scrim on the left panel for crisp headline legibility */}
