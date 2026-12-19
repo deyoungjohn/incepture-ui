@@ -10,6 +10,35 @@ export * from "./registry-meta";
 
 export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   {
+    slug: "how-it-works-flip",
+    index: "01",
+    title: "3D Flip How It Works",
+    categorySlug: "features",
+    category: "Features",
+    runtime: "client",
+    summary:
+      "Scroll-driven 3D split-and-flip workflow showcase that transforms a unified panoramic banner into three fanned gradient step cards with sculpted metallic emblems and click-to-flip controls.",
+    keywords: [
+      "how-it-works",
+      "steps",
+      "flip",
+      "3d",
+      "scroll",
+      "cards",
+      "workflow",
+      "process",
+    ],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        srcRelativePath: "registry/how-it-works-flip.tsx",
+        targetPath: "components/incepture/how-it-works-flip.tsx",
+        label: "how-it-works-flip.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
     slug: "openrail-globe-hero",
     index: "01",
     title: "OpenRail 3D Globe Hero",

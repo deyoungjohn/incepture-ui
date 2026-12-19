@@ -1,5 +1,6 @@
 "use client";
 
+import { HowItWorksFlip } from "@/registry/how-it-works-flip";
 import { OpenrailGlobeHero } from "@/registry/openrail-globe-hero";
 import { OpenrailRingCarousel } from "@/registry/openrail-ring-carousel";
 import { TemperClosingCta } from "@/registry/temper-closing-cta";
@@ -29,6 +30,8 @@ export function RegistryPreview({
   accentColor?: string;
 }) {
   switch (slug) {
+    case "how-it-works-flip":
+      return <HowItWorksFlip />;
     case "openrail-globe-hero":
       return <OpenrailGlobeHero />;
     case "openrail-ring-carousel":

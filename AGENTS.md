@@ -1,3 +1,7 @@
+# Project Rules
+
+1. **No Brand Names**: Never include brand names in the code, docs, UI, commit messages, PR titles, or anywhere else.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
