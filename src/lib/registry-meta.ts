@@ -1,5 +1,6 @@
 export type CategorySlug =
   | "hero"
+  | "cta"
   | "features"
   | "carousel"
   | "footer"
@@ -24,21 +25,28 @@ export const CATEGORIES: CategoryMeta[] = [
     label: "Hero",
     title: "Hero Sections",
     description:
-      "Above-the-fold landing heroes with fluted aurora lighting, split layouts, and responsive navigation.",
+      "Above-the-fold landing heroes with fluted aurora lighting, interactive 3D globes, split layouts, and responsive navigation.",
+  },
+  {
+    slug: "cta",
+    label: "CTA",
+    title: "Call to Action Sections",
+    description:
+      "High-converting closing CTA cards and vibrant accent bands with icon flow strips, fanned cards, and floating notices.",
   },
   {
     slug: "features",
     label: "Features",
     title: "Features & Showcases",
     description:
-      "Interactive 3D logo spheres, isometric prism accordions, smooth FAQs, and architectural metric bands.",
+      "Interactive 3D logo spheres, auto-advancing trust showcases, isometric prism accordions, smooth FAQs, and architectural metric bands.",
   },
   {
     slug: "carousel",
     label: "Carousel",
     title: "Carousels",
     description:
-      "Smooth hardware-accelerated spotlight carousels with keyboard, arrow, and dot navigation.",
+      "3D cylindrical momentum rings and smooth spotlight carousels with drag, keyboard, and arrow controls.",
   },
   {
     slug: "footer",

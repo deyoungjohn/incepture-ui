@@ -4,10 +4,10 @@ import { ThemeToggle } from "./theme-toggle";
 
 const PRIMARY_NAV = [
   { href: "/hero", label: "Hero" },
+  { href: "/cta", label: "CTA" },
   { href: "/features", label: "Features" },
   { href: "/carousel", label: "Carousel" },
   { href: "/footer", label: "Footer" },
-  { href: "/dashboard", label: "Dashboard" },
 ];
 
 export function SiteHeader() {

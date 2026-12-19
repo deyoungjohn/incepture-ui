@@ -10,9 +10,121 @@ export * from "./registry-meta";
 
 export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   {
+    slug: "openrail-globe-hero",
+    index: "01",
+    title: "OpenRail 3D Globe Hero",
+    categorySlug: "hero",
+    category: "Hero",
+    runtime: "client",
+    summary:
+      "1:1 OpenRail landing hero featuring a masked grid backdrop, dual pill CTAs, and an interactive Three.js dotted globe with orbiting chain icons and tap-to-settle chips.",
+    keywords: ["openrail", "globe", "hero", "threejs", "stablecoin", "near", "3d"],
+    dependencies: ["lucide-react", "three"],
+    files: [
+      {
+        srcRelativePath: "registry/openrail-globe-hero.tsx",
+        targetPath: "components/incepture/openrail-globe-hero.tsx",
+        label: "openrail-globe-hero.tsx",
+        type: "registry:block",
+      },
+      {
+        srcRelativePath: "registry/openrail-globe/world.js",
+        targetPath: "components/incepture/openrail-globe/world.js",
+        label: "openrail-globe/world.js",
+        type: "registry:component",
+      },
+      {
+        srcRelativePath: "registry/openrail-globe/world.d.ts",
+        targetPath: "components/incepture/openrail-globe/world.d.ts",
+        label: "openrail-globe/world.d.ts",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
+    slug: "openrail-ring-carousel",
+    index: "02",
+    title: "OpenRail 3D Ring Carousel",
+    categorySlug: "carousel",
+    category: "Carousel",
+    runtime: "client",
+    summary:
+      "1:1 OpenRail cylindrical 3D momentum ring showcase of app screens with speed-sensitive motion blur, pointer drag inertia, auto-rotation, and keyboard arrows.",
+    keywords: ["openrail", "ring", "carousel", "3d", "screens", "showcase", "momentum"],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        srcRelativePath: "registry/openrail-ring-carousel.tsx",
+        targetPath: "components/incepture/openrail-ring-carousel.tsx",
+        label: "openrail-ring-carousel.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    slug: "temper-closing-cta",
+    index: "03",
+    title: "Temper Closing CTA Card",
+    categorySlug: "cta",
+    category: "CTA",
+    runtime: "client",
+    summary:
+      "Byte-identical Temper closing CTA card with an overlapping token flow strip, brand mark, subtle atmospheric bottom glow, and dual action buttons.",
+    keywords: ["temper", "cta", "closing", "tokens", "card", "banner"],
+    dependencies: [],
+    files: [
+      {
+        srcRelativePath: "registry/temper-closing-cta.tsx",
+        targetPath: "components/incepture/temper-closing-cta.tsx",
+        label: "temper-closing-cta.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    slug: "openrail-band-cta",
+    index: "04",
+    title: "OpenRail Accent Band CTA",
+    categorySlug: "cta",
+    category: "CTA",
+    runtime: "client",
+    summary:
+      "Byte-identical OpenRail cobalt accent CTA band with decorative squiggle, dual pill CTAs, fanned gradient CoinCards, and floating payment toast notices.",
+    keywords: ["openrail", "cta", "band", "cards", "toast", "payments"],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        srcRelativePath: "registry/openrail-band-cta.tsx",
+        targetPath: "components/incepture/openrail-band-cta.tsx",
+        label: "openrail-band-cta.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
+    slug: "temper-trust-showcase",
+    index: "05",
+    title: "Temper Trust Showcase (Ash)",
+    categorySlug: "features",
+    category: "Features",
+    runtime: "client",
+    summary:
+      "Temper's auto-advancing 4-point trust & features showcase with ash progress sweep fill, dot-grid stage, ash bottom glow, and tilted rising visual cards.",
+    keywords: ["temper", "trust", "features", "ash", "progress", "showcase", "timeline"],
+    dependencies: ["lucide-react", "motion"],
+    files: [
+      {
+        srcRelativePath: "registry/temper-trust-showcase.tsx",
+        targetPath: "components/incepture/temper-trust-showcase.tsx",
+        label: "temper-trust-showcase.tsx",
+        type: "registry:block",
+      },
+    ],
+  },
+  {
     slug: "aurora-fluted-hero",
     aliases: ["aurora-hero"],
-    index: "01",
+    index: "06",
     title: "Aurora Fluted Hero",
     categorySlug: "hero",
     category: "Hero",

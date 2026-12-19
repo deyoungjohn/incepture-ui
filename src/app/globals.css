@@ -86,3 +86,90 @@ body {
   background: var(--accent);
   color: #000000;
 }
+
+/* Temper TrustShowcase progress sweep & rise animations */
+@keyframes temper-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes temper-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.temper-progress-fill {
+  transform-origin: left center;
+  animation: temper-progress-fill var(--progress-duration, 6000ms) linear forwards;
+  will-change: transform;
+}
+
+.temper-rise {
+  animation: temper-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+/* OpenRail Globe tap-to-settle floating chip */
+.globe-chip {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--line-strong);
+  font: 12px var(--font-mono);
+  color: var(--ink);
+  white-space: nowrap;
+  animation: globe-chip 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.globe-chip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3f46fe;
+}
+
+.globe-chip b {
+  color: #8b90ff;
+  font-weight: 500;
+}
+
+@keyframes globe-chip {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.9);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -16px) scale(1);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -46px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .temper-progress-fill,
+  .temper-rise {
+    animation: none !important;
+  }
+}

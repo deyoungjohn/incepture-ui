@@ -1,5 +1,10 @@
 "use client";
 
+import { OpenrailGlobeHero } from "@/registry/openrail-globe-hero";
+import { OpenrailRingCarousel } from "@/registry/openrail-ring-carousel";
+import { TemperClosingCta } from "@/registry/temper-closing-cta";
+import { OpenrailBandCta } from "@/registry/openrail-band-cta";
+import { TemperTrustShowcase } from "@/registry/temper-trust-showcase";
 import { AuroraHero } from "@/registry/aurora-hero";
 import { RotatingLogoSphere } from "@/registry/rotating-logo-sphere";
 import { ExchangeDashboard } from "@/registry/exchange-dashboard";
@@ -24,6 +29,16 @@ export function RegistryPreview({
   accentColor?: string;
 }) {
   switch (slug) {
+    case "openrail-globe-hero":
+      return <OpenrailGlobeHero />;
+    case "openrail-ring-carousel":
+      return <OpenrailRingCarousel />;
+    case "temper-closing-cta":
+      return <TemperClosingCta />;
+    case "openrail-band-cta":
+      return <OpenrailBandCta />;
+    case "temper-trust-showcase":
+      return <TemperTrustShowcase />;
     case "aurora-fluted-hero":
     case "aurora-hero":
       return <AuroraHero accentColor={accentColor} />;
