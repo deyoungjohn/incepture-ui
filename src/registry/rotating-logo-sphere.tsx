@@ -2,73 +2,16 @@
 
 import {
   useEffect,
-  useMemo,
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
 
-export interface SphereLogoItem {
-  id: string;
-  name: string;
-  accent: string;
-  icon:
-    | "triangle"
-    | "diamond"
-    | "bolt"
-    | "rings"
-    | "grid"
-    | "spark"
-    | "layers"
-    | "hex"
-    | "wave"
-    | "orbit"
-    | "prism"
-    | "cube";
-}
-
 export interface RotatingLogoSphereProps {
   heading?: string;
   subheading?: string;
-  radius?: number;
   autoRotateSpeed?: number;
-  items?: SphereLogoItem[];
 }
-
-const DEFAULT_LOGOS: SphereLogoItem[] = [
-  { id: "vercel", name: "Vercel", accent: "#ffffff", icon: "triangle" },
-  { id: "stripe", name: "Stripe", accent: "#635bff", icon: "layers" },
-  { id: "linear", name: "Linear", accent: "#5e6ad2", icon: "orbit" },
-  { id: "supabase", name: "Supabase", accent: "#3ecf8e", icon: "bolt" },
-  { id: "figma", name: "Figma", accent: "#f24e1e", icon: "grid" },
-  { id: "openai", name: "OpenAI", accent: "#10a37f", icon: "spark" },
-  { id: "cloudflare", name: "Cloudflare", accent: "#f38020", icon: "wave" },
-  { id: "tailwind", name: "Tailwind", accent: "#38bdf8", icon: "wave" },
-  { id: "prisma", name: "Prisma", accent: "#818cf8", icon: "prism" },
-  { id: "slack", name: "Slack", accent: "#e01e5a", icon: "grid" },
-  { id: "docker", name: "Docker", accent: "#2496ed", icon: "cube" },
-  { id: "redis", name: "Redis", accent: "#ef4444", icon: "diamond" },
-  { id: "raycast", name: "Raycast", accent: "#ff6363", icon: "spark" },
-  { id: "clerk", name: "Clerk", accent: "#8b5cf6", icon: "rings" },
-  { id: "sentry", name: "Sentry", accent: "#fb4226", icon: "triangle" },
-  { id: "turso", name: "Turso", accent: "#4ff8d2", icon: "hex" },
-  { id: "posthog", name: "PostHog", accent: "#f9bd2b", icon: "layers" },
-  { id: "anthropic", name: "Anthropic", accent: "#ef8a5b", icon: "prism" },
-  { id: "github", name: "GitHub", accent: "#e5e7eb", icon: "orbit" },
-  { id: "notion", name: "Notion", accent: "#f5f5f4", icon: "cube" },
-  { id: "resend", name: "Resend", accent: "#ffffff", icon: "diamond" },
-  { id: "postgres", name: "Postgres", accent: "#60a5fa", icon: "hex" },
-  { id: "planetscale", name: "PlanetScale", accent: "#e4e4e7", icon: "rings" },
-  { id: "neon", name: "Neon", accent: "#34d399", icon: "bolt" },
-  { id: "upstash", name: "Upstash", accent: "#10b981", icon: "layers" },
-  { id: "datadog", name: "Datadog", accent: "#a855f7", icon: "diamond" },
-  { id: "algolia", name: "Algolia", accent: "#3b82f6", icon: "orbit" },
-  { id: "twilio", name: "Twilio", accent: "#f43f5e", icon: "rings" },
-  { id: "shopify", name: "Shopify", accent: "#84cc16", icon: "hex" },
-  { id: "sanity", name: "Sanity", accent: "#f87171", icon: "cube" },
-  { id: "framer", name: "Framer", accent: "#38bdf8", icon: "prism" },
-  { id: "loom", name: "Loom", accent: "#818cf8", icon: "spark" },
-];
 
 type Quat = [number, number, number, number]; // [x, y, z, w]
 
@@ -95,8 +38,8 @@ function quatNormalize(q: Quat): Quat {
   return [q[0] / len, q[1] / len, q[2] / len, q[3] / len];
 }
 
-/** Converts a unit quaternion to a 3x3 rotation matrix (column-major for CSS matrix3d). */
-function quatToMatrix3(q: Quat): number[] {
+/** Converts a unit quaternion to a 3x3 column-major rotation matrix for WebGL uniformMatrix3fv. */
+function quatToMat3(q: Quat): Float32Array {
   const [x, y, z, w] = q;
   const xx = x * x;
   const yy = y * y;
@@ -108,7 +51,7 @@ function quatToMatrix3(q: Quat): number[] {
   const wy = w * y;
   const wz = w * z;
 
-  return [
+  return new Float32Array([
     1 - 2 * (yy + zz),
     2 * (xy + wz),
     2 * (xz - wy),
@@ -118,164 +61,346 @@ function quatToMatrix3(q: Quat): number[] {
     2 * (xz + wy),
     2 * (yz - wx),
     1 - 2 * (xx + yy),
-  ];
+  ]);
 }
 
-interface SpherePoint {
-  x: number;
-  y: number;
-  z: number;
-  lonDeg: number;
-  latDeg: number;
-}
+const ICON_COLORS = [
+  "#ffffff",
+  "#38bdf8",
+  "#4ade80",
+  "#f97316",
+  "#a78bfa",
+  "#f43f5e",
+  "#facc15",
+  "#2dd4bf",
+  "#818cf8",
+  "#fb7185",
+  "#34d399",
+  "#60a5fa",
+  "#f59e0b",
+  "#e879f9",
+  "#22d3ee",
+  "#ef8a5b",
+];
 
 /**
- * Midpoint Fibonacci lattice: distributes N points evenly on a unit sphere
- * WITHOUT placing any item on a dead pole (y = ±1).
+ * Generates a crisp 4x4 (1024x1024) offscreen Canvas2D sprite atlas of 16 geometric
+ * vector brand icons so the WebGL sphere shader can physically bend & curve each logo
+ * across the 3D spherical surface with zero pixelation.
  */
-function fibonacciSphere(count: number): SpherePoint[] {
-  const pts: SpherePoint[] = [];
-  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < count; i++) {
-    const y = 1 - ((i + 0.5) / count) * 2;
-    const r = Math.sqrt(Math.max(0, 1 - y * y));
-    const theta = goldenAngle * i;
-    const x = Math.sin(theta) * r;
-    const z = Math.cos(theta) * r;
+function createLogoAtlas(): HTMLCanvasElement {
+  const size = 1024;
+  const cols = 4;
+  const cell = size / cols;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return canvas;
 
-    // Exact spherical Euler angles for CSS `rotateY(lon) rotateX(lat) translateZ(R)`
-    const lonDeg = Math.atan2(x, z) * (180 / Math.PI);
-    const latDeg = -Math.asin(Math.max(-1, Math.min(1, y))) * (180 / Math.PI);
+  ctx.clearRect(0, 0, size, size);
 
-    pts.push({ x, y, z, lonDeg, latDeg });
+  for (let i = 0; i < 16; i++) {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const cx = col * cell + cell / 2;
+    const cy = row * cell + cell / 2;
+    const color = ICON_COLORS[i % ICON_COLORS.length];
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 14;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    switch (i % 12) {
+      case 0: // Triangle (Vercel-style)
+        ctx.beginPath();
+        ctx.moveTo(0, -56);
+        ctx.lineTo(62, 48);
+        ctx.lineTo(-62, 48);
+        ctx.closePath();
+        ctx.fill();
+        break;
+      case 1: // Diamond
+        ctx.beginPath();
+        ctx.moveTo(0, -60);
+        ctx.lineTo(60, 0);
+        ctx.lineTo(0, 60);
+        ctx.lineTo(-60, 0);
+        ctx.closePath();
+        ctx.fill();
+        break;
+      case 2: // Lightning Bolt
+        ctx.beginPath();
+        ctx.moveTo(10, -64);
+        ctx.lineTo(-46, 8);
+        ctx.lineTo(2, 8);
+        ctx.lineTo(-10, 64);
+        ctx.lineTo(46, -8);
+        ctx.lineTo(-2, -8);
+        ctx.closePath();
+        ctx.fill();
+        break;
+      case 3: // Concentric Rings
+        ctx.beginPath();
+        ctx.arc(0, 0, 52, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, 20, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+      case 4: // 2x2 Rounded Grid
+        for (const [gx, gy, alpha] of [
+          [-46, -46, 1],
+          [8, -46, 0.65],
+          [-46, 8, 0.65],
+          [8, 8, 1],
+        ] as const) {
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          ctx.roundRect(gx, gy, 38, 38, 10);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        break;
+      case 5: // 8-Ray Spark
+        for (let a = 0; a < 4; a++) {
+          const rad = (a * Math.PI) / 4;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(rad) * -56, Math.sin(rad) * -56);
+          ctx.lineTo(Math.cos(rad) * 56, Math.sin(rad) * 56);
+          ctx.stroke();
+        }
+        break;
+      case 6: // Stacked Layers
+        ctx.beginPath();
+        ctx.moveTo(0, -54);
+        ctx.lineTo(58, -18);
+        ctx.lineTo(0, 18);
+        ctx.lineTo(-58, -18);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-54, 18);
+        ctx.lineTo(0, 52);
+        ctx.lineTo(54, 18);
+        ctx.stroke();
+        break;
+      case 7: // Hexagon
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = (k * Math.PI) / 3 - Math.PI / 6;
+          const px = Math.cos(a) * 56;
+          const py = Math.sin(a) * 56;
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+        break;
+      case 8: // Dual Waves
+        for (const offset of [-20, 22]) {
+          ctx.beginPath();
+          ctx.moveTo(-56, offset);
+          ctx.bezierCurveTo(-24, offset - 32, 24, offset + 32, 56, offset);
+          ctx.stroke();
+        }
+        break;
+      case 9: // Orbital Ring + Core
+        ctx.save();
+        ctx.rotate(-0.55);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 60, 26, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+        ctx.beginPath();
+        ctx.arc(0, 0, 18, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+      case 10: // Split Prism
+        ctx.beginPath();
+        ctx.moveTo(0, -58);
+        ctx.lineTo(58, 48);
+        ctx.lineTo(-58, 48);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, -56);
+        ctx.lineTo(0, 48);
+        ctx.stroke();
+        break;
+      case 11: // Isometric Cube
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = (k * Math.PI) / 3 - Math.PI / 2;
+          const px = Math.cos(a) * 56;
+          const py = Math.sin(a) * 56;
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, -56);
+        ctx.lineTo(0, 0);
+        ctx.lineTo(48, 28);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-48, 28);
+        ctx.stroke();
+        break;
+    }
+
+    ctx.restore();
   }
-  return pts;
+
+  return canvas;
 }
 
-function LogoGlyph({ type, color }: { type: SphereLogoItem["icon"]; color: string }) {
-  return (
-    <svg
-      className="h-5 w-5"
-      viewBox="0 0 24 24"
-      fill="none"
-      style={{ color }}
-      aria-hidden="true"
-    >
-      {type === "triangle" && (
-        <path d="M12 4.5 20 18.5H4L12 4.5Z" fill="currentColor" />
-      )}
-      {type === "diamond" && (
-        <path d="M12 3.5 20.5 12 12 20.5 3.5 12 12 3.5Z" fill="currentColor" />
-      )}
-      {type === "bolt" && (
-        <path d="M13 2.5 5.5 13h6l-1 8.5L18.5 11h-6l.5-8.5Z" fill="currentColor" />
-      )}
-      {type === "rings" && (
-        <>
-          <circle cx="12" cy="12" r="7.5" stroke="currentColor" strokeWidth="2.2" />
-          <circle cx="12" cy="12" r="3" fill="currentColor" />
-        </>
-      )}
-      {type === "grid" && (
-        <>
-          <rect x="4" y="4" width="6.5" height="6.5" rx="2" fill="currentColor" />
-          <rect x="13.5" y="4" width="6.5" height="6.5" rx="2" fill="currentColor" opacity="0.7" />
-          <rect x="4" y="13.5" width="6.5" height="6.5" rx="2" fill="currentColor" opacity="0.7" />
-          <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2" fill="currentColor" />
-        </>
-      )}
-      {type === "spark" && (
-        <path
-          d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"
-          stroke="currentColor"
-          strokeWidth="2.1"
-          strokeLinecap="round"
-        />
-      )}
-      {type === "layers" && (
-        <>
-          <path d="M12 4 20 8.5 12 13 4 8.5 12 4Z" fill="currentColor" />
-          <path
-            d="M4 13.5 12 18l8-4.5"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </>
-      )}
-      {type === "hex" && (
-        <path
-          d="M12 3.5 19.5 7.75v8.5L12 20.5l-7.5-4.25v-8.5L12 3.5Z"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinejoin="round"
-        />
-      )}
-      {type === "wave" && (
-        <path
-          d="M3.5 10.5c2-3 4.5-3 6.5 0s4.5 3 6.5 0 2.5-2 4-1.5M3.5 15.5c2-3 4.5-3 6.5 0s4.5 3 6.5 0 2.5-2 4-1.5"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-      )}
-      {type === "orbit" && (
-        <>
-          <ellipse
-            cx="12"
-            cy="12"
-            rx="8.5"
-            ry="4"
-            transform="rotate(-32 12 12)"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <circle cx="12" cy="12" r="2.6" fill="currentColor" />
-        </>
-      )}
-      {type === "prism" && (
-        <path
-          d="M12 3.5 20 18.5H4L12 3.5Zm0 0v15"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-      )}
-      {type === "cube" && (
-        <path
-          d="M12 3.5 19.5 7.5v9L12 20.5l-7.5-4v-9L12 3.5Zm0 0V12m0 0 7.5-4.5M12 12 4.5 7.5"
-          stroke="currentColor"
-          strokeWidth="1.9"
-          strokeLinejoin="round"
-        />
-      )}
-    </svg>
-  );
-}
+const VERT = `
+  attribute vec2 aPos;
+  void main() {
+    gl_Position = vec4(aPos, 0.0, 1.0);
+  }
+`;
+
+/**
+ * Ray-sphere intersection + Equiangular Cube-Sphere (6 faces x 3x3 = 54 curved tiles).
+ * Every rounded tile and its icon physically bends, curves, and foreshortens around
+ * the 3D spherical surface and circumference with zero polar pinching.
+ */
+const FRAG = `
+  #ifdef GL_FRAGMENT_PRECISION_HIGH
+  precision highp float;
+  #else
+  precision mediump float;
+  #endif
+
+  uniform vec2 uRes;
+  uniform mat3 uRot;
+  uniform sampler2D uAtlas;
+
+  const float PI = 3.14159265359;
+  const float GRID = 3.0; // 3x3 tiles per cube face = 54 curved tiles across the globe
+
+  float sdRoundBox(vec2 p, vec2 b, float r) {
+    vec2 q = abs(p) - b + r;
+    return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+  }
+
+  void main() {
+    vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / (0.5 * min(uRes.x, uRes.y));
+
+    // Perspective camera ray intersecting a unit sphere at the origin
+    vec3 ro = vec3(0.0, 0.0, 2.75);
+    vec3 rd = normalize(vec3(uv, -2.18));
+
+    float b = dot(ro, rd);
+    float c = dot(ro, ro) - 1.0;
+    float h = b * b - c;
+
+    if (h < 0.0) {
+      gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
+      return;
+    }
+
+    float t = -b - sqrt(h);
+    vec3 hitPos = ro + rd * t;
+    vec3 N = normalize(hitPos);
+    vec3 V = -rd;
+
+    // Anti-aliased outer sphere edge
+    float limb = max(dot(N, V), 0.0);
+    float sphereAlpha = smoothstep(0.0, 0.075, limb);
+
+    // Rotate surface point into object space using the live trackball rotation matrix
+    vec3 P = uRot * N;
+    vec3 aP = abs(P);
+
+    // Equiangular Cube-Sphere projection: maps P to (faceUV in [-1, 1]^2, faceId in 0..5)
+    vec2 faceUV;
+    float faceId;
+    if (aP.x >= aP.y && aP.x >= aP.z) {
+      float s = P.x > 0.0 ? 1.0 : -1.0;
+      faceUV = vec2(-s * P.z, P.y) / aP.x;
+      faceId = P.x > 0.0 ? 0.0 : 1.0;
+    } else if (aP.y >= aP.x && aP.y >= aP.z) {
+      float s = P.y > 0.0 ? 1.0 : -1.0;
+      faceUV = vec2(P.x, -s * P.z) / aP.y;
+      faceId = P.y > 0.0 ? 2.0 : 3.0;
+    } else {
+      float s = P.z > 0.0 ? 1.0 : -1.0;
+      faceUV = vec2(s * P.x, P.y) / aP.z;
+      faceId = P.z > 0.0 ? 4.0 : 5.0;
+    }
+
+    // Equiangular warp equalizes tile size across the entire sphere
+    faceUV = atan(faceUV) * (4.0 / PI);
+
+    // Subdivide face into GRID x GRID curved tiles
+    vec2 g = (faceUV * 0.5 + 0.5) * GRID;
+    vec2 cell = floor(clamp(g, 0.0, GRID - 0.0001));
+    vec2 local = fract(g) - 0.5; // [-0.5, 0.5]^2 curved tile UV
+
+    // Rounded-square tile SDF in curved spherical UV space
+    float dTile = sdRoundBox(local, vec2(0.395), 0.105);
+    float tileMask = 1.0 - smoothstep(-0.012, 0.014, dTile);
+    float borderMask = (1.0 - smoothstep(0.0, 0.022, abs(dTile))) * 0.42;
+
+    // Pick one of 16 vector icons from the 4x4 atlas deterministically per curved tile
+    float tileIndex = mod(faceId * 9.0 + cell.y * 3.0 + cell.x * 5.0, 16.0);
+    vec2 atlasCell = vec2(mod(tileIndex, 4.0), floor(tileIndex / 4.0));
+    vec2 iconLocal = (local / 0.64) + 0.5;
+    float insideIcon =
+      step(0.0, iconLocal.x) * step(iconLocal.x, 1.0) *
+      step(0.0, iconLocal.y) * step(iconLocal.y, 1.0);
+
+    // Flip Y for Canvas2D top-down atlas coordinates
+    vec2 atlasUV = (atlasCell + vec2(iconLocal.x, 1.0 - iconLocal.y)) / 4.0;
+    vec4 iconTex = texture2D(uAtlas, atlasUV) * insideIcon * tileMask;
+
+    // 3D Spherical Lighting
+    vec3 L = normalize(vec3(-0.45, 0.65, 0.85));
+    vec3 H = normalize(L + V);
+    float diff = 0.55 + 0.45 * max(dot(N, L), 0.0);
+    float spec = pow(max(dot(N, H), 0.0), 36.0) * 0.28;
+    float fresnel = pow(1.0 - limb, 2.4);
+
+    // Base obsidian sphere + curved glossy tile surface + bent logo icon
+    vec3 baseSphere = vec3(0.022, 0.023, 0.028) * diff + vec3(0.04, 0.045, 0.06) * fresnel;
+    vec3 tileSurface = vec3(0.085, 0.088, 0.105) * diff + vec3(spec);
+    tileSurface += vec3(0.32, 0.34, 0.40) * borderMask;
+
+    vec3 col = mix(baseSphere, tileSurface, tileMask);
+    col = mix(col, iconTex.rgb * (0.78 + 0.32 * diff), iconTex.a);
+
+    // Smooth spherical horizon shading so tiles gently wrap into shadow at the circumference
+    float horizonShade = smoothstep(0.02, 0.48, limb);
+    col *= 0.28 + 0.72 * horizonShade;
+
+    gl_FragColor = vec4(col * sphereAlpha, sphereAlpha);
+  }
+`;
 
 export function RotatingLogoSphere({
   heading = "Connects with the tools your team already ships on.",
-  subheading = "Drag the 3D sphere in any direction to explore integrations. Logos wrap smoothly onto the spherical surface with true 3D perspective and trackball momentum.",
-  radius = 156,
-  autoRotateSpeed = 0.0048,
-  items = DEFAULT_LOGOS,
+  subheading = "Drag the 3D sphere in any direction to explore integrations. Every tile and logo physically bends and curves around the spherical surface with real optical perspective.",
+  autoRotateSpeed = 0.0055,
 }: RotatingLogoSphereProps) {
-  const basePoints = useMemo(() => fibonacciSphere(items.length), [items.length]);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [dragging, setDragging] = useState(false);
 
-  const [quat, setQuat] = useState<Quat>(() =>
+  const quatRef = useRef<Quat>(
     quatNormalize(
       quatMultiply(
-        quatFromAxisAngle(1, 0, 0, -0.22),
-        quatFromAxisAngle(0, 1, 0, 0.35)
+        quatFromAxisAngle(1, 0, 0, -0.25),
+        quatFromAxisAngle(0, 1, 0, 0.4)
       )
     )
   );
-  const [hovered, setHovered] = useState<string | null>(null);
-  const [dragging, setDragging] = useState(false);
-
-  // Trackball angular velocity (radians/frame around screen X and Y axes)
-  const velRef = useRef({ vx: autoRotateSpeed * 0.28, vy: autoRotateSpeed });
+  const velRef = useRef({ vx: autoRotateSpeed * 0.32, vy: autoRotateSpeed });
   const dragRef = useRef<{ active: boolean; lastX: number; lastY: number }>({
     active: false,
     lastX: 0,
@@ -283,13 +408,97 @@ export function RotatingLogoSphere({
   });
 
   useEffect(() => {
-    let raf = 0;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
 
-    const tick = () => {
+    const gl = canvas.getContext("webgl", {
+      alpha: true,
+      antialias: true,
+      depth: false,
+      stencil: false,
+      premultipliedAlpha: true,
+      powerPreference: "high-performance",
+    });
+    if (!gl) return;
+
+    function compile(type: number, source: string) {
+      const shader = gl!.createShader(type);
+      if (!shader) throw new Error("Failed to create shader");
+      gl!.shaderSource(shader, source);
+      gl!.compileShader(shader);
+      if (!gl!.getShaderParameter(shader, gl!.COMPILE_STATUS)) {
+        const log = gl!.getShaderInfoLog(shader);
+        gl!.deleteShader(shader);
+        throw new Error(log || "Shader compile error");
+      }
+      return shader;
+    }
+
+    const program = gl.createProgram();
+    if (!program) return;
+    gl.attachShader(program, compile(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    gl.useProgram(program);
+
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 3, -1, -1, 3]),
+      gl.STATIC_DRAW
+    );
+    const aPos = gl.getAttribLocation(program, "aPos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    // Upload high-res 1024x1024 vector logo atlas with mipmaps
+    const atlasCanvas = createLogoAtlas();
+    const texture = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.RGBA,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      atlasCanvas
+    );
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+
+    const uRes = gl.getUniformLocation(program, "uRes");
+    const uRot = gl.getUniformLocation(program, "uRot");
+    const uAtlas = gl.getUniformLocation(program, "uAtlas");
+    gl.uniform1i(uAtlas, 0);
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
+      const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      gl.viewport(0, 0, w, h);
+    };
+
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let raf = 0;
+
+    const render = () => {
       if (!dragRef.current.active) {
-        const targetVy = reduced ? 0 : autoRotateSpeed;
-        const targetVx = reduced ? 0 : autoRotateSpeed * 0.28;
+        const targetVy = reducedMotion.matches ? 0 : autoRotateSpeed;
+        const targetVx = reducedMotion.matches ? 0 : autoRotateSpeed * 0.32;
 
         const vx = velRef.current.vx * 0.94 + targetVx * 0.06;
         const vy = velRef.current.vy * 0.94 + targetVy * 0.06;
@@ -298,52 +507,62 @@ export function RotatingLogoSphere({
         const speed = Math.hypot(vx, vy);
         if (speed > 0.00005) {
           const deltaQ = quatFromAxisAngle(vx, vy, 0, speed);
-          setQuat((prev) => quatNormalize(quatMultiply(deltaQ, prev)));
+          quatRef.current = quatNormalize(quatMultiply(deltaQ, quatRef.current));
         }
       }
-      raf = requestAnimationFrame(tick);
+
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniformMatrix3fv(uRot, false, quatToMat3(quatRef.current));
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      raf = requestAnimationFrame(render);
     };
 
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(render);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      gl.deleteTexture(texture);
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+    };
   }, [autoRotateSpeed]);
 
-  function onPointerDown(e: ReactPointerEvent<HTMLDivElement>) {
+  function onPointerDown(e: ReactPointerEvent<HTMLCanvasElement>) {
     e.currentTarget.setPointerCapture(e.pointerId);
     dragRef.current = { active: true, lastX: e.clientX, lastY: e.clientY };
     setDragging(true);
   }
 
-  function onPointerMove(e: ReactPointerEvent<HTMLDivElement>) {
+  function onPointerMove(e: ReactPointerEvent<HTMLCanvasElement>) {
     if (!dragRef.current.active) return;
     const dx = e.clientX - dragRef.current.lastX;
     const dy = e.clientY - dragRef.current.lastY;
     dragRef.current.lastX = e.clientX;
     dragRef.current.lastY = e.clientY;
 
-    const vy = dx * 0.007;
-    const vx = -dy * 0.007;
+    // Invert drag axis so dragging right rotates the front face right
+    const vy = -dx * 0.007;
+    const vx = dy * 0.007;
     velRef.current = { vx, vy };
 
     const angle = Math.hypot(vx, vy);
     if (angle > 0.00001) {
       const deltaQ = quatFromAxisAngle(vx, vy, 0, angle);
-      setQuat((prev) => quatNormalize(quatMultiply(deltaQ, prev)));
+      quatRef.current = quatNormalize(quatMultiply(deltaQ, quatRef.current));
     }
   }
 
-  function onPointerUp(e: ReactPointerEvent<HTMLDivElement>) {
+  function onPointerUp(e: ReactPointerEvent<HTMLCanvasElement>) {
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
     dragRef.current.active = false;
     setDragging(false);
   }
-
-  const m = quatToMatrix3(quat);
-  const sphereMatrix = `matrix3d(${m[0]},${m[1]},${m[2]},0,${m[3]},${m[4]},${m[5]},0,${m[6]},${m[7]},${m[8]},0,0,0,0,1)`;
-
-  const activeItem = hovered ? items.find((i) => i.id === hovered) : null;
 
   return (
     <section className="@container w-full bg-black text-white px-5 @2xl:px-8 py-14 @2xl:py-20">
@@ -363,7 +582,7 @@ export function RotatingLogoSphere({
             <div className="pt-2 flex flex-wrap items-center gap-3 text-xs font-mono text-neutral-400">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#ef8a5b]" />
-                {activeItem ? activeItem.name : `${items.length} integrations`}
+                54 curved tiles · WebGL
               </span>
               <span className="text-neutral-500">
                 {dragging ? "Spinning..." : "Drag to rotate"}
@@ -372,78 +591,18 @@ export function RotatingLogoSphere({
           </div>
 
           <div className="@4xl:col-span-7 flex items-center justify-center">
-            <div
+            <canvas
+              ref={canvasRef}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
               onPointerCancel={onPointerUp}
-              role="region"
-              aria-label="Interactive rotating 3D logo sphere"
-              className={`relative flex h-[350px] @2xl:h-[400px] w-full max-w-[420px] select-none items-center justify-center touch-none ${
+              role="img"
+              aria-label="Interactive rotating 3D sphere wrapped with curved integration logos"
+              className={`h-[340px] w-[340px] @2xl:h-[400px] @2xl:w-[400px] select-none touch-none ${
                 dragging ? "cursor-grabbing" : "cursor-grab"
               }`}
-              style={{ perspective: "920px" }}
-            >
-              {/* Subtle spherical core shadow so the globe reads as a solid 3D form */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute rounded-full"
-                style={{
-                  width: `${radius * 2.02}px`,
-                  height: `${radius * 2.02}px`,
-                  background:
-                    "radial-gradient(circle at 38% 32%, rgba(255,255,255,0.06) 0%, rgba(16,16,22,0.55) 55%, rgba(0,0,0,0.92) 86%, transparent 100%)",
-                  boxShadow: "inset 0 0 40px rgba(0,0,0,0.85)",
-                }}
-              />
-
-              {/* True CSS 3D Sphere Stage */}
-              <div
-                className="relative h-0 w-0"
-                style={{
-                  transformStyle: "preserve-3d",
-                  transform: sphereMatrix,
-                }}
-              >
-                {basePoints.map((pt, i) => {
-                  const item = items[i];
-                  // Compute world-space Z depth after quaternion rotation
-                  const z = m[2] * pt.x + m[5] * pt.y + m[8] * pt.z;
-                  // Smoothly fade out tiles past the horizon so the front hemisphere stays crisp
-                  const opacity = Math.max(0, Math.min(1, (z + 0.22) / 0.85));
-                  const isHovered = hovered === item.id;
-
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-label={item.name}
-                      onMouseEnter={() => setHovered(item.id)}
-                      onMouseLeave={() => setHovered(null)}
-                      onFocus={() => setHovered(item.id)}
-                      onBlur={() => setHovered(null)}
-                      style={{
-                        transform: `translate(-50%, -50%) rotateY(${pt.lonDeg.toFixed(
-                          2
-                        )}deg) rotateX(${pt.latDeg.toFixed(
-                          2
-                        )}deg) translateZ(${radius}px)${isHovered ? " scale(1.14)" : ""}`,
-                        opacity,
-                        backfaceVisibility: "hidden",
-                        WebkitBackfaceVisibility: "hidden",
-                        pointerEvents: z > -0.05 ? "auto" : "none",
-                        boxShadow: isHovered
-                          ? `0 0 22px -2px ${item.accent}80, inset 0 1px 0 rgba(255,255,255,0.35)`
-                          : "inset 0 1px 0 rgba(255,255,255,0.16), 0 10px 22px rgba(0,0,0,0.65)",
-                      }}
-                      className="absolute left-0 top-0 flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-[#121218]/95 transition-[box-shadow,border-color] duration-200 hover:border-white/40 outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-                    >
-                      <LogoGlyph type={item.icon} color={item.accent} />
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            />
           </div>
         </div>
       </div>
