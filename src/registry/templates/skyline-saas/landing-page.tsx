@@ -153,7 +153,7 @@ export function SkylineSaasLanding({
       {/* =====================================================================
           SECTION 1: ATMOSPHERIC SKY-BLUE CLOUD HERO + FLOATING GLASS NAVBAR
          ===================================================================== */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#0b63f6] via-[#2b87ff] to-white dark:from-[#04143d] dark:via-[#0b2c78] dark:to-[#050811] pb-16 @3xl:pb-24">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#0b63f6] via-[#2b87ff] to-white dark:from-[#04143d] dark:via-[#0b2c78] dark:to-[#050811] pb-20 @3xl:pb-28">
         {/* Bespoke atmospheric sky-blue to white clouds backdrop */}
         <div
           aria-hidden="true"
@@ -165,7 +165,7 @@ export function SkylineSaasLanding({
         {/* Soft legibility tint behind the left hero copy so text stays crisp over bright clouds */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_46%,rgba(11,99,246,0.38),transparent_58%)] dark:bg-[radial-gradient(ellipse_at_50%_20%,rgba(24,112,255,0.28),transparent_65%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_44%,rgba(11,99,246,0.52),transparent_62%)] dark:bg-[radial-gradient(ellipse_at_50%_20%,rgba(24,112,255,0.28),transparent_65%)]"
         />
         {/* Smooth bottom fade into pure #ffffff / #050811 */}
         <div
@@ -769,9 +769,9 @@ export function SkylineSaasLanding({
           })}
         </div>
 
-        {/* Symmetrical Connector Hub Diagram */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4 @3xl:gap-6">
-          <div className="flex items-center gap-3 @3xl:gap-4">
+        {/* Symmetrical Connector Hub Diagram with Soft Tracks */}
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3 @3xl:gap-4">
+          <div className="flex items-center gap-3 @3xl:gap-4 rounded-2xl border border-[#e5edf8] dark:border-white/10 bg-[#f8faff]/90 dark:bg-[#0b1120] px-4 py-3">
             {LEFT_CONNECTORS.map(({ label, bg, category, icon: Icon }) => {
               const highlighted =
                 activeCategory === "All" || activeCategory === category;
@@ -779,31 +779,45 @@ export function SkylineSaasLanding({
                 <div
                   key={label}
                   title={label}
-                  className={`flex h-12 w-12 items-center justify-center rounded-xl border border-[#e5edf8] dark:border-white/10 bg-white dark:bg-[#0e1629] shadow-sm transition-all ${
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl border border-[#e5edf8] dark:border-white/10 bg-white dark:bg-[#0e1629] shadow-sm transition-all ${
                     highlighted ? "opacity-100 scale-100" : "opacity-35 scale-95"
                   }`}
                 >
                   <span
                     style={{ backgroundColor: bg }}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-white"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-white"
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon className="h-3.5 w-3.5" />
                   </span>
                 </div>
               );
             })}
           </div>
 
-          <div className="hidden @3xl:block h-px w-10 border-t border-dashed border-[#b9d0f6] dark:border-white/20" />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 44 24"
+            className="hidden @3xl:block h-6 w-11 text-[#b9d0f6] dark:text-white/20"
+            fill="none"
+          >
+            <path d="M0 12 H44" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" />
+          </svg>
 
           {/* Glowing Center Hub */}
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2b82ff] to-[#0b57eb] text-white shadow-[0_16px_38px_-8px_rgba(24,112,255,0.52)] ring-4 ring-[#eaf2ff] dark:ring-[#1870ff]/25">
             <Layers className="h-7 w-7" />
           </div>
 
-          <div className="hidden @3xl:block h-px w-10 border-t border-dashed border-[#b9d0f6] dark:border-white/20" />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 44 24"
+            className="hidden @3xl:block h-6 w-11 text-[#b9d0f6] dark:text-white/20"
+            fill="none"
+          >
+            <path d="M0 12 H44" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" />
+          </svg>
 
-          <div className="flex items-center gap-3 @3xl:gap-4">
+          <div className="flex items-center gap-3 @3xl:gap-4 rounded-2xl border border-[#e5edf8] dark:border-white/10 bg-[#f8faff]/90 dark:bg-[#0b1120] px-4 py-3">
             {RIGHT_CONNECTORS.map(({ label, bg, category, icon: Icon }) => {
               const highlighted =
                 activeCategory === "All" || activeCategory === category;
@@ -811,15 +825,15 @@ export function SkylineSaasLanding({
                 <div
                   key={label}
                   title={label}
-                  className={`flex h-12 w-12 items-center justify-center rounded-xl border border-[#e5edf8] dark:border-white/10 bg-white dark:bg-[#0e1629] shadow-sm transition-all ${
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl border border-[#e5edf8] dark:border-white/10 bg-white dark:bg-[#0e1629] shadow-sm transition-all ${
                     highlighted ? "opacity-100 scale-100" : "opacity-35 scale-95"
                   }`}
                 >
                   <span
                     style={{ backgroundColor: bg }}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-white"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-white"
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon className="h-3.5 w-3.5" />
                   </span>
                 </div>
               );
@@ -871,97 +885,105 @@ export function SkylineSaasLanding({
         </div>
 
         <div className="mt-10 grid grid-cols-1 @3xl:grid-cols-2 gap-6">
-          {/* Pro Plan (Highlighted top blue border glow) */}
-          <div className="relative overflow-hidden rounded-3xl border border-[#c5dcff] dark:border-[#1870ff]/40 bg-white dark:bg-[#0b1120] p-7 shadow-[0_20px_50px_-22px_rgba(24,112,255,0.22)]">
+          {/* Pro Plan (Two-tone card with soft cobalt top-left aura) */}
+          <div className="relative overflow-hidden rounded-3xl border border-[#b8d4ff] dark:border-[#1870ff]/45 bg-white dark:bg-[#0b1120] shadow-[0_22px_54px_-22px_rgba(24,112,255,0.28)] flex flex-col justify-between">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#6cb0ff] via-[#1870ff] to-[#6cb0ff]"
+              className="pointer-events-none absolute -top-16 -left-16 h-40 w-40 rounded-full bg-[#1870ff]/12 blur-2xl"
             />
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#1870ff] text-white">
-                <Sparkles className="h-4 w-4" />
-              </span>
-              <h3 className="text-lg font-semibold text-slate-950 dark:text-white">Pro Plan</h3>
-            </div>
-            <p className="mt-2.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              Everything growing teams need to automate workflows and ship faster.
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#eef3fb] dark:border-white/10 pb-6">
-              <Link
-                href={linkTo("app")}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1870ff] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_10px_24px_-8px_rgba(24,112,255,0.45)] transition hover:bg-[#0b57eb]"
-              >
-                <span>Get Started</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-              <div className="flex items-baseline gap-1">
-                <span className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white tabular-nums">
-                  ${annualBilling ? 24 : 29}
+            <div className="relative p-7">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#1870ff] text-white">
+                  <Sparkles className="h-4 w-4" />
                 </span>
-                <span className="text-xs text-slate-400">/mo</span>
+                <h3 className="text-lg font-semibold text-slate-950 dark:text-white">Pro Plan</h3>
+              </div>
+              <p className="mt-2.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                Everything growing teams need to automate workflows and ship faster.
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <Link
+                  href={linkTo("app")}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1870ff] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_10px_24px_-8px_rgba(24,112,255,0.45)] transition hover:bg-[#0b57eb]"
+                >
+                  <span>Get Started</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <div className="flex items-baseline gap-1">
+                  <span className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white tabular-nums">
+                    ${annualBilling ? 24 : 29}
+                  </span>
+                  <span className="text-xs text-slate-400">/mo</span>
+                </div>
               </div>
             </div>
 
-            <ul className="mt-6 grid grid-cols-2 gap-3 text-xs text-slate-600 dark:text-slate-300">
-              {[
-                "Unlimited workflows",
-                "AI assistant included",
-                "Real-time analytics",
-                "50+ native connectors",
-                "Role permissions",
-                "Priority chat support",
-              ].map((feat) => (
-                <li key={feat} className="flex items-center gap-2">
-                  <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#eaf2ff] dark:bg-[#1870ff]/20 text-[#1870ff] dark:text-[#60a5fa]">
-                    <Check className="h-2.5 w-2.5" />
-                  </span>
-                  <span>{feat}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="border-t border-[#e8f0fc] dark:border-white/10 bg-[#f5f9ff] dark:bg-[#080d1a] px-7 py-6">
+              <ul className="grid grid-cols-2 gap-3 text-xs text-slate-600 dark:text-slate-300">
+                {[
+                  "Unlimited workflows",
+                  "AI assistant included",
+                  "Real-time analytics",
+                  "50+ native connectors",
+                  "Role permissions",
+                  "Priority chat support",
+                ].map((feat) => (
+                  <li key={feat} className="flex items-center gap-2">
+                    <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#1870ff] text-white">
+                      <Check className="h-2.5 w-2.5" />
+                    </span>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          {/* Enterprise Plan */}
-          <div className="rounded-3xl border border-[#e5edf8] dark:border-white/10 bg-white dark:bg-[#0b1120] p-7 shadow-[0_12px_32px_-16px_rgba(15,23,42,0.08)]">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#eaf2ff] dark:bg-[#1870ff]/20 text-[#1870ff] dark:text-[#60a5fa]">
-                <Shield className="h-4 w-4" />
-              </span>
-              <h3 className="text-lg font-semibold text-slate-950 dark:text-white">Enterprise</h3>
-            </div>
-            <p className="mt-2.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              Custom governance, dedicated onboarding, and tailored SLAs for large orgs.
-            </p>
+          {/* Enterprise Plan (Two-tone card) */}
+          <div className="overflow-hidden rounded-3xl border border-[#e5edf8] dark:border-white/10 bg-white dark:bg-[#0b1120] shadow-[0_12px_32px_-16px_rgba(15,23,42,0.08)] flex flex-col justify-between">
+            <div className="p-7">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#eaf2ff] dark:bg-[#1870ff]/20 text-[#1870ff] dark:text-[#60a5fa]">
+                  <Shield className="h-4 w-4" />
+                </span>
+                <h3 className="text-lg font-semibold text-slate-950 dark:text-white">Enterprise</h3>
+              </div>
+              <p className="mt-2.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                Custom governance, dedicated onboarding, and tailored SLAs for large orgs.
+              </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#eef3fb] dark:border-white/10 pb-6">
-              <Link
-                href={linkTo("demo")}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#d5e3f8] dark:border-white/15 bg-white dark:bg-[#131d33] px-5 py-2.5 text-xs font-semibold text-slate-900 dark:text-white transition hover:bg-[#f5f8ff] dark:hover:bg-[#1a2744]"
-              >
-                <span>Contact Sales</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#1870ff] dark:text-[#60a5fa]" />
-              </Link>
-              <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">Custom</span>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <Link
+                  href={linkTo("demo")}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#d5e3f8] dark:border-white/15 bg-white dark:bg-[#131d33] px-5 py-2.5 text-xs font-semibold text-slate-900 dark:text-white transition hover:bg-[#f5f8ff] dark:hover:bg-[#1a2744]"
+                >
+                  <span>Contact Sales</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#1870ff] dark:text-[#60a5fa]" />
+                </Link>
+                <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">Custom</span>
+              </div>
             </div>
 
-            <ul className="mt-6 grid grid-cols-2 gap-3 text-xs text-slate-600 dark:text-slate-300">
-              {[
-                "SSO & SAML 2.0",
-                "Dedicated SLA",
-                "Audit log exports",
-                "Custom data residency",
-                "Dedicated CSM",
-                "Volume seat discounts",
-              ].map((feat) => (
-                <li key={feat} className="flex items-center gap-2">
-                  <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#eaf2ff] dark:bg-[#1870ff]/20 text-[#1870ff] dark:text-[#60a5fa]">
-                    <Check className="h-2.5 w-2.5" />
-                  </span>
-                  <span>{feat}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="border-t border-[#eef3fb] dark:border-white/10 bg-[#f7faff] dark:bg-[#080d1a] px-7 py-6">
+              <ul className="grid grid-cols-2 gap-3 text-xs text-slate-600 dark:text-slate-300">
+                {[
+                  "SSO & SAML 2.0",
+                  "Dedicated SLA",
+                  "Audit log exports",
+                  "Custom data residency",
+                  "Dedicated CSM",
+                  "Volume seat discounts",
+                ].map((feat) => (
+                  <li key={feat} className="flex items-center gap-2">
+                    <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#1870ff] text-white">
+                      <Check className="h-2.5 w-2.5" />
+                    </span>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -1033,11 +1055,11 @@ export function SkylineSaasLanding({
               engineers, and finance leads actually enjoy opening it every morning.&rdquo;
             </p>
 
-            <div className="my-5 flex justify-center">
+            <div className="my-4 flex justify-center">
               <img
                 src="/images/templates/skyline-saas/testimonial-lead.jpg"
                 alt="Portrait of a team lead"
-                className="h-60 w-60 rounded-2xl object-cover object-top"
+                className="h-64 w-64 rounded-2xl object-cover object-top mix-blend-multiply dark:mix-blend-normal [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]"
               />
             </div>
 
@@ -1107,19 +1129,21 @@ export function SkylineSaasLanding({
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 @3xl:grid-cols-12 gap-6 items-start">
-          {/* Left Cobalt Support Card */}
-          <div className="@3xl:col-span-4 rounded-2xl bg-gradient-to-br from-[#237bff] to-[#0a51e2] p-7 text-center text-white shadow-[0_20px_42px_-12px_rgba(24,112,255,0.4)]">
-            <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#1870ff] shadow-sm">
-              <HelpCircle className="h-6 w-6" />
-            </span>
-            <h3 className="mt-5 text-lg font-semibold tracking-[-0.02em]">
-              Do you have more questions?
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-white/85">
-              Our onboarding team is happy to walk through your workflows and answer anything
-              specific.
-            </p>
+        <div className="mt-10 grid grid-cols-1 @3xl:grid-cols-12 gap-6 items-stretch">
+          {/* Left Cobalt Support Card (matches accordion height cleanly) */}
+          <div className="@3xl:col-span-4 rounded-2xl bg-gradient-to-br from-[#237bff] to-[#0a51e2] p-7 text-center text-white shadow-[0_20px_42px_-12px_rgba(24,112,255,0.4)] flex flex-col justify-between">
+            <div className="my-auto py-4">
+              <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#1870ff] shadow-sm">
+                <HelpCircle className="h-6 w-6" />
+              </span>
+              <h3 className="mt-5 text-lg font-semibold tracking-[-0.02em]">
+                Do you have more questions?
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-white/85">
+                Our onboarding team is happy to walk through your workflows and answer anything
+                specific.
+              </p>
+            </div>
             <Link
               href={linkTo("demo")}
               className="mt-6 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-slate-950 transition hover:bg-blue-50"
@@ -1221,6 +1245,25 @@ export function SkylineSaasLanding({
               <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400 max-w-xs">
                 One platform to plan, automate, and ship work across every team.
               </p>
+
+              {/* 4 Rounded Community Icon Links */}
+              <div className="flex items-center gap-2">
+                {[
+                  { label: "Community", icon: Globe },
+                  { label: "Updates", icon: Bell },
+                  { label: "Messages", icon: MessageSquare },
+                  { label: "Contact", icon: Mail },
+                ].map(({ label, icon: Icon }) => (
+                  <a
+                    key={label}
+                    href="#faq"
+                    aria-label={label}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#dce6f5] dark:border-white/12 bg-[#f5f8ff] dark:bg-[#0b1120] text-[#1870ff] dark:text-[#60a5fa] transition hover:bg-[#eaf2ff] dark:hover:bg-[#131d33]"
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                  </a>
+                ))}
+              </div>
 
               <form
                 onSubmit={(e) => {

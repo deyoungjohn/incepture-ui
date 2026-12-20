@@ -11,12 +11,12 @@
   --surface-elevated: #111111;
   --header-bg: rgb(0 0 0 / 0.86);
 
-  --ink: #f4f0ea;
-  --ink-secondary: #a8a096;
-  --ink-muted: #787169;
+  --ink: oklch(0.957 0.009 78.3);
+  --ink-secondary: oklch(0.785 0.017 73.6);
+  --ink-muted: oklch(0.755 0.015 71.2);
 
-  --accent: #ef8a5b;
-  --accent-soft: rgb(239 138 91 / 0.16);
+  --accent: oklch(0.78 0.125 44.9);
+  --accent-soft: oklch(0.78 0.125 44.9 / 0.16);
 
   --line: rgb(255 255 255 / 0.11);
   --line-strong: rgb(255 255 255 / 0.24);
@@ -37,12 +37,12 @@
   --surface-elevated: #faf8f3;
   --header-bg: rgb(245 242 235 / 0.85);
 
-  --ink: #161513;
-  --ink-secondary: #58524b;
-  --ink-muted: #847c73;
+  --ink: oklch(0.196 0.004 84.6);
+  --ink-secondary: oklch(0.442 0.014 71.7);
+  --ink-muted: oklch(0.505 0.017 70.8);
 
-  --accent: #c84b28;
-  --accent-soft: rgb(200 75 40 / 0.12);
+  --accent: oklch(0.525 0.167 36.1);
+  --accent-soft: oklch(0.525 0.167 36.1 / 0.12);
 
   --line: rgb(22 21 19 / 0.11);
   --line-strong: rgb(22 21 19 / 0.22);

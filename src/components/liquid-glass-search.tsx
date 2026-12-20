@@ -226,35 +226,26 @@ export function LiquidGlassSearch({
         {/* Main Liquid Glass Search Body (grows smoothly downward into results) */}
         <div
           onMouseMove={onMouseMove}
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(255,255,255,0.085) 0%, rgba(255,255,255,0.035) 100%)",
-            boxShadow: `
-              inset 0 1px 0 rgba(255,255,255,0.22),
-              inset 0 0 0 1px rgba(0,0,0,0.65),
-              0 16px 40px -14px rgba(0,0,0,0.85)
-            `,
-          }}
-          className="relative flex-1 min-w-0 rounded-[24px] border border-white/15 backdrop-blur-2xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden"
+          className="relative flex-1 min-w-0 rounded-[24px] border border-[var(--line-strong)] bg-white/85 dark:bg-white/[0.06] backdrop-blur-2xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden focus-within:border-[var(--accent)]"
         >
           {/* Specular pointer-tracking rim light */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-300"
+            className="pointer-events-none absolute inset-0 opacity-0 dark:opacity-60 transition-opacity duration-300"
             style={{
-              background: `radial-gradient(220px circle at ${rimPos.x}% ${rimPos.y}%, rgba(255,255,255,0.16), transparent 65%)`,
+              background: `radial-gradient(220px circle at ${rimPos.x}% ${rimPos.y}%, rgba(255,255,255,0.14), transparent 65%)`,
             }}
           />
 
           {/* Input Row (48px at rest) */}
           <div className="relative flex h-12 items-center gap-2.5 px-4">
-            <Search className="h-4 w-4 shrink-0 text-white/60" />
+            <Search className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" />
 
             {activeLayerMeta && (
               <button
                 type="button"
                 onClick={() => setActiveLayer(null)}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/12 px-2.5 py-0.5 text-xs font-medium text-white transition hover:bg-white/20 cursor-pointer"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink)] transition hover:bg-[var(--bg)] cursor-pointer"
               >
                 <span>{activeLayerMeta.label}</span>
                 <X className="h-3 w-3 opacity-75" />
@@ -269,7 +260,7 @@ export function LiquidGlassSearch({
                   className="pointer-events-none absolute inset-0 flex items-center text-sm whitespace-pre overflow-hidden"
                 >
                   <span className="invisible">{query}</span>
-                  <span className="text-white/30">{ghostCompletion}</span>
+                  <span className="text-[var(--ink-muted)] opacity-60">{ghostCompletion}</span>
                 </span>
               )}
 
@@ -285,7 +276,7 @@ export function LiquidGlassSearch({
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={onKeyDown}
                 placeholder={activeLayerMeta ? `Search in ${activeLayerMeta.label}...` : placeholder}
-                className="relative w-full bg-transparent text-sm text-white placeholder:text-white/45 outline-none"
+                className="relative w-full bg-transparent text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] outline-none"
               />
             </div>
 
@@ -297,12 +288,12 @@ export function LiquidGlassSearch({
                   inputRef.current?.focus();
                 }}
                 aria-label="Clear search"
-                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white/60 transition hover:bg-white/10 hover:text-white cursor-pointer"
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[var(--ink-secondary)] transition hover:bg-[var(--surface)] hover:text-[var(--ink)] cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             ) : (
-              <kbd className="hidden sm:inline-flex shrink-0 items-center rounded-md border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] text-white/55">
+              <kbd className="hidden sm:inline-flex shrink-0 items-center rounded-md border border-[var(--line-strong)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]">
                 ⌘K
               </kbd>
             )}
@@ -318,7 +309,7 @@ export function LiquidGlassSearch({
             }`}
           >
             <div className="overflow-hidden">
-              <div className="border-t border-white/10 px-3 pb-3 pt-2.5">
+              <div className="border-t border-[var(--line)] px-3 pb-3 pt-2.5">
                 {/* Category layer chips above results */}
                 {matchingLayers.length > 1 && !activeLayer && (
                   <div className="mb-2 flex flex-wrap items-center gap-1.5 px-1">
@@ -330,7 +321,7 @@ export function LiquidGlassSearch({
                           setActiveLayer(cat.slug);
                           inputRef.current?.focus();
                         }}
-                        className="rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-0.5 font-mono text-[11px] text-white/75 transition hover:border-white/30 hover:bg-white/12 hover:text-white cursor-pointer"
+                        className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)] transition hover:border-[var(--line-strong)] hover:text-[var(--ink)] cursor-pointer"
                       >
                         {cat.label}
                       </button>
@@ -339,7 +330,7 @@ export function LiquidGlassSearch({
                 )}
 
                 {rankedResults.length === 0 ? (
-                  <p className="px-2 py-5 text-center text-xs text-white/50">
+                  <p className="px-2 py-5 text-center text-xs text-[var(--ink-muted)]">
                     No matching sections found.
                   </p>
                 ) : (
@@ -362,30 +353,30 @@ export function LiquidGlassSearch({
                             onClick={() => openItem(item)}
                             className={`flex w-full items-center justify-between gap-3 rounded-2xl px-3 py-2.5 text-left transition cursor-pointer ${
                               highlighted
-                                ? "bg-white/14 text-white"
-                                : "text-white/80 hover:bg-white/[0.07]"
+                                ? "bg-[var(--surface)] text-[var(--ink)]"
+                                : "text-[var(--ink-secondary)] hover:bg-[var(--surface)]/70 hover:text-[var(--ink)]"
                             }`}
                           >
                             <div className="flex items-center gap-3 min-w-0">
-                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.06] text-[#ef8a5b]">
+                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--bg)] text-[var(--accent)]">
                                 <Icon className="h-3.5 w-3.5" />
                               </span>
                               <div className="min-w-0">
-                                <p className="text-sm font-medium truncate">
+                                <p className="text-sm font-medium text-[var(--ink)] truncate">
                                   {item.title}
                                 </p>
-                                <p className="font-mono text-[11px] text-white/45 truncate">
+                                <p className="font-mono text-[11px] text-[var(--ink-muted)] truncate">
                                   /{item.categorySlug}/{item.slug}
                                 </p>
                               </div>
                             </div>
 
-                            <span className="flex items-center gap-1.5 shrink-0 font-mono text-[10px] text-white/50">
+                            <span className="flex items-center gap-1.5 shrink-0 font-mono text-[10px] text-[var(--ink-muted)]">
                               <span>{item.category}</span>
                               {highlighted ? (
-                                <CornerDownLeft className="h-3.5 w-3.5 text-white/80" />
+                                <CornerDownLeft className="h-3.5 w-3.5 text-[var(--ink)]" />
                               ) : (
-                                <ArrowRight className="h-3 w-3 opacity-50" />
+                                <ArrowRight className="h-3 w-3 opacity-60" />
                               )}
                             </span>
                           </button>
@@ -424,12 +415,8 @@ export function LiquidGlassSearch({
                 }}
                 style={{
                   transitionDelay: budded ? `${idx * 45}ms` : "0ms",
-                  background:
-                    "linear-gradient(180deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.04) 100%)",
-                  boxShadow:
-                    "inset 0 1px 0 rgba(255,255,255,0.24), 0 10px 24px -8px rgba(0,0,0,0.8)",
                 }}
-                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/80 backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:border-white/35 hover:text-white cursor-pointer ${
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--line-strong)] bg-white/85 dark:bg-white/[0.06] text-[var(--ink-secondary)] backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:border-[var(--accent)] hover:text-[var(--ink)] cursor-pointer ${
                   budded ? "scale-100 blur-0" : "scale-75 blur-[3px]"
                 }`}
               >
