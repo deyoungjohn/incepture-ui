@@ -173,3 +173,23 @@ body {
     animation: none !important;
   }
 }
+
+/* Rectangle View-Transition Theme Toggle (default across projects) */
+html[data-theme-vt="rect"]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-vt="rect"]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: theme-rect-reveal 400ms ease-out;
+}
+
+@keyframes theme-rect-reveal {
+  from {
+    clip-path: var(--theme-vt-from, inset(100% 0 0 0));
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

@@ -40,3 +40,26 @@
   --sky-shadow-window: 0 28px 70px -18px rgba(11, 56, 145, 0.24);
   --sky-shadow-blue: 0 18px 40px -12px rgba(24, 112, 255, 0.35);
 }
+
+.dark {
+  --sky-ground: #050811;
+  --sky-surface: #0b1120;
+  --sky-surface-muted: #0e1629;
+  --sky-surface-dark: #03050a;
+
+  --sky-primary: #2b82ff;
+  --sky-primary-deep: #1562ea;
+  --sky-primary-bright: #5ca2ff;
+  --sky-primary-soft: rgba(43, 130, 255, 0.16);
+
+  --sky-ink: #f8fafc;
+  --sky-ink-secondary: #94a3b8;
+  --sky-ink-muted: #64748b;
+
+  --sky-border: rgba(148, 163, 184, 0.14);
+  --sky-border-strong: rgba(148, 163, 184, 0.28);
+
+  --sky-hero-gradient: linear-gradient(180deg, #04143d 0%, #0b2c78 48%, #071738 78%, #050811 100%);
+  --sky-shadow-card: 0 16px 40px -14px rgba(0, 0, 0, 0.55);
+  --sky-shadow-window: 0 32px 80px -20px rgba(0, 0, 0, 0.72);
+}

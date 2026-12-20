@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
   ArrowLeft,
   ArrowRight,
@@ -37,7 +38,7 @@ function WorkspaceMark({ light = false }: { light?: boolean }) {
       >
         <Layers className="h-4 w-4" />
       </span>
-      <span className={light ? "text-white text-[15px]" : "text-slate-950 text-[15px]"}>
+      <span className={light ? "text-white text-[15px]" : "text-slate-950 dark:text-white text-[15px]"}>
         Workspace
       </span>
     </span>
@@ -53,13 +54,13 @@ function SubpageHeader({ basePath, active }: { basePath: string; active: string 
   ];
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#e5edf8] bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-[#e5edf8] dark:border-white/10 bg-white/90 dark:bg-[#050811]/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href={basePath}>
           <WorkspaceMark />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1 rounded-full border border-[#e5edf8] bg-[#f5f8ff] p-1 text-xs font-medium">
+        <nav className="hidden md:flex items-center gap-1 rounded-full border border-[#e5edf8] dark:border-white/10 bg-[#f5f8ff] dark:bg-[#0b1120] p-1 text-xs font-medium">
           {nav.map((item) => (
             <Link
               key={item.id}
@@ -67,7 +68,7 @@ function SubpageHeader({ basePath, active }: { basePath: string; active: string 
               className={`rounded-full px-3.5 py-1.5 transition ${
                 active === item.id
                   ? "bg-[#1870ff] text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-950"
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white"
               }`}
             >
               {item.label}
@@ -76,6 +77,10 @@ function SubpageHeader({ basePath, active }: { basePath: string; active: string 
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle
+            start="bottom-up"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#e5edf8] dark:border-white/15 bg-white dark:bg-[#0b1120] text-slate-600 dark:text-slate-300 transition hover:text-slate-950 dark:hover:text-white cursor-pointer"
+          />
           <Link
             href={`${basePath}/app`}
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#1870ff] px-3.5 py-2 text-xs font-medium text-white shadow-[0_6px_18px_rgba(24,112,255,0.28)] transition hover:bg-[#0b57eb]"
@@ -110,21 +115,27 @@ export function SkylineAppShell({ basePath, subpath }: SubpageProps) {
   ].filter((r) => r.name.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div className="min-h-screen bg-[#f7f9fc] text-slate-900 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#f7f9fc] dark:bg-[#050811] text-slate-900 dark:text-slate-100 flex flex-col lg:flex-row">
       {/* Sidebar */}
-      <aside className="w-full lg:w-60 shrink-0 border-b lg:border-b-0 lg:border-r border-[#e5edf8] bg-white p-4 flex flex-col justify-between">
+      <aside className="w-full lg:w-60 shrink-0 border-b lg:border-b-0 lg:border-r border-[#e5edf8] dark:border-white/10 bg-white dark:bg-[#0b1120] p-4 flex flex-col justify-between">
         <div>
-          <div className="flex items-center justify-between px-2 pb-4 border-b border-[#eef3fb]">
+          <div className="flex items-center justify-between px-2 pb-4 border-b border-[#eef3fb] dark:border-white/10">
             <Link href={basePath}>
               <WorkspaceMark />
             </Link>
-            <Link
-              href={basePath}
-              title="Back to Landing"
-              className="rounded-md p-1.5 text-slate-400 hover:bg-[#f5f8ff] hover:text-slate-700"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </Link>
+            <div className="flex items-center gap-1">
+              <ThemeToggle
+                start="bottom-up"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-400 hover:bg-[#f5f8ff] dark:hover:bg-white/10 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+              />
+              <Link
+                href={basePath}
+                title="Back to Landing"
+                className="rounded-md p-1.5 text-slate-400 hover:bg-[#f5f8ff] dark:hover:bg-white/10 hover:text-slate-700 dark:hover:text-white"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
 
           <div className="mt-4 relative">
@@ -134,7 +145,7 @@ export function SkylineAppShell({ basePath, subpath }: SubpageProps) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search workspace..."
-              className="w-full rounded-lg border border-[#e5edf8] bg-[#f7f9fc] py-1.5 pl-8 pr-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#1870ff] focus:outline-none"
+              className="w-full rounded-lg border border-[#e5edf8] dark:border-white/10 bg-[#f7f9fc] dark:bg-[#080d1a] py-1.5 pl-8 pr-3 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:border-[#1870ff] focus:outline-none"
             />
           </div>
 
@@ -148,8 +159,8 @@ export function SkylineAppShell({ basePath, subpath }: SubpageProps) {
                   href={item.href}
                   className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition ${
                     isActive
-                      ? "bg-[#eaf2ff] text-[#1870ff]"
-                      : "text-slate-600 hover:bg-[#f5f8ff] hover:text-slate-950"
+                      ? "bg-[#eaf2ff] dark:bg-[#1870ff]/20 text-[#1870ff] dark:text-[#60a5fa]"
+                      : "text-slate-600 dark:text-slate-400 hover:bg-[#f5f8ff] dark:hover:bg-white/5 hover:text-slate-950 dark:hover:text-white"
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -175,10 +186,10 @@ export function SkylineAppShell({ basePath, subpath }: SubpageProps) {
       <main className="flex-1 p-5 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#1870ff]">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#1870ff] dark:text-[#60a5fa]">
               /app/{activeTab}
             </p>
-            <h1 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 capitalize">
+            <h1 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 dark:text-white capitalize">
               {activeTab}
             </h1>
           </div>
@@ -200,14 +211,14 @@ export function SkylineAppShell({ basePath, subpath }: SubpageProps) {
           ].map((kpi) => (
             <div
               key={kpi.label}
-              className="rounded-2xl border border-[#e5edf8] bg-white p-5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.06)]"
+              className="rounded-2xl border border-[#e5edf8] dark:border-white/10 bg-white dark:bg-[#0b1120] p-5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.06)]"
             >
-              <p className="text-xs text-slate-500">{kpi.label}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{kpi.label}</p>
               <div className="mt-2 flex items-baseline justify-between">
-                <span className="text-2xl font-semibold tracking-tight text-slate-950 tabular-nums">
+                <span className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white tabular-nums">
                   {kpi.value}
                 </span>
-                <span className="rounded-full bg-[#eaf2ff] px-2 py-0.5 text-[11px] font-medium text-[#1870ff]">
+                <span className="rounded-full bg-[#eaf2ff] dark:bg-[#1870ff]/20 px-2 py-0.5 text-[11px] font-medium text-[#1870ff] dark:text-[#60a5fa]">
                   {kpi.delta}
                 </span>
               </div>
@@ -216,14 +227,14 @@ export function SkylineAppShell({ basePath, subpath }: SubpageProps) {
         </div>
 
         {/* Table */}
-        <div className="rounded-2xl border border-[#e5edf8] bg-white overflow-hidden shadow-[0_8px_24px_-12px_rgba(15,23,42,0.06)]">
-          <div className="border-b border-[#eef3fb] px-5 py-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-950">Active Deliverables</h2>
-            <span className="text-xs text-slate-500">{rows.length} items</span>
+        <div className="rounded-2xl border border-[#e5edf8] dark:border-white/10 bg-white dark:bg-[#0b1120] overflow-hidden shadow-[0_8px_24px_-12px_rgba(15,23,42,0.06)]">
+          <div className="border-b border-[#eef3fb] dark:border-white/10 px-5 py-4 flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-slate-950 dark:text-white">Active Deliverables</h2>
+            <span className="text-xs text-slate-500 dark:text-slate-400">{rows.length} items</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#f8faff] text-slate-500 border-b border-[#eef3fb]">
+              <thead className="bg-[#f8faff] dark:bg-[#080d1a] text-slate-500 dark:text-slate-400 border-b border-[#eef3fb] dark:border-white/10">
                 <tr>
                   <th className="px-5 py-3 font-medium">Initiative</th>
                   <th className="px-5 py-3 font-medium">Owner</th>
@@ -231,17 +242,17 @@ export function SkylineAppShell({ basePath, subpath }: SubpageProps) {
                   <th className="px-5 py-3 font-medium text-right">Progress</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#eef3fb]">
+              <tbody className="divide-y divide-[#eef3fb] dark:divide-white/10">
                 {rows.map((row) => (
-                  <tr key={row.name} className="hover:bg-[#f8faff]">
-                    <td className="px-5 py-3.5 font-medium text-slate-900">{row.name}</td>
-                    <td className="px-5 py-3.5 text-slate-600">{row.owner}</td>
+                  <tr key={row.name} className="hover:bg-[#f8faff] dark:hover:bg-white/[0.03]">
+                    <td className="px-5 py-3.5 font-medium text-slate-900 dark:text-white">{row.name}</td>
+                    <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">{row.owner}</td>
                     <td className="px-5 py-3.5">
-                      <span className="inline-flex rounded-full bg-[#eaf2ff] px-2.5 py-0.5 text-[11px] font-medium text-[#1870ff]">
+                      <span className="inline-flex rounded-full bg-[#eaf2ff] dark:bg-[#1870ff]/20 px-2.5 py-0.5 text-[11px] font-medium text-[#1870ff] dark:text-[#60a5fa]">
                         {row.status}
                       </span>
                     </td>
-                    <td className="px-5 py-3.5 text-right font-mono tabular-nums text-slate-700">
+                    <td className="px-5 py-3.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                       {row.progress}
                     </td>
                   </tr>
@@ -275,21 +286,21 @@ export function SkylineHowItWorksPage({ basePath }: SubpageProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-white dark:bg-[#050811] text-slate-900 dark:text-slate-100">
       <SubpageHeader basePath={basePath} active="how-it-works" />
       <main className="mx-auto max-w-5xl px-5 sm:px-8 py-16 sm:py-24 space-y-14">
         <div className="text-center max-w-2xl mx-auto space-y-4">
-          <span className="inline-flex rounded-full border border-[#d8e6ff] bg-[#f0f6ff] px-3 py-1 text-xs font-medium text-[#1870ff]">
+          <span className="inline-flex rounded-full border border-[#d8e6ff] dark:border-[#1870ff]/35 bg-[#f0f6ff] dark:bg-[#1870ff]/15 px-3 py-1 text-xs font-medium text-[#1870ff] dark:text-[#60a5fa]">
             How It Works
           </span>
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-slate-950">
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-slate-950 dark:text-white">
             From setup to{" "}
             <span className="italic font-normal [font-family:var(--font-instrument-serif),Georgia,serif]">
               effortless flow
             </span>{" "}
             in three steps
           </h1>
-          <p className="text-sm sm:text-base text-slate-600">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
             Every stage of your team&apos;s workflow stays visible, automated, and easy to audit.
           </p>
         </div>
@@ -301,12 +312,12 @@ export function SkylineHowItWorksPage({ basePath }: SubpageProps) {
               className={`rounded-2xl p-7 ${
                 idx === 1
                   ? "bg-gradient-to-br from-[#2b82ff] to-[#0d57eb] text-white shadow-[0_18px_40px_-12px_rgba(24,112,255,0.38)]"
-                  : "border border-[#e5edf8] bg-[#f5f8ff] text-slate-900"
+                  : "border border-[#e5edf8] dark:border-white/10 bg-[#f5f8ff] dark:bg-[#0b1120] text-slate-900 dark:text-white"
               }`}
             >
               <span
                 className={`font-mono text-xs ${
-                  idx === 1 ? "text-white/80" : "text-[#1870ff]"
+                  idx === 1 ? "text-white/80" : "text-[#1870ff] dark:text-[#60a5fa]"
                 }`}
               >
                 STEP {s.num}
@@ -316,7 +327,7 @@ export function SkylineHowItWorksPage({ basePath }: SubpageProps) {
               </h2>
               <p
                 className={`mt-2.5 text-sm leading-relaxed ${
-                  idx === 1 ? "text-white/85" : "text-slate-600"
+                  idx === 1 ? "text-white/85" : "text-slate-600 dark:text-slate-400"
                 }`}
               >
                 {s.body}
@@ -333,29 +344,29 @@ export function SkylineDemoPage({ basePath }: SubpageProps) {
   const [ran, setRan] = useState(false);
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-white dark:bg-[#050811] text-slate-900 dark:text-slate-100">
       <SubpageHeader basePath={basePath} active="demo" />
       <main className="mx-auto max-w-4xl px-5 sm:px-8 py-16 sm:py-24 space-y-10">
         <div className="text-center space-y-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d8e6ff] bg-[#f0f6ff] px-3 py-1 text-xs font-medium text-[#1870ff]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d8e6ff] dark:border-[#1870ff]/35 bg-[#f0f6ff] dark:bg-[#1870ff]/15 px-3 py-1 text-xs font-medium text-[#1870ff] dark:text-[#60a5fa]">
             <Play className="h-3 w-3" />
             Interactive Demo
           </span>
-          <h1 className="text-4xl font-semibold tracking-[-0.03em] text-slate-950">
+          <h1 className="text-4xl font-semibold tracking-[-0.03em] text-slate-950 dark:text-white">
             Test an automated workflow live
           </h1>
-          <p className="text-sm text-slate-600 max-w-xl mx-auto">
+          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
             Click run below to simulate a cross-team intake, AI triage, and stakeholder notification.
           </p>
         </div>
 
-        <div className="rounded-3xl border border-[#e5edf8] bg-[#f5f8ff] p-6 sm:p-8 space-y-6">
+        <div className="rounded-3xl border border-[#e5edf8] dark:border-white/10 bg-[#f5f8ff] dark:bg-[#0b1120] p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-sm font-semibold text-slate-950">
+              <h2 className="text-sm font-semibold text-slate-950 dark:text-white">
                 Intake → AI Triage → Sprint Assignment
               </h2>
-              <p className="text-xs text-slate-500">Average execution time: 320ms</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Average execution time: 320ms</p>
             </div>
             <button
               type="button"
@@ -377,17 +388,17 @@ export function SkylineDemoPage({ basePath }: SubpageProps) {
                 key={node.label}
                 className={`rounded-2xl border p-4 transition ${
                   ran
-                    ? "border-[#1870ff]/35 bg-white shadow-sm"
-                    : "border-[#e5edf8] bg-white/70"
+                    ? "border-[#1870ff]/35 bg-white dark:bg-[#0e1629] shadow-sm"
+                    : "border-[#e5edf8] dark:border-white/10 bg-white/70 dark:bg-[#080d1a]"
                 }`}
               >
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
+                <div className="flex items-center gap-2 text-xs font-semibold text-slate-900 dark:text-white">
                   <CheckCircle2
-                    className={`h-4 w-4 ${ran ? "text-[#1870ff]" : "text-slate-300"}`}
+                    className={`h-4 w-4 ${ran ? "text-[#1870ff] dark:text-[#60a5fa]" : "text-slate-300 dark:text-slate-600"}`}
                   />
                   <span>{node.label}</span>
                 </div>
-                <p className="mt-1.5 text-xs text-slate-500">{node.detail}</p>
+                <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{node.detail}</p>
               </div>
             ))}
           </div>
@@ -399,10 +410,10 @@ export function SkylineDemoPage({ basePath }: SubpageProps) {
 
 export function SkylineDocsPage({ basePath }: SubpageProps) {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-white dark:bg-[#050811] text-slate-900 dark:text-slate-100">
       <SubpageHeader basePath={basePath} active="docs" />
       <main className="mx-auto max-w-5xl px-5 sm:px-8 py-14 grid grid-cols-1 md:grid-cols-12 gap-8">
-        <aside className="md:col-span-3 space-y-2 border-b md:border-b-0 md:border-r border-[#e5edf8] pb-6 md:pb-0 md:pr-6">
+        <aside className="md:col-span-3 space-y-2 border-b md:border-b-0 md:border-r border-[#e5edf8] dark:border-white/10 pb-6 md:pb-0 md:pr-6">
           <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
             Documentation
           </p>
@@ -411,7 +422,9 @@ export function SkylineDocsPage({ basePath }: SubpageProps) {
               <div
                 key={doc}
                 className={`rounded-lg px-3 py-2 text-xs font-medium ${
-                  idx === 0 ? "bg-[#eaf2ff] text-[#1870ff]" : "text-slate-600"
+                  idx === 0
+                    ? "bg-[#eaf2ff] dark:bg-[#1870ff]/20 text-[#1870ff] dark:text-[#60a5fa]"
+                    : "text-slate-600 dark:text-slate-400"
                 }`}
               >
                 {doc}
@@ -421,19 +434,19 @@ export function SkylineDocsPage({ basePath }: SubpageProps) {
         </aside>
 
         <article className="md:col-span-9 space-y-6">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf2ff] px-3 py-1 text-xs font-medium text-[#1870ff]">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf2ff] dark:bg-[#1870ff]/20 px-3 py-1 text-xs font-medium text-[#1870ff] dark:text-[#60a5fa]">
             <BookOpen className="h-3.5 w-3.5" />
             <span>Template Docs</span>
           </div>
-          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-slate-950">
+          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-slate-950 dark:text-white">
             Quickstart &amp; Token Reference
           </h1>
-          <p className="text-sm leading-relaxed text-slate-600">
+          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             This documentation route ships as part of the multi-page template so you can port
             your marketing site, interactive demo, docs, and in-app workspace shell with identical
             typography, spacing, and color tokens.
           </p>
-          <pre className="rounded-2xl bg-[#0b0d12] p-5 text-xs text-slate-200 overflow-x-auto font-mono">
+          <pre className="rounded-2xl border border-white/10 bg-[#0b0d12] p-5 text-xs text-slate-200 overflow-x-auto font-mono">
             <code>{`npx shadcn@latest add https://ui.incepture.dev/r/skyline-saas.json`}</code>
           </pre>
         </article>

@@ -33,7 +33,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
     designSystem: {
       aesthetic:
         "Airy high-trust light-mode SaaS pairing an electric azure-to-cloud hero with crisp #FFFFFF ground, ice-blue #F5F8FF bento cards, vibrant cobalt #1870FF accents, and one high-contrast #0B0D12 testimonial anchor.",
-      themeMode: "light",
+      themeMode: "dual",
       fonts: [
         {
           role: "Display / UI Sans",
@@ -130,6 +130,26 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
         targetPath: "components/incepture/templates/skyline-saas/fonts.ts",
         label: "fonts.ts",
         type: "registry:component",
+      },
+    ],
+  },
+  {
+    slug: "support-always-on-cta",
+    index: "01",
+    title: "Always-On Support CTA",
+    categorySlug: "cta",
+    category: "CTA",
+    runtime: "client",
+    summary:
+      "Two-column 24/7 global support CTA pairing bold display copy, overlapping language flag badges, dual action buttons, and a moody indigo-scrimmed support hub photo card with overlaid KPI metrics.",
+    keywords: ["cta", "support", "24/7", "help", "stats", "flags", "global"],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        srcRelativePath: "registry/support-always-on-cta.tsx",
+        targetPath: "components/incepture/support-always-on-cta.tsx",
+        label: "support-always-on-cta.tsx",
+        type: "registry:block",
       },
     ],
   },
