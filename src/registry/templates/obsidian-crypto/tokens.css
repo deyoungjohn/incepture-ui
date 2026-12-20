@@ -1,0 +1,36 @@
+/* Obsidian Crypto Template — Design Tokens (AMOLED Black + Crisp Flame Accent)
+ * Pure #000000 dark ground with zero orange backdrop gradients.
+ */
+:root {
+  --obs-ground: #000000;
+  --obs-surface: #0b0b0e;
+  --obs-surface-elevated: #121216;
+  --obs-border: rgba(255, 255, 255, 0.1);
+  --obs-border-strong: rgba(255, 255, 255, 0.2);
+
+  --obs-ink: oklch(0.97 0.004 90);
+  --obs-ink-secondary: oklch(0.76 0.01 90);
+  --obs-ink-muted: oklch(0.62 0.01 90);
+
+  --obs-accent: #ff5a1f;
+  --obs-accent-hover: #e84e15;
+  --obs-accent-soft: rgba(255, 90, 31, 0.16);
+  --obs-gold: #f5b727;
+
+  --obs-radius-sm: 10px;
+  --obs-radius-md: 16px;
+  --obs-radius-lg: 22px;
+  --obs-radius-pill: 9999px;
+}
+
+:root[data-theme="light"] {
+  --obs-ground: #f8f7f5;
+  --obs-surface: #ffffff;
+  --obs-surface-elevated: #f1efec;
+  --obs-border: rgba(15, 15, 18, 0.1);
+  --obs-border-strong: rgba(15, 15, 18, 0.2);
+
+  --obs-ink: oklch(0.18 0.005 90);
+  --obs-ink-secondary: oklch(0.42 0.01 90);
+  --obs-ink-muted: oklch(0.5 0.01 90);
+}

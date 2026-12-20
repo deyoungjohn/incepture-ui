@@ -140,7 +140,7 @@ export function SkylineSaasLanding({
   const [activeCategory, setActiveCategory] =
     useState<(typeof INTEGRATION_CATEGORIES)[number]>("All");
   const [annualBilling, setAnnualBilling] = useState(true);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [autoSyncEnabled, setAutoSyncEnabled] = useState(true);
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
@@ -149,7 +149,10 @@ export function SkylineSaasLanding({
     basePath ? `${basePath}${sub ? `/${sub}` : ""}` : `/${sub}`;
 
   return (
-    <div className="@container w-full bg-white dark:bg-[#050811] text-slate-900 dark:text-slate-100 selection:bg-[#1870ff] selection:text-white transition-colors">
+    <div
+      style={{ ["--accent" as string]: "#1870ff" }}
+      className="@container w-full bg-white dark:bg-[#050811] text-slate-900 dark:text-slate-100 selection:bg-[#1870ff] selection:text-white [&_*::selection]:bg-[#1870ff] [&_*::selection]:text-white transition-colors"
+    >
       {/* =====================================================================
           SECTION 1: ATMOSPHERIC SKY-BLUE CLOUD HERO + FLOATING GLASS NAVBAR
          ===================================================================== */}
@@ -162,10 +165,10 @@ export function SkylineSaasLanding({
             backgroundImage: "url(/images/templates/skyline-saas/hero-clouds.jpg)",
           }}
         />
-        {/* Soft legibility tint behind the left hero copy so text stays crisp over bright clouds */}
+        {/* Soft legibility tint behind the left hero copy in light mode only (no glow in dark mode) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_44%,rgba(11,99,246,0.52),transparent_62%)] dark:bg-[radial-gradient(ellipse_at_50%_20%,rgba(24,112,255,0.28),transparent_65%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_44%,rgba(11,99,246,0.52),transparent_62%)] dark:hidden"
         />
         {/* Smooth bottom fade into pure #ffffff / #050811 */}
         <div
@@ -249,16 +252,16 @@ export function SkylineSaasLanding({
                 planning to launch in one calm, fast workspace.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   href={linkTo("app")}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-xs font-semibold text-slate-950 shadow-[0_10px_25px_rgba(9,63,173,0.18)] transition hover:bg-blue-50"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_10px_25px_rgba(9,63,173,0.18)] transition hover:bg-blue-50"
                 >
                   <span>Start Free Trial</span>
                 </Link>
                 <Link
                   href={linkTo("demo")}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/35 bg-[#1268f6]/75 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-[#0c56d4]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-[#1268f6]/75 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-[#0c56d4]"
                 >
                   <span>Watch Demo</span>
                 </Link>
@@ -474,7 +477,7 @@ export function SkylineSaasLanding({
                 onClick={() => setActiveAiCard(idx)}
                 className={`group text-left rounded-2xl p-6 transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[225px] ${
                   isActive
-                    ? "bg-gradient-to-br from-[#2b82ff] to-[#0d57eb] text-white shadow-[0_20px_42px_-12px_rgba(24,112,255,0.42)] -translate-y-0.5"
+                    ? "bg-gradient-to-br from-[#2b82ff] to-[#0d57eb] text-white -translate-y-0.5"
                     : "border border-[#e5edf8] dark:border-white/10 bg-[#f5f8ff] dark:bg-[#0b1120] text-slate-900 dark:text-white hover:border-[#c8dcfb] dark:hover:border-white/20 hover:bg-[#eef4ff] dark:hover:bg-[#10192e]"
                 }`}
               >
@@ -715,7 +718,7 @@ export function SkylineSaasLanding({
                   </div>
                 ))}
               </div>
-              <span className="rounded-lg bg-[#1870ff] px-3.5 py-1.5 text-[11px] font-medium text-white shadow-[0_8px_20px_rgba(24,112,255,0.28)]">
+              <span className="rounded-lg bg-[#1870ff] px-3.5 py-1.5 text-[11px] font-medium text-white">
                 Deploy Automation
               </span>
             </div>
@@ -803,8 +806,8 @@ export function SkylineSaasLanding({
             <path d="M0 12 H44" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" />
           </svg>
 
-          {/* Glowing Center Hub */}
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2b82ff] to-[#0b57eb] text-white shadow-[0_16px_38px_-8px_rgba(24,112,255,0.52)] ring-4 ring-[#eaf2ff] dark:ring-[#1870ff]/25">
+          {/* Center Hub */}
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2b82ff] to-[#0b57eb] text-white border border-white/15">
             <Layers className="h-7 w-7" />
           </div>
 
@@ -885,12 +888,8 @@ export function SkylineSaasLanding({
         </div>
 
         <div className="mt-10 grid grid-cols-1 @3xl:grid-cols-2 gap-6">
-          {/* Pro Plan (Two-tone card with soft cobalt top-left aura) */}
-          <div className="relative overflow-hidden rounded-3xl border border-[#b8d4ff] dark:border-[#1870ff]/45 bg-white dark:bg-[#0b1120] shadow-[0_22px_54px_-22px_rgba(24,112,255,0.28)] flex flex-col justify-between">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-16 -left-16 h-40 w-40 rounded-full bg-[#1870ff]/12 blur-2xl"
-            />
+          {/* Pro Plan (Clean two-tone card, no blue shadow) */}
+          <div className="relative overflow-hidden rounded-3xl border border-[#b8d4ff] dark:border-[#1870ff]/45 bg-white dark:bg-[#0b1120] flex flex-col justify-between">
             <div className="relative p-7">
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#1870ff] text-white">
@@ -905,7 +904,7 @@ export function SkylineSaasLanding({
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <Link
                   href={linkTo("app")}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1870ff] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_10px_24px_-8px_rgba(24,112,255,0.45)] transition hover:bg-[#0b57eb]"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1870ff] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0b57eb]"
                 >
                   <span>Get Started</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -940,8 +939,8 @@ export function SkylineSaasLanding({
             </div>
           </div>
 
-          {/* Enterprise Plan (Two-tone card) */}
-          <div className="overflow-hidden rounded-3xl border border-[#e5edf8] dark:border-white/10 bg-white dark:bg-[#0b1120] shadow-[0_12px_32px_-16px_rgba(15,23,42,0.08)] flex flex-col justify-between">
+          {/* Enterprise Plan (Clean two-tone card) */}
+          <div className="overflow-hidden rounded-3xl border border-[#e5edf8] dark:border-white/10 bg-white dark:bg-[#0b1120] flex flex-col justify-between">
             <div className="p-7">
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#eaf2ff] dark:bg-[#1870ff]/20 text-[#1870ff] dark:text-[#60a5fa]">
@@ -1087,7 +1086,7 @@ export function SkylineSaasLanding({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-gradient-to-br from-[#237bff] to-[#0a51e2] p-6 text-white flex-1 flex flex-col justify-between shadow-[0_20px_42px_-12px_rgba(24,112,255,0.4)]">
+            <div className="rounded-2xl bg-gradient-to-br from-[#237bff] to-[#0a51e2] p-6 text-white flex-1 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-1 text-white">
                   {Array.from({ length: 5 }).map((_, i) => (
@@ -1131,7 +1130,7 @@ export function SkylineSaasLanding({
 
         <div className="mt-10 grid grid-cols-1 @3xl:grid-cols-12 gap-6 items-stretch">
           {/* Left Cobalt Support Card (matches accordion height cleanly) */}
-          <div className="@3xl:col-span-4 rounded-2xl bg-gradient-to-br from-[#237bff] to-[#0a51e2] p-7 text-center text-white shadow-[0_20px_42px_-12px_rgba(24,112,255,0.4)] flex flex-col justify-between">
+          <div className="@3xl:col-span-4 rounded-2xl bg-gradient-to-br from-[#237bff] to-[#0a51e2] p-7 text-center text-white flex flex-col justify-between">
             <div className="my-auto py-4">
               <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#1870ff] shadow-sm">
                 <HelpCircle className="h-6 w-6" />

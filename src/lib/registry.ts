@@ -10,6 +10,121 @@ export * from "./registry-meta";
 
 export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   {
+    slug: "obsidian-crypto",
+    index: "01",
+    title: "Obsidian Crypto Trading Template",
+    categorySlug: "templates",
+    category: "Templates",
+    runtime: "client",
+    summary:
+      "Pure AMOLED black crypto trading landing page + multi-page terminal kit (/app/*, /how-it-works, /demo, /docs) with 3-panel hero markets showcase, interactive 4-tab journey terminal, asymmetric 4-card bento, 250+ asset universe matrix, and Web3 wallet split—zero orange backdrop gradients.",
+    keywords: [
+      "template",
+      "crypto",
+      "trading",
+      "web3",
+      "wallet",
+      "amoled",
+      "dark",
+      "fintech",
+      "multi-page",
+    ],
+    dependencies: ["lucide-react"],
+    designSystem: {
+      aesthetic:
+        "Ultra-clean AMOLED #000000 crypto trading interface with crisp #0B0B0E terminal cards, 1px hairline dividers, and vivid #FF5A1F solid accents—strictly zero muddy orange backdrop gradients.",
+      themeMode: "dual",
+      fonts: [
+        {
+          role: "Display / UI Sans",
+          family: "Inter",
+          weights: "400, 500, 600, 700",
+          usage: "Tight-tracked (-0.035em) display headlines, navigation, and cards.",
+        },
+        {
+          role: "Monospace",
+          family: "Geist Mono",
+          weights: "400, 500, 600",
+          usage: "Portfolio balances, prices, 24h deltas, route badges, and ticker grids.",
+        },
+      ],
+      colors: [
+        { name: "AMOLED Ground", value: "#000000", usage: "Primary dark page ground" },
+        { name: "Terminal Surface", value: "#0B0B0E", usage: "Trading cards, bento & terminal panels" },
+        { name: "Flame Accent", value: "#FF5A1F", usage: "Primary CTAs, chart lines, active tab icons, text selection" },
+        { name: "Metallic Gold", value: "#F59E0B", usage: "Center 3D coin emblem in asset universe" },
+        { name: "Hairline Border", value: "rgba(255,255,255,0.10)", usage: "Crisp card & table dividers" },
+        { name: "Light Ground", value: "#F8F7F5", usage: "Clean light-mode ground" },
+      ],
+      radii: [
+        { token: "sm", value: "10px" },
+        { token: "md", value: "16px" },
+        { token: "lg", value: "22px" },
+        { token: "pill", value: "9999px" },
+      ],
+      edgeCasesHandled: [
+        "Orange backdrop radial gradients intentionally removed for pure #000000 AMOLED clarity",
+        "Template-scoped ::selection highlight uses #FF5A1F instead of host registry accent",
+        "Interactive 4-tab journey terminal swaps copy, balance, and chart spectrum cleanly",
+        "Default rectangle View-Transition ThemeToggle wired into navbar and every sub-page",
+        "Pre-wired multi-page routes (/app/*, /how-it-works, /demo, /docs) ready to port on demand",
+      ],
+    },
+    templatePages: [
+      {
+        subpath: "",
+        label: "Landing Page",
+        description: "Full AMOLED crypto trading landing page with 3-panel hero, tabbed journey, bento grid, asset universe, and Web3 wallet split.",
+      },
+      {
+        subpath: "app",
+        label: "Trading Terminal Shell",
+        description: "Interactive multi-view crypto terminal (/app, /app/markets, /app/wallet, /app/cards, /app/settings).",
+      },
+      {
+        subpath: "how-it-works",
+        label: "How It Works",
+        description: "3-step cross-chain settlement overview matching obsidian tokens.",
+      },
+      {
+        subpath: "demo",
+        label: "Live Swap Sandbox",
+        description: "Interactive instant cross-chain transfer simulator.",
+      },
+      {
+        subpath: "docs",
+        label: "Documentation",
+        description: "Quickstart, Web3 signer, and CLI install reference.",
+      },
+    ],
+    files: [
+      {
+        srcRelativePath: "registry/templates/obsidian-crypto/landing-page.tsx",
+        targetPath: "components/incepture/templates/obsidian-crypto/landing-page.tsx",
+        label: "landing-page.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/obsidian-crypto/subpages.tsx",
+        targetPath: "components/incepture/templates/obsidian-crypto/subpages.tsx",
+        label: "subpages.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/obsidian-crypto/tokens.css",
+        targetPath: "components/incepture/templates/obsidian-crypto/tokens.css",
+        label: "tokens.css",
+        type: "registry:component",
+      },
+      {
+        srcRelativePath: "registry/templates/obsidian-crypto/fonts.ts",
+        targetPath: "components/incepture/templates/obsidian-crypto/fonts.ts",
+        label: "fonts.ts",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
     slug: "skyline-saas",
     index: "01",
     title: "Skyline Cloud SaaS Template",

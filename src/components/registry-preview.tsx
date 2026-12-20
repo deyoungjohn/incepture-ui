@@ -1,5 +1,6 @@
 "use client";
 
+import { ObsidianCryptoLanding } from "@/registry/templates/obsidian-crypto/landing-page";
 import { SkylineSaasLanding } from "@/registry/templates/skyline-saas/landing-page";
 import { SupportAlwaysOnCta } from "@/registry/support-always-on-cta";
 import { HowItWorksFlip } from "@/registry/how-it-works-flip";
@@ -32,6 +33,8 @@ export function RegistryPreview({
   accentColor?: string;
 }) {
   switch (slug) {
+    case "obsidian-crypto":
+      return <ObsidianCryptoLanding />;
     case "skyline-saas":
       return <SkylineSaasLanding />;
     case "support-always-on-cta":

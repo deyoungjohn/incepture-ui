@@ -33,7 +33,7 @@ function WorkspaceMark({ light = false }: { light?: boolean }) {
         className={`inline-flex h-7 w-7 items-center justify-center rounded-lg ${
           light
             ? "bg-white text-[#1870ff]"
-            : "bg-[#1870ff] text-white shadow-[0_6px_16px_rgba(24,112,255,0.28)]"
+            : "bg-[#1870ff] text-white"
         }`}
       >
         <Layers className="h-4 w-4" />
@@ -83,7 +83,7 @@ function SubpageHeader({ basePath, active }: { basePath: string; active: string 
           />
           <Link
             href={`${basePath}/app`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1870ff] px-3.5 py-2 text-xs font-medium text-white shadow-[0_6px_18px_rgba(24,112,255,0.28)] transition hover:bg-[#0b57eb]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1870ff] px-3.5 py-2 text-xs font-medium text-white transition hover:bg-[#0b57eb]"
           >
             <span>Open App</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -115,7 +115,10 @@ export function SkylineAppShell({ basePath, subpath }: SubpageProps) {
   ].filter((r) => r.name.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div className="min-h-screen bg-[#f7f9fc] dark:bg-[#050811] text-slate-900 dark:text-slate-100 flex flex-col lg:flex-row">
+    <div
+      style={{ ["--accent" as string]: "#1870ff" }}
+      className="min-h-screen bg-[#f7f9fc] dark:bg-[#050811] text-slate-900 dark:text-slate-100 selection:bg-[#1870ff] selection:text-white [&_*::selection]:bg-[#1870ff] [&_*::selection]:text-white flex flex-col lg:flex-row"
+    >
       {/* Sidebar */}
       <aside className="w-full lg:w-60 shrink-0 border-b lg:border-b-0 lg:border-r border-[#e5edf8] dark:border-white/10 bg-white dark:bg-[#0b1120] p-4 flex flex-col justify-between">
         <div>
@@ -286,7 +289,10 @@ export function SkylineHowItWorksPage({ basePath }: SubpageProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#050811] text-slate-900 dark:text-slate-100">
+    <div
+      style={{ ["--accent" as string]: "#1870ff" }}
+      className="min-h-screen bg-white dark:bg-[#050811] text-slate-900 dark:text-slate-100 selection:bg-[#1870ff] selection:text-white [&_*::selection]:bg-[#1870ff] [&_*::selection]:text-white"
+    >
       <SubpageHeader basePath={basePath} active="how-it-works" />
       <main className="mx-auto max-w-5xl px-5 sm:px-8 py-16 sm:py-24 space-y-14">
         <div className="text-center max-w-2xl mx-auto space-y-4">
@@ -311,7 +317,7 @@ export function SkylineHowItWorksPage({ basePath }: SubpageProps) {
               key={s.num}
               className={`rounded-2xl p-7 ${
                 idx === 1
-                  ? "bg-gradient-to-br from-[#2b82ff] to-[#0d57eb] text-white shadow-[0_18px_40px_-12px_rgba(24,112,255,0.38)]"
+                  ? "bg-gradient-to-br from-[#2b82ff] to-[#0d57eb] text-white"
                   : "border border-[#e5edf8] dark:border-white/10 bg-[#f5f8ff] dark:bg-[#0b1120] text-slate-900 dark:text-white"
               }`}
             >
@@ -344,7 +350,10 @@ export function SkylineDemoPage({ basePath }: SubpageProps) {
   const [ran, setRan] = useState(false);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#050811] text-slate-900 dark:text-slate-100">
+    <div
+      style={{ ["--accent" as string]: "#1870ff" }}
+      className="min-h-screen bg-white dark:bg-[#050811] text-slate-900 dark:text-slate-100 selection:bg-[#1870ff] selection:text-white [&_*::selection]:bg-[#1870ff] [&_*::selection]:text-white"
+    >
       <SubpageHeader basePath={basePath} active="demo" />
       <main className="mx-auto max-w-4xl px-5 sm:px-8 py-16 sm:py-24 space-y-10">
         <div className="text-center space-y-3">
@@ -410,7 +419,10 @@ export function SkylineDemoPage({ basePath }: SubpageProps) {
 
 export function SkylineDocsPage({ basePath }: SubpageProps) {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#050811] text-slate-900 dark:text-slate-100">
+    <div
+      style={{ ["--accent" as string]: "#1870ff" }}
+      className="min-h-screen bg-white dark:bg-[#050811] text-slate-900 dark:text-slate-100 selection:bg-[#1870ff] selection:text-white [&_*::selection]:bg-[#1870ff] [&_*::selection]:text-white"
+    >
       <SubpageHeader basePath={basePath} active="docs" />
       <main className="mx-auto max-w-5xl px-5 sm:px-8 py-14 grid grid-cols-1 md:grid-cols-12 gap-8">
         <aside className="md:col-span-3 space-y-2 border-b md:border-b-0 md:border-r border-[#e5edf8] dark:border-white/10 pb-6 md:pb-0 md:pr-6">

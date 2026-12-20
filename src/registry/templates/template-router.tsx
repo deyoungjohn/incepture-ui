@@ -11,6 +11,13 @@ import {
   SkylineDocsPage,
   SkylineHowItWorksPage,
 } from "./skyline-saas/subpages";
+import { ObsidianCryptoLanding } from "./obsidian-crypto/landing-page";
+import {
+  ObsidianAppShell,
+  ObsidianDemoPage,
+  ObsidianDocsPage,
+  ObsidianHowItWorksPage,
+} from "./obsidian-crypto/subpages";
 
 function renderTemplatePage(slug: string, subpath: string[]) {
   const basePath = `/templates/${slug}/preview`;
@@ -24,6 +31,16 @@ function renderTemplatePage(slug: string, subpath: string[]) {
     if (head === "demo") return <SkylineDemoPage basePath={basePath} subpath={subpath} />;
     if (head === "docs") return <SkylineDocsPage basePath={basePath} subpath={subpath} />;
     return <SkylineSaasLanding basePath={basePath} />;
+  }
+
+  if (slug === "obsidian-crypto") {
+    if (head === "") return <ObsidianCryptoLanding basePath={basePath} />;
+    if (head === "app") return <ObsidianAppShell basePath={basePath} subpath={subpath} />;
+    if (head === "how-it-works")
+      return <ObsidianHowItWorksPage basePath={basePath} subpath={subpath} />;
+    if (head === "demo") return <ObsidianDemoPage basePath={basePath} subpath={subpath} />;
+    if (head === "docs") return <ObsidianDocsPage basePath={basePath} subpath={subpath} />;
+    return <ObsidianCryptoLanding basePath={basePath} />;
   }
 
   return (
