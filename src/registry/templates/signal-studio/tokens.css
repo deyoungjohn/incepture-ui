@@ -1,0 +1,80 @@
+/* Signal Studio — Editorial AI Decisioning Template Tokens (Light Warm Ivory ↔ Dark Matte Obsidian) */
+:root:has(.ss-root),
+.ss-root {
+  --ss-canvas: #f4f3eb;
+  --ss-surface: #ffffff;
+  --ss-surface-soft: #ebe9de;
+  --ss-ink: #18181b;
+  --ss-muted: #6b6e75;
+  --ss-line: rgba(24, 24, 27, 0.09);
+  --ss-line-strong: rgba(24, 24, 27, 0.16);
+  --ss-dark-band: #1e1f20;
+  --ss-stream-band: #141516;
+  --ss-cobalt: #2246ff;
+  --ss-cobalt-hover: #1938d6;
+  --ss-cobalt-soft: rgba(34, 70, 255, 0.1);
+  --ss-coral: #e54835;
+  --ss-emerald: #22c55e;
+  --ss-shadow-float: 0 20px 50px -12px rgba(0, 0, 0, 0.12);
+}
+
+:root.dark:has(.ss-root),
+:root[data-theme="dark"]:has(.ss-root),
+.dark .ss-root,
+[data-theme="dark"] .ss-root,
+.ss-root[data-theme="dark"] {
+  --ss-canvas: #141516;
+  --ss-surface: #1e1f22;
+  --ss-surface-soft: #25272b;
+  --ss-ink: #f4f3eb;
+  --ss-muted: #989ca3;
+  --ss-line: rgba(255, 255, 255, 0.1);
+  --ss-line-strong: rgba(255, 255, 255, 0.18);
+  --ss-dark-band: #0d0e10;
+  --ss-stream-band: #0a0b0c;
+  --ss-cobalt: #2246ff;
+  --ss-cobalt-hover: #3557ff;
+  --ss-cobalt-soft: rgba(34, 70, 255, 0.18);
+  --ss-coral: #ff5a36;
+  --ss-emerald: #28c76f;
+  --ss-shadow-float: 0 24px 60px -14px rgba(0, 0, 0, 0.55);
+}
+
+.ss-root {
+  background-color: var(--ss-canvas);
+  color: var(--ss-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  min-height: 100dvh;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.ss-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+.ss-stream-mask {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+}
+
+@keyframes ss-stream-scroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.ss-stream-track {
+  animation: ss-stream-scroll 28s linear infinite;
+}
+
+.ss-stream-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-stream-track {
+    animation: none;
+  }
+}

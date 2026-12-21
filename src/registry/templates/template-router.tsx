@@ -21,6 +21,7 @@ import {
 import { OpenRailRealPreview } from "./openrail/openrail-preview";
 import { CartlyRealPreview } from "./cartly/cartly-preview";
 import { TemperRealPreview } from "./temper/temper-preview";
+import { SignalStudioLanding } from "./signal-studio/landing-page";
 
 function renderTemplatePage(slug: string, subpath: string[]) {
   const basePath = `/templates/${slug}/preview`;
@@ -56,6 +57,10 @@ function renderTemplatePage(slug: string, subpath: string[]) {
 
   if (slug === "temper") {
     return <TemperRealPreview subpath={subpath} />;
+  }
+
+  if (slug === "signal-studio") {
+    return <SignalStudioLanding />;
   }
 
   return (

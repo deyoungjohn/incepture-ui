@@ -367,6 +367,89 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
     ],
   },
   {
+    slug: "signal-studio",
+    index: "05",
+    title: "Signal Studio AI Decisioning Template",
+    categorySlug: "templates",
+    category: "Templates",
+    runtime: "client",
+    summary:
+      "Editorial-meets-enterprise responsive landing template alternating between warm ivory #F4F3EB light and matte obsidian #141516 dark grounds with electric cobalt #2246FF accents, 4-stage circuit hero, messy-vs-clean state diagrams, 3-layer stack, 5-stage workflow, live decisioning stream, metric proof carousel, enterprise trust, and dot-matrix oversized wordmark footer.",
+    keywords: [
+      "template",
+      "ai",
+      "decisioning",
+      "orchestration",
+      "enterprise",
+      "saas",
+      "cobalt",
+      "light",
+      "dark",
+      "responsive",
+    ],
+    dependencies: ["lucide-react"],
+    designSystem: {
+      aesthetic:
+        "Rhythmic alternation between warm ivory #F4F3EB (light) / matte obsidian #141516 (dark), charcoal #1E1F20 contrast bands, and electric cobalt #2246FF accent bands with crisp 1px circuit connector lines and dot-matrix footer texture.",
+      themeMode: "dual",
+      fonts: [
+        {
+          role: "Display / UI Sans",
+          family: "Inter",
+          weights: "400, 500, 600",
+          usage: "Tight-tracked (-0.035em) editorial headlines, two-tone contrast headings, and body copy.",
+        },
+        {
+          role: "Monospace",
+          family: "Geist Mono",
+          weights: "400, 500",
+          usage: "Uppercase tracked stage pills, decision stream events, metrics units, and footer headers.",
+        },
+      ],
+      colors: [
+        { name: "Electric Cobalt", value: "#2246FF", usage: "Announcement bar, circuit lines, clean pipeline band, CTA, footer" },
+        { name: "Warm Ivory (Light)", value: "#F4F3EB", usage: "Primary light canvas" },
+        { name: "Matte Obsidian (Dark)", value: "#141516", usage: "Primary dark canvas & decision stream band" },
+        { name: "Charcoal Band", value: "#1E1F20", usage: "Problem/solution, trust band, and Core Studio card" },
+        { name: "Coral Alert", value: "#E54835", usage: "Failed node markers and funnel drop-off indicator" },
+        { name: "Emerald Success", value: "#22C55E", usage: "Completed tracks, approvals, and converted badges" },
+      ],
+      radii: [
+        { token: "control", value: "7px" },
+        { token: "card", value: "16px" },
+        { token: "pill", value: "9999px" },
+      ],
+      edgeCasesHandled: [
+        "Full dual-mode light (warm ivory) and dark (matte obsidian) theme toggle via rectangle View Transition",
+        "Responsive desktop-to-mobile adaptation including horizontal snap-scroll story carousel and mobile drawer",
+        "Interactive prompt input, dismissible announcement bar, and live Approve / Request changes workflow state",
+        "Zero external brand names or proprietary copy",
+      ],
+    },
+    templatePages: [
+      {
+        subpath: "",
+        label: "Landing Page",
+        description:
+          "Complete 11-section responsive editorial AI decisioning landing page in Light & Dark Mode.",
+      },
+    ],
+    files: [
+      {
+        srcRelativePath: "registry/templates/signal-studio/landing-page.tsx",
+        targetPath: "components/incepture/templates/signal-studio/landing-page.tsx",
+        label: "landing-page.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/signal-studio/tokens.css",
+        targetPath: "components/incepture/templates/signal-studio/tokens.css",
+        label: "tokens.css",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
     slug: "skyline-saas",
     index: "01",
     title: "Skyline Cloud SaaS Template",

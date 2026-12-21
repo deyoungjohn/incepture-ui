@@ -1129,26 +1129,84 @@ export function SkylineSaasLanding({
         </div>
 
         <div className="mt-10 grid grid-cols-1 @3xl:grid-cols-12 gap-6 items-stretch">
-          {/* Left Cobalt Support Card (matches accordion height cleanly) */}
-          <div className="@3xl:col-span-4 rounded-2xl bg-gradient-to-br from-[#237bff] to-[#0a51e2] p-7 text-center text-white flex flex-col justify-between">
-            <div className="my-auto py-4">
-              <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#1870ff] shadow-sm">
-                <HelpCircle className="h-6 w-6" />
-              </span>
-              <h3 className="mt-5 text-lg font-semibold tracking-[-0.02em]">
-                Do you have more questions?
+          {/* Left Cobalt Support Card */}
+          <div className="@3xl:col-span-4 relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0057ff] via-[#3d74ff] to-[#97b1ff] p-8 text-center text-white flex flex-col justify-between min-h-[380px]">
+            {/* Subtle top-right botanical/leaf accent */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 120 120"
+              className="pointer-events-none absolute -top-3 -right-3 h-32 w-32 opacity-30"
+              fill="none"
+            >
+              <path
+                d="M118 22C94 26 78 39 68 56c18-1 36-11 50-34Z"
+                fill="white"
+                fillOpacity="0.28"
+              />
+              <path
+                d="M116 40C96 54 90 73 94 94c15-12 24-31 22-54Z"
+                fill="white"
+                fillOpacity="0.22"
+              />
+              <path
+                d="M118 14C96 14 78 18 62 28c16 8 36 4 56-14Z"
+                fill="white"
+                fillOpacity="0.18"
+              />
+              <path
+                d="M118 16C98 30 88 52 88 86"
+                stroke="white"
+                strokeOpacity="0.55"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            <div className="relative z-10 my-auto py-4">
+              {/* Double speech bubble icon with blue question mark */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 96 84"
+                className="mx-auto h-20 w-24 drop-shadow-sm"
+                fill="none"
+              >
+                {/* Back bubble */}
+                <path
+                  d="M58 24c14.36 0 26 9.85 26 22 0 5.02-1.99 9.65-5.34 13.35L81 71l-12.1-4.88A29.3 29.3 0 0 1 58 68c-14.36 0-26-9.85-26-22 0-1.1.1-2.18.28-3.23"
+                  fill="#ffffff"
+                  fillOpacity="0.95"
+                />
+                {/* Subtle shadow separation between bubbles */}
+                <circle cx="38" cy="34" r="24" fill="#2f6bff" />
+                {/* Front bubble */}
+                <path
+                  d="M36 10c14.36 0 26 10.3 26 23 0 12.7-11.64 23-26 23a28.4 28.4 0 0 1-10.76-2.08L13 59l2.48-11.42C11.98 43.76 10 38.62 10 33c0-12.7 11.64-23 26-23Z"
+                  fill="#ffffff"
+                />
+                {/* Bold blue question mark */}
+                <path
+                  d="M29.4 26.8c.35-3.65 3.1-5.8 6.85-5.8 3.9 0 6.7 2.2 6.7 5.55 0 2.65-1.45 4.25-3.8 5.55-1.95 1.08-2.55 1.85-2.55 3.45v.8h-3.95v-1.2c0-2.45.8-3.85 3.15-5.2 1.75-1 2.75-1.85 2.75-3.3 0-1.5-1.1-2.45-2.5-2.45-1.65 0-2.65 1.05-2.85 2.6h-3.8Z"
+                  fill="#1f63ff"
+                />
+                <circle cx="34.6" cy="41.4" r="2.55" fill="#1f63ff" />
+              </svg>
+
+              <h3 className="mt-5 text-[28px] leading-[1.12] font-semibold tracking-[-0.03em] text-white">
+                Do you have more
+                <br />
+                questions?
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-white/85">
-                Our onboarding team is happy to walk through your workflows and answer anything
-                specific.
+              <p className="mt-3 mx-auto max-w-[26ch] text-xs leading-relaxed text-white/85">
+                Have more questions? We&apos;re here to help with answers, guidance, and tips for
+                your workspace needs.
               </p>
             </div>
+
             <Link
               href={linkTo("demo")}
-              className="mt-6 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-slate-950 transition hover:bg-blue-50"
+              className="relative z-10 mt-6 inline-flex w-full items-center justify-center rounded-full bg-white px-5 py-3.5 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-blue-50"
             >
-              <span>Contact Us</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#1870ff]" />
+              Email Us
             </Link>
           </div>
 
