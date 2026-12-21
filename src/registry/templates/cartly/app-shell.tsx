@@ -553,6 +553,10 @@ export function CartlyAppShell({
   const [revenuePeriod, setRevenuePeriod] = useState<Period>("30d");
   const [revenueAsset, setRevenueAsset] = useState<"CUSD" | "CKB">("CUSD");
   const [checkoutPeriod, setCheckoutPeriod] = useState<Period>("30d");
+  const [payoutPeriod, setPayoutPeriod] = useState<Period>("30d");
+  const [payoutMode, setPayoutMode] = useState<"wallet" | "fiber" | "bulk">("wallet");
+  const [selectedWithdrawAsset, setSelectedWithdrawAsset] = useState<"CUSD" | "CKB">("CUSD");
+  const [withdrawAmount, setWithdrawAmount] = useState("");
   const [products, setProducts] = useState(CARTLY_PRODUCTS);
 
   const chart = REVENUE_SERIES[revenueAsset];
@@ -695,11 +699,27 @@ export function CartlyAppShell({
         <header className="rounded-[22px] border border-[var(--ct-border)] bg-[var(--ct-surface)] px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.45)] sm:px-6 sm:py-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
-              <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.02em] sm:text-[28px] capitalize">
-                {section === "" ? "Overview" : section}
+              <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.02em] sm:text-[28px]">
+                {section === "payouts"
+                  ? "Refunds & payouts"
+                  : section === "products"
+                    ? "Products"
+                    : section === "sales"
+                      ? "Sales"
+                      : section === "settings"
+                        ? "Settings"
+                        : "Overview"}
               </h1>
               <div className="mt-0.5 max-w-2xl text-[14px] font-medium text-[var(--ct-muted)]">
-                Sales, revenue, checkouts and the Fiber assets your customers pay with.
+                {section === "payouts"
+                  ? "Withdraw settled CKB, SUSD, and CUSD balances over Nervos Fiber Network."
+                  : section === "products"
+                    ? "Create and manage encrypted digital product payment links."
+                    : section === "sales"
+                      ? "Checkouts, settled orders, receipts and Fiber explorer links."
+                      : section === "settings"
+                        ? "Store profile, payout wallet, E2EE vault and BYO-FNN node."
+                        : "Sales, revenue, checkouts and the Fiber assets your customers pay with."}
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -713,13 +733,15 @@ export function CartlyAppShell({
                   3
                 </span>
               </button>
-              <Link
-                href={`${basePath}/app/products`}
-                className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-[var(--ct-accent)] px-3.5 text-[13px] font-semibold text-[var(--ct-accent-ink)] transition-colors hover:bg-[var(--ct-accent-hover)]"
-              >
-                <CartlyIcon name="plus" className="size-4" />
-                New product
-              </Link>
+              {section !== "payouts" && section !== "settings" && (
+                <Link
+                  href={`${basePath}/app/products`}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-[var(--ct-accent)] px-3.5 text-[13px] font-semibold text-[var(--ct-accent-ink)] transition-colors hover:bg-[var(--ct-accent-hover)]"
+                >
+                  <CartlyIcon name="plus" className="size-4" />
+                  New product
+                </Link>
+              )}
             </div>
           </div>
         </header>
@@ -1196,57 +1218,191 @@ export function CartlyAppShell({
 
         {section === "payouts" && (
           <div className="flex flex-col gap-4 sm:gap-5">
+            {/* Managed Pudge Testnet Relay Banner */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--ct-border)] bg-[var(--ct-surface-2)]/40 px-4 py-3 text-[12.5px] text-[var(--ct-muted)]">
+              <div className="flex flex-wrap items-center gap-2">
+                <Chip tone="teal">Managed Pudge Testnet Relay</Chip>
+                <span>
+                  Payouts currently route through Cartly&apos;s hosted Pudge testnet Fiber node.
+                  Connect your own HTTPS Fiber Node RPC in Settings for full self-custody.
+                </span>
+              </div>
+              <Link
+                href={`${basePath}/app/settings`}
+                className="shrink-0 font-semibold text-[var(--ct-accent-text)] hover:underline"
+              >
+                Configure node
+              </Link>
+            </div>
+
+            {/* Available to withdraw Card */}
+            <Card className="p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-[13px] font-medium text-[var(--ct-muted)]">
+                    Available to withdraw
+                  </p>
+                  <p className="mt-0.5 text-[12px] text-[var(--ct-muted)]">
+                    Settled Fiber sales minus completed and queued payouts. Click any asset to
+                    prefill the withdrawal form.
+                  </p>
+                </div>
+                <Chip tone="success">ready</Chip>
+              </div>
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {[
+                  { asset: "CUSD" as const, amount: "5 CUSD", raw: "5" },
+                  { asset: "CKB" as const, amount: "90 CKB", raw: "90" },
+                ].map((item) => (
+                  <button
+                    key={item.asset}
+                    type="button"
+                    onClick={() => {
+                      setSelectedWithdrawAsset(item.asset);
+                      setWithdrawAmount(item.raw);
+                      setPayoutMode("wallet");
+                    }}
+                    className={`flex cursor-pointer items-center justify-between gap-3 rounded-[14px] border px-4 py-3 text-left transition-colors ${
+                      selectedWithdrawAsset === item.asset
+                        ? "border-[var(--ct-accent)] bg-[var(--ct-surface-2)]"
+                        : "border-[var(--ct-border)] bg-[var(--ct-surface)] hover:bg-[var(--ct-surface-2)]"
+                    }`}
+                  >
+                    <div>
+                      <p className="text-[11px] font-semibold text-[var(--ct-muted)]">
+                        {item.asset}
+                      </p>
+                      <p className="mt-0.5 text-xl font-semibold tabular-nums">{item.amount}</p>
+                    </div>
+                    <span className="rounded-[10px] border border-[var(--ct-border)] bg-[var(--ct-surface)] px-2.5 py-1 text-[11.5px] font-semibold text-[var(--ct-accent-text)]">
+                      Withdraw
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </Card>
+
+            {/* 4 KPI Cards (exact match to payouts-view.tsx) */}
             <div className="grid auto-rows-fr grid-cols-2 gap-4 sm:gap-5 xl:grid-cols-4">
-              <Card className="flex flex-col p-4 sm:p-5">
-                <IconBox name="wallet" tint="teal" />
-                <p className="mt-4 text-[13px] font-medium text-[var(--ct-muted)]">Available balance</p>
-                <div className="mt-auto pt-1.5 text-xl font-semibold tabular-nums">5 CUSD</div>
-              </Card>
-              <Card className="flex flex-col p-4 sm:p-5">
-                <IconBox name="payouts" tint="accent" />
-                <p className="mt-4 text-[13px] font-medium text-[var(--ct-muted)]">Completed payouts</p>
-                <div className="mt-auto pt-1.5 text-xl font-semibold tabular-nums">
-                  {CARTLY_PAYOUTS.length}
+              <Card className="flex min-w-0 flex-col p-4 sm:p-5">
+                <IconBox name="wallet" tint="accent" />
+                <p className="mt-4 text-[13px] font-medium text-[var(--ct-muted)]">
+                  Waiting for approval
+                </p>
+                <div className="mt-auto flex items-end justify-between gap-2 pt-1.5">
+                  <span className="text-2xl font-semibold tabular-nums">0</span>
+                  <Chip tone="muted">clear</Chip>
                 </div>
               </Card>
-              <Card className="flex flex-col p-4 sm:p-5">
-                <IconBox name="activity" tint="success" />
-                <p className="mt-4 text-[13px] font-medium text-[var(--ct-muted)]">Pending queue</p>
-                <div className="mt-auto pt-1.5 text-xl font-semibold tabular-nums">0</div>
+              <Card className="flex min-w-0 flex-col p-4 sm:p-5">
+                <IconBox name="check" tint="success" />
+                <p className="mt-4 text-[13px] font-medium text-[var(--ct-muted)]">Completed</p>
+                <div className="mt-auto pt-1.5 text-2xl font-semibold tabular-nums">0</div>
               </Card>
-              <Card className="flex flex-col p-4 sm:p-5">
-                <IconBox name="asset" tint="teal" />
-                <p className="mt-4 text-[13px] font-medium text-[var(--ct-muted)]">Fiber relay</p>
-                <div className="mt-auto pt-1.5 text-sm font-semibold">Hosted Pudge</div>
+              <Card className="flex min-w-0 flex-col p-4 sm:p-5">
+                <IconBox name="payouts" tint="warn" />
+                <p className="mt-4 text-[13px] font-medium text-[var(--ct-muted)]">Failed</p>
+                <div className="mt-auto pt-1.5 text-2xl font-semibold tabular-nums">0</div>
+              </Card>
+              <Card className="flex min-w-0 flex-col p-4 sm:p-5">
+                <IconBox name="trendUp" tint="teal" />
+                <p className="mt-4 text-[13px] font-medium text-[var(--ct-muted)]">Sent in total</p>
+                <div className="mt-auto pt-1.5 text-2xl font-semibold tabular-nums">0 CKB</div>
               </Card>
             </div>
-            <Card className="p-5 sm:p-6">
-              <h2 className="mb-4 text-[15px] font-semibold">Fiber payouts ledger</h2>
-              <table className="w-full text-left text-[13px]">
-                <thead className="border-b border-[var(--ct-border)] text-[12px] text-[var(--ct-muted)]">
-                  <tr>
-                    <th className="py-2.5 pr-4 font-medium">ID</th>
-                    <th className="py-2.5 pr-4 font-medium">Destination</th>
-                    <th className="py-2.5 pr-4 font-medium">Status</th>
-                    <th className="py-2.5 text-right font-medium">Amount</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--ct-border)]">
-                  {CARTLY_PAYOUTS.map((po) => (
-                    <tr key={po.id}>
-                      <td className="py-3 pr-4 font-mono text-xs">{po.id}</td>
-                      <td className="py-3 pr-4 font-mono text-xs text-[var(--ct-muted)]">
-                        {po.destination}
-                      </td>
-                      <td className="py-3 pr-4">
-                        <Chip tone="success">{po.status}</Chip>
-                      </td>
-                      <td className="py-3 text-right font-semibold tabular-nums">{po.amount}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </Card>
+
+            {/* Bottom 2-Column Row: Sent from Fiber node + New payout */}
+            <div className="grid gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+              <Card className="flex min-w-0 flex-col gap-5 p-5 sm:p-6">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="flex items-start gap-3">
+                    <IconBox name="payouts" tint="teal" />
+                    <div>
+                      <h2 className="text-[15px] font-semibold">Sent from Fiber node</h2>
+                      <p className="text-[13px] text-[var(--ct-muted)]">
+                        Completed transfers settled over Fiber channels.
+                      </p>
+                    </div>
+                  </div>
+                  <PeriodTabs
+                    value={payoutPeriod}
+                    onChange={setPayoutPeriod}
+                    label="Sent transfers period"
+                  />
+                </div>
+                <div className="flex min-h-[160px] items-center justify-center rounded-[14px] border border-dashed border-[var(--ct-border)] bg-[var(--ct-surface-2)]/30 text-[13px] text-[var(--ct-muted)]">
+                  Completed refunds and payouts appear here.
+                </div>
+              </Card>
+
+              <Card className="flex min-w-0 flex-col gap-4 p-5 sm:p-6">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex items-start gap-3">
+                    <IconBox name="plus" tint="accent" />
+                    <div>
+                      <h2 className="text-[15px] font-semibold">New payout</h2>
+                      <p className="text-[13px] text-[var(--ct-muted)]">
+                        Queue a Fiber withdrawal, then approve it below.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="inline-flex rounded-full border border-[var(--ct-border)] bg-[var(--ct-bg)] p-0.5 text-[12px]">
+                    {(
+                      [
+                        { id: "wallet", label: "My Wallet" },
+                        { id: "fiber", label: "Fiber" },
+                        { id: "bulk", label: "Bulk CSV" },
+                      ] as const
+                    ).map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => setPayoutMode(m.id)}
+                        className={`cursor-pointer rounded-full px-2.5 py-1 font-medium transition-colors ${
+                          payoutMode === m.id
+                            ? "bg-[var(--ct-accent)] text-[var(--ct-accent-ink)]"
+                            : "text-[var(--ct-muted)] hover:text-[var(--ct-text)]"
+                        }`}
+                      >
+                        {m.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <input
+                  type="text"
+                  placeholder={
+                    payoutMode === "wallet"
+                      ? "Payout wallet address (ckt1…)"
+                      : payoutMode === "fiber"
+                        ? "Fiber invoice (fibt1…) or node pubkey"
+                        : "address,asset,amount (one per line)"
+                  }
+                  className="h-11 w-full rounded-[12px] border border-[var(--ct-border)] bg-[var(--ct-bg)] px-3.5 text-xs placeholder:text-[var(--ct-muted)]"
+                />
+                <div className="grid grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    readOnly
+                    value={selectedWithdrawAsset}
+                    className="h-11 rounded-[12px] border border-[var(--ct-border)] bg-[var(--ct-bg)] px-3.5 text-xs font-semibold"
+                  />
+                  <input
+                    type="text"
+                    value={withdrawAmount}
+                    onChange={(e) => setWithdrawAmount(e.target.value)}
+                    placeholder="Amount"
+                    className="h-11 rounded-[12px] border border-[var(--ct-border)] bg-[var(--ct-bg)] px-3.5 text-xs tabular-nums"
+                  />
+                </div>
+                <button
+                  type="button"
+                  className="inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-[var(--ct-accent)] text-[13px] font-semibold text-[var(--ct-accent-ink)] hover:bg-[var(--ct-accent-hover)] cursor-pointer"
+                >
+                  Queue Payout
+                </button>
+              </Card>
+            </div>
           </div>
         )}
 

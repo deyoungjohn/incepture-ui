@@ -61,7 +61,7 @@ export default function TemplatePreviewSubPage({
   params: Promise<{ slug: string; path: string[] }>;
 }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[var(--bg)]" />}>
       <TemplateSubPageContent params={params} />
     </Suspense>
   );

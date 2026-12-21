@@ -47,7 +47,7 @@ export function SettlementAppShell({ basePath, subpath }: AppShellProps) {
     { id: "dashboard", label: "Dashboard", href: `${basePath}/app`, icon: LayoutDashboard },
     { id: "invoices", label: "Invoices", href: `${basePath}/app/invoices`, icon: FileText },
     { id: "statements", label: "Statements", href: `${basePath}/app/statements`, icon: FileSpreadsheet },
-    { id: "cashout", label: "Cash out", href: `${basePath}/app/cashout`, icon: Banknote },
+    { id: "cashout", label: "Payout", href: `${basePath}/app/cashout`, icon: Banknote },
     { id: "developers", label: "API Integration", href: `${basePath}/app/developers`, icon: Code2 },
     { id: "settings", label: "Settings", href: `${basePath}/app/settings`, icon: Settings },
   ];
@@ -113,34 +113,50 @@ export function SettlementAppShell({ basePath, subpath }: AppShellProps) {
           </nav>
         </div>
 
-        {/* Account Bar + Theme Toggle */}
+        {/* Bottom Theme Toggle (left) & Collapse Button (right) matching live openrail.incepture.dev */}
         <div className="mt-6 border-t border-[#e4e7ee] dark:border-[#2b2b33] pt-3.5 flex items-center justify-between gap-2">
-          {!collapsed && (
-            <div className="min-w-0">
-              <p className="text-xs font-semibold truncate">{MOCK_ACCOUNT.businessName}</p>
-              <p className="font-mono text-[10px] text-[#5b6b82] dark:text-[#9aa3b2] truncate">
-                {MOCK_ACCOUNT.handle}
-              </p>
-            </div>
-          )}
           <ThemeToggle
             start="bottom-up"
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-[#f7f8fa] dark:bg-[#121216] text-[#5b6b82] dark:text-[#9aa3b2] cursor-pointer"
           />
+          <button
+            type="button"
+            onClick={() => setCollapsed((c) => !c)}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className="hidden lg:inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#5b6b82] dark:text-[#9aa3b2] hover:bg-[#f1f3f7] dark:hover:bg-[#1c1c22] cursor-pointer"
+          >
+            {collapsed ? <ChevronsRight className="h-4 w-4" /> : <ChevronsLeft className="h-4 w-4" />}
+          </button>
         </div>
       </aside>
 
-      {/* Main Content Area */}
-      <main className="flex-1 p-5 sm:p-8 max-w-6xl w-full mx-auto">
-        {section === "dashboard" && <DashboardView basePath={basePath} />}
-        {section === "invoices" && subSection === "new" && <NewInvoiceView basePath={basePath} />}
-        {section === "invoices" && subSection !== "new" && <InvoicesView basePath={basePath} />}
-        {section === "payments" && <PaymentsView />}
-        {section === "statements" && <StatementsView />}
-        {section === "cashout" && <CashoutView />}
-        {section === "developers" && <DevelopersView />}
-        {section === "settings" && <SettingsView />}
-      </main>
+      {/* Main Content Area with Top Right Bar */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        <div className="flex items-center justify-end gap-2.5 border-b border-[#e4e7ee] dark:border-[#2b2b33] px-5 py-3 sm:px-8">
+          <Link
+            href={`${basePath}/demo`}
+            className="inline-flex h-9 items-center rounded-[10px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-white dark:bg-[#121216] px-3.5 text-[13px] font-medium hover:bg-[#f1f3f7] dark:hover:bg-[#1c1c22]"
+          >
+            See the live demo
+          </Link>
+          <button
+            type="button"
+            className="inline-flex h-9 items-center rounded-[10px] bg-[#3f46fe] px-4 text-[13px] font-semibold text-white hover:bg-[#2e35e0] cursor-pointer"
+          >
+            Sign in
+          </button>
+        </div>
+        <main className="flex-1 p-5 sm:p-8 max-w-6xl w-full mx-auto">
+          {section === "dashboard" && <DashboardView basePath={basePath} />}
+          {section === "invoices" && subSection === "new" && <NewInvoiceView basePath={basePath} />}
+          {section === "invoices" && subSection !== "new" && <InvoicesView basePath={basePath} />}
+          {section === "payments" && <PaymentsView />}
+          {section === "statements" && <StatementsView />}
+          {section === "cashout" && <CashoutView />}
+          {section === "developers" && <DevelopersView />}
+          {section === "settings" && <SettingsView />}
+        </main>
+      </div>
     </div>
   );
 }
@@ -665,27 +681,138 @@ function DevelopersView() {
 }
 
 function SettingsView() {
-  return (
-    <div className="max-w-2xl space-y-6">
-      <header className="space-y-1">
-        <h1 className="text-[30px] leading-9 font-bold tracking-[-0.02em]">Settings</h1>
-        <p className="text-xs text-[#5b6b82] dark:text-[#9aa3b2]">
-          Organization profile and default settlement rail configuration.
-        </p>
-      </header>
+  const [tab, setTab] = useState<"general" | "payouts">("general");
+  const [bizName, setBizName] = useState("");
+  const [payoutAccount, setPayoutAccount] = useState("");
+  const [email, setEmail] = useState("");
+  const [saved, setSaved] = useState(false);
 
-      <div className="rounded-2xl border border-[#e4e7ee] dark:border-[#2b2b33] bg-white dark:bg-[#121216] p-6 space-y-4 text-xs">
-        <div className="flex items-center justify-between border-b border-[#e4e7ee] dark:border-[#2b2b33] pb-3.5">
-          <span className="text-[#5b6b82] dark:text-[#9aa3b2]">Organization</span>
-          <span className="font-semibold">{MOCK_ACCOUNT.businessName}</span>
+  return (
+    <div className="mx-auto max-w-3xl space-y-6">
+      <h1 className="text-[32px] leading-10 font-bold">Settings</h1>
+
+      {/* Folder-style Tabs matching real openrail/services/web/src/components/setup/settings-screen.tsx */}
+      <div className="overflow-hidden rounded-[22px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-white dark:bg-[#121216]">
+        <div
+          role="tablist"
+          className="grid grid-cols-2 border-b border-[#e4e7ee] dark:border-[#2b2b33] bg-[#f1f3f7] dark:bg-[#0d0d11]"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "general"}
+            onClick={() => setTab("general")}
+            className={`py-3.5 text-[14px] font-semibold transition cursor-pointer ${
+              tab === "general"
+                ? "rounded-t-[16px] bg-white dark:bg-[#121216] text-[#0f172a] dark:text-white"
+                : "text-[#5b6b82] dark:text-[#9aa3b2] hover:text-[#0f172a] dark:hover:text-white"
+            }`}
+          >
+            General
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "payouts"}
+            onClick={() => setTab("payouts")}
+            className={`py-3.5 text-[14px] font-semibold transition cursor-pointer ${
+              tab === "payouts"
+                ? "rounded-t-[16px] bg-white dark:bg-[#121216] text-[#0f172a] dark:text-white"
+                : "text-[#5b6b82] dark:text-[#9aa3b2] hover:text-[#0f172a] dark:hover:text-white"
+            }`}
+          >
+            Payouts
+          </button>
         </div>
-        <div className="flex items-center justify-between border-b border-[#e4e7ee] dark:border-[#2b2b33] pb-3.5">
-          <span className="text-[#5b6b82] dark:text-[#9aa3b2]">Default Asset</span>
-          <span className="font-mono font-semibold">{MOCK_ACCOUNT.defaultAsset}</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-[#5b6b82] dark:text-[#9aa3b2]">Default Network</span>
-          <span className="font-mono font-semibold">{MOCK_ACCOUNT.defaultNetwork}</span>
+
+        <div className="p-6 sm:p-8">
+          {tab === "general" ? (
+            <div className="rounded-[18px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-[#f7f8fa] dark:bg-[#0d0d11] p-6">
+              <h2 className="text-[16px] font-bold">Business profile</h2>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setSaved(true);
+                  setTimeout(() => setSaved(false), 1800);
+                }}
+                className="mt-5 space-y-4"
+              >
+                <input
+                  type="text"
+                  value={bizName}
+                  onChange={(e) => setBizName(e.target.value)}
+                  placeholder="Business name"
+                  className="h-12 w-full rounded-[12px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-white dark:bg-[#121216] px-4 text-[14px] placeholder:text-[#5b6b82] dark:placeholder:text-[#9aa3b2]"
+                />
+                <input
+                  type="text"
+                  value={payoutAccount}
+                  onChange={(e) => setPayoutAccount(e.target.value)}
+                  placeholder="Payout account"
+                  className="h-12 w-full rounded-[12px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-white dark:bg-[#121216] px-4 text-[14px] placeholder:text-[#5b6b82] dark:placeholder:text-[#9aa3b2]"
+                />
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Contact email (optional)"
+                  className="h-12 w-full rounded-[12px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-white dark:bg-[#121216] px-4 text-[14px] placeholder:text-[#5b6b82] dark:placeholder:text-[#9aa3b2]"
+                />
+                <div className="relative">
+                  <span className="absolute -top-2 left-3 rounded bg-white dark:bg-[#121216] px-1.5 text-[11px] font-medium text-[#5b6b82] dark:text-[#9aa3b2]">
+                    Get paid in
+                  </span>
+                  <div className="flex h-12 items-center justify-between rounded-[12px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-white dark:bg-[#121216] px-4 text-[14px]">
+                    <span className="inline-flex items-center gap-2.5">
+                      <img
+                        src="/images/templates/openrail/icons/usdc.svg"
+                        alt=""
+                        className="size-5 rounded-full"
+                      />
+                      <span>USDC on NEAR</span>
+                    </span>
+                    <span className="text-xs text-[#5b6b82] dark:text-[#9aa3b2]">▾</span>
+                  </div>
+                </div>
+                <p className="text-[12.5px] leading-relaxed text-[#5b6b82] dark:text-[#9aa3b2]">
+                  Every payment, whatever chain your client pays from, settles to you as USDC on
+                  this network. You can change it later in Settings.
+                </p>
+                <div className="flex items-center justify-center gap-3 pt-2">
+                  <button
+                    type="submit"
+                    className="inline-flex h-11 items-center rounded-[12px] bg-[#3f46fe] px-6 text-[14px] font-semibold text-white hover:bg-[#2e35e0] cursor-pointer"
+                  >
+                    Save changes
+                  </button>
+                  {saved && (
+                    <span className="text-xs font-semibold text-emerald-500">Saved</span>
+                  )}
+                </div>
+              </form>
+            </div>
+          ) : (
+            <div className="rounded-[18px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-[#f7f8fa] dark:bg-[#0d0d11] p-6 space-y-3 text-sm">
+              <h2 className="text-[16px] font-bold">Payout schedule &amp; confidential balance</h2>
+              <p className="text-[#5b6b82] dark:text-[#9aa3b2]">
+                Choose when held payments move: after each payment, daily, weekly, or monthly.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-2">
+                {["Instant", "Daily", "Weekly", "Monthly"].map((sched, i) => (
+                  <span
+                    key={sched}
+                    className={`rounded-full px-4 py-1.5 text-xs font-semibold ${
+                      i === 0
+                        ? "bg-[#3f46fe] text-white"
+                        : "border border-[#e4e7ee] dark:border-[#2b2b33] text-[#5b6b82] dark:text-[#9aa3b2]"
+                    }`}
+                  >
+                    {sched}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
