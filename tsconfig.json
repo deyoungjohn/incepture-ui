@@ -21,7 +21,11 @@
     "paths": {
       "@/*": ["./src/*"],
       "@or/*": ["./src/registry/templates/openrail/source/*"],
-      "@ct/*": ["./src/registry/templates/cartly/source/*"]
+      "@ct/*": ["./src/registry/templates/cartly/source/*"],
+      "@tp/*": ["./src/registry/templates/temper/source/*"],
+      "@temper/core": ["./src/registry/templates/temper/source/core/index.ts"],
+      "@temper/core/pine": ["./src/registry/templates/temper/source/core/pine.ts"],
+      "@temper/core/linter": ["./src/registry/templates/temper/source/core/linter.ts"]
     }
   },
   "include": [

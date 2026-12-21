@@ -308,9 +308,13 @@ export function CartlyRealPreview({ subpath }: { subpath: string[] }) {
     }
   }, []);
 
-  // 2) Intercept Cartly relative /api/* fetches cleanly in preview mode (zero 404 HTML errors).
-  useEffect(() => {
-    const origFetch = window.fetch.bind(window);
+  // 2) Intercept Cartly relative /api/* fetches BEFORE child effects fire (zero 404 HTML errors).
+  if (typeof window !== "undefined") {
+    const w = window as unknown as { __ctOrigFetch?: typeof window.fetch };
+    if (!w.__ctOrigFetch) {
+      w.__ctOrigFetch = window.fetch.bind(window);
+    }
+    const orig = w.__ctOrigFetch;
     window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
       const urlStr =
         typeof input === "string"
@@ -320,10 +324,16 @@ export function CartlyRealPreview({ subpath }: { subpath: string[] }) {
             : input.url;
       const mocked = handleCartlyApiRequest(urlStr, init);
       if (mocked) return mocked;
-      return origFetch(input, init);
+      return orig(input, init);
     };
+  }
+  useEffect(() => {
+    const w = window as unknown as { __ctOrigFetch?: typeof window.fetch };
     return () => {
-      window.fetch = origFetch;
+      if (w.__ctOrigFetch) {
+        window.fetch = w.__ctOrigFetch;
+        delete w.__ctOrigFetch;
+      }
     };
   }, []);
 

@@ -20,15 +20,7 @@ import {
 } from "./obsidian-crypto/subpages";
 import { OpenRailRealPreview } from "./openrail/openrail-preview";
 import { CartlyRealPreview } from "./cartly/cartly-preview";
-import { TemperLanding } from "./temper/landing-page";
-import {
-  TemperDemoPage,
-  TemperDocsPage,
-  TemperForTradersPage,
-  TemperPassportPage,
-  TemperStatsPage,
-} from "./temper/external-pages";
-import { TemperAppShell } from "./temper/app-shell";
+import { TemperRealPreview } from "./temper/temper-preview";
 
 function renderTemplatePage(slug: string, subpath: string[]) {
   const basePath = `/templates/${slug}/preview`;
@@ -63,14 +55,7 @@ function renderTemplatePage(slug: string, subpath: string[]) {
   }
 
   if (slug === "temper") {
-    if (head === "") return <TemperLanding basePath={basePath} />;
-    if (head === "stats") return <TemperStatsPage basePath={basePath} />;
-    if (head === "for-traders") return <TemperForTradersPage basePath={basePath} />;
-    if (head === "docs") return <TemperDocsPage basePath={basePath} />;
-    if (head === "passport") return <TemperPassportPage basePath={basePath} />;
-    if (head === "demo") return <TemperDemoPage basePath={basePath} />;
-    if (head === "app") return <TemperAppShell basePath={basePath} subpath={subpath} />;
-    return <TemperLanding basePath={basePath} />;
+    return <TemperRealPreview subpath={subpath} />;
   }
 
   return (

@@ -1,88 +1,141 @@
-/* Temper Template — Design Tokens (Porcelain Light + Carbon Obsidian Dark) */
-:root,
-.tp-root {
-  --temper-bg: #f1f4f9;
-  --temper-surface: #ffffff;
-  --temper-surface-2: #edf1f8;
-  --temper-text: #0f172a;
-  --temper-muted: #475569;
-  --temper-border: #cbd5e1;
-  --temper-accent: #2563eb;
-  --temper-accent-hover: #1d4ed8;
-  --temper-accent-text: #1d4ed8;
-  --temper-bull: #047857;
-  --temper-bear: #dc2626;
-  --temper-warn: #b45309;
+@import "@fontsource-variable/inter";
 
-  --tp-bg: #f1f4f9;
-  --tp-bg-soft: #e6ebf4;
-  --tp-surface: #ffffff;
-  --tp-surface-2: #edf1f8;
-  --tp-text: #0f172a;
-  --tp-muted: #475569;
-  --tp-border: #cbd5e1;
-  --tp-accent: #2563eb;
-  --tp-accent-hover: #1d4ed8;
-  --tp-accent-ink: #ffffff;
-  --tp-accent-text: #1d4ed8;
-  --tp-success: #047857;
-  --tp-success-bg: rgba(4, 120, 87, 0.12);
-  --tp-danger: #dc2626;
-  --tp-danger-bg: rgba(220, 38, 38, 0.12);
+/* Temper exact design tokens (from apps/web/src/app/globals.css @ 7ff340c)
+ * Scoped to :root:has(.tp-root) so portaled dialogs/popovers inherit Temper tokens too. */
+:root:has(.tp-root),
+.tp-root {
+  color-scheme: light;
+  --bg: #f1f4f9;
+  --bg-soft: #e4e9f2;
+  --surface: #ffffff;
+  --surface-2: #edf1f8;
+  --surface-dark: #131722;
+  --surface-dark-elevated: #1e222d;
+  --text: #0f172a;
+  --muted: #475569;
+  --muted-soft: #64748b;
+  --border: #cbd5e1;
+  --border-soft: #dce3ee;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-ink: #ffffff;
+  --accent-text: #1d4ed8;
+
+  --link: #1d4ed8;
+  --link-secondary: #1e40af;
+  --link-bright: #3b82f6;
+
+  --success: #047857;
+  --success-bg: rgba(4, 120, 87, 0.12);
+  --warn: #b45309;
+  --warn-bg: rgba(180, 83, 9, 0.13);
+  --preview: #6d28d9;
+  --preview-bg: rgba(109, 40, 217, 0.12);
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.12);
+  --info: #1d4ed8;
+  --info-bg: rgba(29, 78, 216, 0.12);
+  --scrim: rgba(15, 23, 42, 0.52);
+
+  --control-radius: 8px;
+  --card-radius: 12px;
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.06);
+  --scrollbar-thumb: #94a3b8;
+  --scrollbar-track: #e4e9f2;
 }
 
-.dark,
-[data-theme="dark"],
-.dark .tp-root {
-  --temper-bg: #09090b;
-  --temper-surface: #121215;
-  --temper-surface-2: #1a1a1f;
-  --temper-text: #f5f5f7;
-  --temper-muted: #9898a0;
-  --temper-border: #222227;
-  --temper-accent: #1d6bff;
-  --temper-accent-hover: #1558d6;
-  --temper-accent-text: #5b9cf6;
-  --temper-bull: #16c784;
-  --temper-bear: #f23645;
-  --temper-warn: #f59e0b;
+:root.dark:has(.tp-root),
+:root[data-theme="dark"]:has(.tp-root),
+.dark .tp-root,
+[data-theme="dark"] .tp-root,
+.tp-root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #09090b;
+  --bg-soft: #0e0e11;
+  --surface: #121215;
+  --surface-2: #1a1a1f;
+  --surface-dark: #09090b;
+  --surface-dark-elevated: #121215;
+  --text: #f5f5f7;
+  --muted: #9898a0;
+  --muted-soft: #82828a;
+  --border: #222227;
+  --border-soft: #1a1a1f;
 
-  --tp-bg: #09090b;
-  --tp-bg-soft: #101014;
-  --tp-surface: #121215;
-  --tp-surface-2: #1a1a1f;
-  --tp-text: #f5f5f7;
-  --tp-muted: #9898a0;
-  --tp-border: #222227;
-  --tp-accent: #1d6bff;
-  --tp-accent-hover: #1558d6;
-  --tp-accent-ink: #ffffff;
-  --tp-accent-text: #5b9cf6;
-  --tp-success: #16c784;
-  --tp-success-bg: rgba(22, 199, 132, 0.14);
-  --tp-danger: #f23645;
-  --tp-danger-bg: rgba(242, 54, 69, 0.14);
+  --accent: #1d6bff;
+  --accent-hover: #1558d6;
+  --accent-ink: #ffffff;
+  --accent-text: #5b9cf6;
+
+  --link: #5b9cf6;
+  --link-secondary: #1d6bff;
+  --link-bright: #7cb3ff;
+
+  --success: #16c784;
+  --success-bg: rgba(22, 199, 132, 0.14);
+  --warn: #f59e0b;
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --preview: #9575ff;
+  --preview-bg: rgba(149, 117, 255, 0.15);
+  --danger: #f23645;
+  --danger-bg: rgba(242, 54, 69, 0.15);
+  --info: #5b9cf6;
+  --info-bg: rgba(29, 107, 255, 0.16);
+  --scrim: rgba(0, 0, 0, 0.8);
+
+  --card-shadow: 0 8px 28px rgba(0, 0, 0, 0.48);
+  --scrollbar-thumb: #3a3a44;
+  --scrollbar-track: #0e0e11;
+}
+
+.tp-root {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+.tp-root code,
+.tp-root pre,
+.tp-root kbd,
+.tp-root samp,
+.tp-root tt {
+  font-family: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 .tp-root ::selection {
-  background-color: #1d6bff;
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
-@keyframes temper-beam-slide {
-  0% {
-    stroke-dashoffset: 100;
-  }
-  100% {
-    stroke-dashoffset: -18;
-  }
+@keyframes temper-marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
-
-@keyframes temper-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+@keyframes temper-marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.tp-root .temper-marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+@keyframes temper-progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.tp-root .temper-progress-fill {
+  transform-origin: left center;
+  animation: temper-progress-fill var(--progress-duration, 6000ms) linear forwards;
+}
+@keyframes temper-rise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.98); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.tp-root .temper-rise {
+  animation: temper-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

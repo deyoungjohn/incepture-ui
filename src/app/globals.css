@@ -57,13 +57,24 @@
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-elevated: var(--surface-dark-elevated);
   --color-sidebar: var(--sidebar);
   --color-border: var(--border);
   --color-text: var(--text);
   --color-fg: var(--text);
   --color-muted: var(--text-muted);
+  --color-muted-soft: var(--muted-soft);
+  --color-link: var(--link);
+  --color-link-secondary: var(--link-secondary);
+  --color-link-bright: var(--link-bright);
+  --color-preview: var(--preview);
+  --color-preview-bg: var(--preview-bg);
+  --color-scrim: var(--scrim);
+  --color-line-soft: var(--border-soft);
   --color-elevated: var(--surface-elevated);
   --color-ink: var(--ink);
   --color-ink-secondary: var(--ink-secondary);
