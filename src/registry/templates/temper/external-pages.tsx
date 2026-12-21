@@ -564,7 +564,7 @@ export function TemperPassportPage({
 
           <div className="mt-6 flex gap-3">
             <Link
-              href={`${basePath}/app/passports`}
+              href={`${basePath}/app/settings`}
               className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[var(--tp-accent)] px-4 text-xs font-semibold text-[var(--tp-accent-ink)]"
             >
               <Activity className="size-3.5" /> View All Passports

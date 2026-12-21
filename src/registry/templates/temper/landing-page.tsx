@@ -727,8 +727,8 @@ export function TemperMarketingFooter({
               <li><Link href={`${basePath}/app`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Terminal</Link></li>
               <li><Link href={`${basePath}/demo`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Interactive Demo</Link></li>
               <li><Link href={`${basePath}/stats`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Live Stats</Link></li>
-              <li><Link href={`${basePath}/app/markets`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Equity Markets</Link></li>
-              <li><Link href={`${basePath}/app/firewall`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Risk Firewall</Link></li>
+              <li><Link href={`${basePath}/app/terminal`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Equity Markets</Link></li>
+              <li><Link href={`${basePath}/app/terminal`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Risk Firewall</Link></li>
             </ul>
           </div>
 
@@ -736,8 +736,8 @@ export function TemperMarketingFooter({
             <h3 className="text-xs font-medium">Traders</h3>
             <ul className="mt-3 space-y-1 text-xs text-[var(--tp-muted)]">
               <li><Link href={`${basePath}/for-traders`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Why Temper</Link></li>
-              <li><Link href={`${basePath}/app/strategies`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Pine Presets</Link></li>
-              <li><Link href={`${basePath}/app/passports`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Strategy Passports</Link></li>
+              <li><Link href={`${basePath}/app/backtester`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Pine Presets</Link></li>
+              <li><Link href={`${basePath}/passport`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Strategy Passports</Link></li>
             </ul>
           </div>
 
@@ -880,7 +880,7 @@ export function TemperLanding({
                   <h2 className="mt-1 text-lg font-medium">Curated Solana Tokenized Equities</h2>
                 </div>
                 <Link
-                  href={`${basePath}/app/markets`}
+                  href={`${basePath}/app/terminal`}
                   className="inline-flex min-h-6 items-center gap-1.5 text-xs font-medium text-[var(--tp-accent-text)] underline-offset-4 hover:underline"
                 >
                   Inspect live CLMM depth

@@ -182,7 +182,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
     category: "Templates",
     runtime: "client",
     summary:
-      "Complete frontend-only Temper trading, pre-trade risk firewall, and verifiable passport template cloned 1:1 with external pages (Landing, Public Passport, Firewall Demo) and internal 8-tab trading shell (/app, Terminal, Markets, Strategies, Backtester, Firewall, Passports, Settings) backed by swappable mock data.",
+      "Complete frontend-only Temper trading, pre-trade risk firewall, and verifiable passport template with external pages (Landing, Stats, Demo, For Traders, Docs, Passport) and internal 4-route trading shell (/app, /app/terminal, /app/backtester, /app/settings) backed by swappable mock data.",
     keywords: ["temper", "template", "trading", "risk", "firewall", "passport", "markets", "multi-page"],
     dependencies: ["lucide-react", "motion"],
     designSystem: {
@@ -218,9 +218,10 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
       { subpath: "for-traders", label: "For Traders", description: "Microstructure breakdown, 3-line session guard, and Naive vs. Guarded table." },
       { subpath: "docs", label: "Documentation", description: "Getting Started, 7-Point Preflight Gate, and Anchor Risk Firewall docs." },
       { subpath: "passport", label: "Public Passport", description: "Verifiable on-chain Strategy Passport bound via SPL Memo v2." },
-      { subpath: "app", label: "Trading Overview", description: "Internal workspace (+$1,000.00 PnL, Sharpe, win rate, tracked markets)." },
-      { subpath: "app/markets", label: "Markets Watchlist", description: "Spot & perp market cards with 24h deltas and liquidity." },
-      { subpath: "app/strategies", label: "Strategies & Firewall", description: "Strategies, Backtester, Risk Firewall, and Passports." },
+      { subpath: "app", label: "Trading Overview", description: "Internal workspace (+$1,000.00 PnL, Terminal & Backtester launchers, Executed Transactions)." },
+      { subpath: "app/terminal", label: "Terminal", description: "Live executor bots, risk guardrails, and tracked equity markets." },
+      { subpath: "app/backtester", label: "Backtester", description: "Pine Script presets and 70/30 holdout validation." },
+      { subpath: "app/settings", label: "Settings", description: "Anchored Strategy Passports and workspace settings." },
     ],
     files: [
       { srcRelativePath: "registry/templates/temper/landing-page.tsx", targetPath: "components/incepture/templates/temper/landing-page.tsx", label: "landing-page.tsx", type: "registry:page" },

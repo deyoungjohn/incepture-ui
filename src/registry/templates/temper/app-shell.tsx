@@ -236,13 +236,13 @@ export function TemperAppShell({
                     Open Terminal
                   </Link>
                   <Link
-                    href={`${basePath}/app/firewall`}
+                    href={`${basePath}/app/terminal`}
                     className="rounded-lg border border-[var(--tp-border)] bg-[var(--tp-bg-soft)] px-3.5 py-1.5 font-medium hover:bg-[var(--tp-surface-2)]"
                   >
                     Risk Firewall
                   </Link>
                   <Link
-                    href={`${basePath}/app/markets`}
+                    href={`${basePath}/app/terminal`}
                     className="rounded-lg border border-[var(--tp-border)] bg-[var(--tp-bg-soft)] px-3.5 py-1.5 font-medium hover:bg-[var(--tp-surface-2)]"
                   >
                     Markets
@@ -280,7 +280,7 @@ export function TemperAppShell({
                     Open Backtester
                   </Link>
                   <Link
-                    href={`${basePath}/app/strategies`}
+                    href={`${basePath}/app/backtester`}
                     className="rounded-lg border border-[var(--tp-border)] bg-[var(--tp-bg-soft)] px-3.5 py-1.5 font-medium hover:bg-[var(--tp-surface-2)]"
                   >
                     Strategies
@@ -375,12 +375,10 @@ export function TemperAppShell({
           </>
         )}
 
-        {(section === "terminal" || section === "firewall") && (
+        {section === "terminal" && (
           <div className="space-y-5">
             <div className="rounded-2xl border border-[var(--tp-border)] bg-[var(--tp-surface)] px-5 py-4">
-              <h1 className="text-xl font-semibold tracking-tight">
-                {section === "firewall" ? "Anchor Risk Firewall" : "Live Trading Terminal"}
-              </h1>
+              <h1 className="text-xl font-semibold tracking-tight">Live Trading Terminal</h1>
               <p className="mt-1 text-xs text-[var(--tp-muted)]">
                 Non-custodial PolicyAccount PDA enforcing ±75 bps basis caps, $250K CLMM depth
                 floors, and 24h spend ceilings on Solana Mainnet.
@@ -406,7 +404,7 @@ export function TemperAppShell({
 
             <div className="overflow-hidden rounded-2xl border border-[var(--tp-border)] bg-[var(--tp-surface)]">
               <div className="border-b border-[var(--tp-border)] px-5 py-3.5 text-sm font-semibold">
-                {section === "firewall" ? "Onchain Policy PDA Guardrails" : "Active Executor Bots"}
+                Active Executor Bots &amp; Onchain Risk Guardrails
               </div>
               <div className="divide-y divide-[var(--tp-border)] text-xs">
                 {strategies.map((st) => (
@@ -440,10 +438,36 @@ export function TemperAppShell({
                 ))}
               </div>
             </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {TEMPER_MARKETS.map((m) => (
+                <div
+                  key={m.pair}
+                  className="rounded-2xl border border-[var(--tp-border)] bg-[var(--tp-surface)] p-5"
+                >
+                  <div className="flex items-center justify-between">
+                    <p className="font-mono text-base font-semibold">{m.pair}</p>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                        m.positive
+                          ? "bg-[var(--tp-success-bg)] text-[var(--tp-success)]"
+                          : "bg-[var(--tp-danger-bg)] text-[var(--tp-danger)]"
+                      }`}
+                    >
+                      {m.change24h}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-2xl font-bold tabular-nums">{m.price}</p>
+                  <p className="mt-2 text-xs text-[var(--tp-muted)]">
+                    24h Vol {m.volume24h} · CLMM Depth {m.liquidity}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
-        {(section === "backtester" || section === "strategies") && (
+        {section === "backtester" && (
           <div className="space-y-4">
             <div className="rounded-2xl border border-[var(--tp-border)] bg-[var(--tp-surface)] p-5">
               <h1 className="text-xl font-semibold">Pine Script Backtester &amp; Presets</h1>
@@ -485,35 +509,7 @@ export function TemperAppShell({
           </div>
         )}
 
-        {section === "markets" && (
-          <div className="grid gap-4 sm:grid-cols-2">
-            {TEMPER_MARKETS.map((m) => (
-              <div
-                key={m.pair}
-                className="rounded-2xl border border-[var(--tp-border)] bg-[var(--tp-surface)] p-5"
-              >
-                <div className="flex items-center justify-between">
-                  <p className="font-mono text-base font-semibold">{m.pair}</p>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                      m.positive
-                        ? "bg-[var(--tp-success-bg)] text-[var(--tp-success)]"
-                        : "bg-[var(--tp-danger-bg)] text-[var(--tp-danger)]"
-                    }`}
-                  >
-                    {m.change24h}
-                  </span>
-                </div>
-                <p className="mt-2 text-2xl font-bold tabular-nums">{m.price}</p>
-                <p className="mt-2 text-xs text-[var(--tp-muted)]">
-                  24h Vol {m.volume24h} · CLMM Depth {m.liquidity}
-                </p>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {(section === "passports" || section === "settings") && (
+        {section === "settings" && (
           <div className="space-y-4">
             {TEMPER_PASSPORTS.map((p) => (
               <div
