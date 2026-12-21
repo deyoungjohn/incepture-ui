@@ -221,7 +221,7 @@ export function DocsShell({
             type="button"
             onClick={() => setDrawer(true)}
             aria-label="Open the docs menu"
-            className="grid size-10 place-items-center rounded-xl border border-border lg:hidden"
+            className="grid size-10 shrink-0 place-items-center rounded-xl border border-border cursor-pointer lg:hidden"
           >
             <Menu aria-hidden size={18} />
           </button>
@@ -242,12 +242,12 @@ export function DocsShell({
               Ctrl K
             </kbd>
           </button>
-          <div className="ml-auto flex items-center gap-2 md:ml-0">
+          <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
             <button
               type="button"
               onClick={() => setSearch(true)}
               aria-label="Search the docs"
-              className="grid size-10 place-items-center rounded-xl border border-border md:hidden"
+              className="grid size-10 shrink-0 place-items-center rounded-xl border border-border cursor-pointer md:hidden"
             >
               <Search aria-hidden size={17} />
             </button>
@@ -255,7 +255,7 @@ export function DocsShell({
             <ThemeToggle />
             <Link
               href="/app"
-              className="hidden h-10 items-center rounded-full bg-accent px-4 text-[14px] font-semibold text-on-accent hover:bg-accent-hover sm:inline-flex"
+              className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-accent px-4 text-[14px] font-semibold text-on-accent hover:bg-accent-hover sm:inline-flex"
             >
               Open the app
             </Link>

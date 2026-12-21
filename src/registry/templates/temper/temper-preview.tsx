@@ -3,7 +3,9 @@
 import "./tokens.css";
 import { useCallback, useEffect, useMemo, useState, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
-import { CURATED_EQUITY_POOLS } from "@temper/core";
+import { CURATED_EQUITY_POOLS, DEFAULT_TEMPER_FIREWALL_PROGRAM_ID } from "@temper/core";
+import { StatsTablesTabs } from "@tp/components/marketing/stats-tables-tabs";
+import type { OnchainPolicyPdaProof, OnchainTxProof } from "@tp/lib/onchain-proof";
 import { PINE_PRESETS } from "@temper/core/pine";
 import { lintPineScript } from "@temper/core/linter";
 import { TEMPER_PREVIEW_BASE, prefixTemperHref } from "@tp/lib/preview-next-link";
@@ -154,6 +156,107 @@ function TemperOverview() {
   );
 }
 
+const DEMO_PDAS: OnchainPolicyPdaProof[] = [
+  {
+    pda: "FdnyrhGxeVrKbmHbJHdZQux1VHoyUm82dr4NRBiZUAe3",
+    solscanUrl: "https://solscan.io/account/FdnyrhGxeVrKbmHbJHdZQux1VHoyUm82dr4NRBiZUAe3",
+    owner: "Hbe1Ro4bsyyD1mQ4nNPqKBUcgJcFFeLxt6vVDDYYZmjq",
+    policyId: "tsla-session-v1",
+    maxOrderUsd: 2500,
+    dailySpendCapUsd: 10000,
+    dailySpentUsd: 3420,
+    maxBasisBps: 75,
+    totalExecutions: 28,
+    paused: false,
+    scriptSha256Prefix: "9f86d081884c",
+    allowedInputMints: ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"],
+    allowedOutputMints: ["XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB"],
+  },
+  {
+    pda: "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+    solscanUrl: "https://solscan.io/account/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+    owner: "Hbe1Ro4bsyyD1mQ4nNPqKBUcgJcFFeLxt6vVDDYYZmjq",
+    policyId: "nvda-vwap-guard-v2",
+    maxOrderUsd: 5000,
+    dailySpendCapUsd: 20000,
+    dailySpentUsd: 7810,
+    maxBasisBps: 50,
+    totalExecutions: 24,
+    paused: false,
+    scriptSha256Prefix: "4a5b6c7d8e9f",
+    allowedInputMints: ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"],
+    allowedOutputMints: ["Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh"],
+  },
+  {
+    pda: "9X4vK8mPqR2wL5nT7bY3cH6jF1dG8sA4eW2zV9xU7mQ3",
+    solscanUrl: "https://solscan.io/account/9X4vK8mPqR2wL5nT7bY3cH6jF1dG8sA4eW2zV9xU7mQ3",
+    owner: "Hbe1Ro4bsyyD1mQ4nNPqKBUcgJcFFeLxt6vVDDYYZmjq",
+    policyId: "aapl-breakout-v3",
+    maxOrderUsd: 1500,
+    dailySpendCapUsd: 6000,
+    dailySpentUsd: 1200,
+    maxBasisBps: 60,
+    totalExecutions: 18,
+    paused: false,
+    scriptSha256Prefix: "7c8d9e0f1a2b",
+    allowedInputMints: ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"],
+    allowedOutputMints: ["XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp"],
+  },
+];
+
+const DEMO_TXS: OnchainTxProof[] = [
+  {
+    index: 1,
+    signature: "4wFEBE6KaMVdXU1TwH8SmdC7NGDA3q5TVEK9eP6LQqSY",
+    solscanUrl: "https://solscan.io/tx/4wFEBE6KaMVdXU1TwH8SmdC7NGDA3q5TVEK9eP6LQqSY",
+    slot: 312849210,
+    blockTimeSec: 1797598000,
+    timestampIso: "2026-12-18T12:46:40Z",
+    status: "CONFIRMED",
+    instruction: "guarded_swap_v1",
+  },
+  {
+    index: 2,
+    signature: "DyYzUzkD1a9QdCxai1BY7dQXDLDB63C5PwvJcy1P34M3",
+    solscanUrl: "https://solscan.io/tx/DyYzUzkD1a9QdCxai1BY7dQXDLDB63C5PwvJcy1P34M3",
+    slot: 312848904,
+    blockTimeSec: 1797594000,
+    timestampIso: "2026-12-18T11:40:00Z",
+    status: "CONFIRMED",
+    instruction: "guarded_swap_v1",
+  },
+  {
+    index: 3,
+    signature: "Fwdo6CjVKRdEP5XNr3FpiRBFuf3QERU1d6FafW38sNFS",
+    solscanUrl: "https://solscan.io/tx/Fwdo6CjVKRdEP5XNr3FpiRBFuf3QERU1d6FafW38sNFS",
+    slot: 312847512,
+    blockTimeSec: 1797589000,
+    timestampIso: "2026-12-18T10:16:40Z",
+    status: "CONFIRMED",
+    instruction: "init_policy_pda",
+  },
+  {
+    index: 4,
+    signature: "HSkiXctaEhf6SWopHv3KiTU3wm3V9zzc4nYVrtFsMRcf",
+    solscanUrl: "https://solscan.io/tx/HSkiXctaEhf6SWopHv3KiTU3wm3V9zzc4nYVrtFsMRcf",
+    slot: 312846001,
+    blockTimeSec: 1797582000,
+    timestampIso: "2026-12-18T08:20:00Z",
+    status: "CONFIRMED",
+    instruction: "guarded_swap_v1",
+  },
+  {
+    index: 5,
+    signature: "2YvaRw3sr1nJ47HvXwiBWbwQT5jFUbLiSDgEN73cHkhG",
+    solscanUrl: "https://solscan.io/tx/2YvaRw3sr1nJ47HvXwiBWbwQT5jFUbLiSDgEN73cHkhG",
+    slot: 312844880,
+    blockTimeSec: 1797575000,
+    timestampIso: "2026-12-18T06:23:20Z",
+    status: "CONFIRMED",
+    instruction: "update_policy_caps",
+  },
+];
+
 function TemperStatsPreview() {
   return (
     <div className="min-h-dvh bg-bg text-fg">
@@ -174,6 +277,11 @@ function TemperStatsPreview() {
           <KpiCard label="Policy PDAs" value="15" sublabel="Anchor program" />
           <KpiCard label="Weekend Blowups" value="0%" sublabel="Session guard active" />
         </div>
+        <StatsTablesTabs
+          pdas={DEMO_PDAS}
+          transactions={DEMO_TXS}
+          programId={DEFAULT_TEMPER_FIREWALL_PROGRAM_ID}
+        />
       </main>
       <MarketingFooter />
     </div>

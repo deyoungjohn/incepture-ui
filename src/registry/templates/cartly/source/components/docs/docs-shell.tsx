@@ -153,7 +153,7 @@ export function DocsShell() {
               type="button"
               onClick={() => setMobileNavOpen((v) => !v)}
               aria-label="Toggle documentation menu"
-              className="grid size-9 place-items-center rounded-lg border border-line bg-surface text-fg lg:hidden"
+              className="grid size-9 shrink-0 place-items-center rounded-lg border border-line bg-surface text-fg cursor-pointer lg:hidden"
             >
               <Icon name={mobileNavOpen ? "close" : "menu"} className="size-4" />
             </button>
@@ -216,7 +216,7 @@ export function DocsShell() {
             </button>
             <Link
               href="/app/overview"
-              className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-[13px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+              className="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-accent px-4 text-[13px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
             >
               Open the app
             </Link>

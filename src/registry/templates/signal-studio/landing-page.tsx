@@ -192,11 +192,12 @@ export function SignalStudioLanding() {
                   Objective
                 </p>
                 <div className="mt-2 flex items-end gap-2">
-                  <input
+                  <textarea
+                    rows={2}
                     value={promptInput}
                     onChange={(e) => setPromptInput(e.target.value)}
                     aria-label="Campaign objective prompt"
-                    className="min-w-0 flex-1 bg-transparent text-xs leading-relaxed text-[var(--ss-ink)] outline-none"
+                    className="min-w-0 flex-1 resize-none bg-transparent text-xs leading-relaxed text-[var(--ss-ink)] outline-none"
                   />
                   <button
                     type="button"
@@ -566,14 +567,22 @@ export function SignalStudioLanding() {
 
       {/* 7. Vertical Circuit Workflow (5 Alternating Stages on Desktop, Centered Spine on Mobile) */}
       <section id="workflow" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
-        <div className="max-w-2xl">
-          <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.06] text-[var(--ss-ink)]">
-            Become a 10x lifecycle team.
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-[var(--ss-muted)]">
-            Follow a single continuous loop from insight discovery through human approval and live
-            1:1 delivery.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.06] text-[var(--ss-ink)]">
+              Become a 10x lifecycle team.
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-[var(--ss-muted)]">
+              Follow a single continuous loop from insight discovery through human approval and live
+              1:1 delivery.
+            </p>
+          </div>
+          <a
+            href="#cta"
+            className="inline-flex h-10 shrink-0 items-center justify-center rounded-[7px] bg-[#2246ff] px-5 text-xs font-medium text-white transition hover:bg-[#1938d6]"
+          >
+            Request a Demo
+          </a>
         </div>
 
         <div className="relative mt-14 space-y-12">
@@ -727,10 +736,11 @@ export function SignalStudioLanding() {
           </div>
         </div>
 
-        {/* Centered radial royal-blue glow behind headline */}
+        {/* Centered radial royal-blue glow with dark backing mask so ticker labels never collide */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-6">
-          <div className="rounded-full bg-[#2246ff]/35 blur-[90px] w-[360px] h-[160px] absolute" />
-          <h2 className="relative text-center text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-white">
+          <div className="h-[220px] w-[min(780px,92vw)] rounded-full bg-[var(--ss-stream-band)]/90 blur-[44px] absolute" />
+          <div className="rounded-full bg-[#2246ff]/40 blur-[90px] w-[420px] h-[180px] absolute" />
+          <h2 className="relative max-w-xl text-center text-3xl sm:text-5xl font-medium leading-[1.06] tracking-[-0.03em] text-white">
             automated decisions served
           </h2>
         </div>
@@ -749,11 +759,15 @@ export function SignalStudioLanding() {
           {STORIES.map((s) => (
             <div
               key={s.name}
-              className="w-[85%] shrink-0 snap-start md:w-auto rounded-2xl border border-[var(--ss-line)] bg-[var(--ss-surface)] p-6 flex flex-col justify-between gap-10 shadow-sm"
+              className="w-[85%] shrink-0 snap-start md:w-auto rounded-2xl border border-[var(--ss-line)] bg-[var(--ss-surface)] p-6 flex flex-col justify-between gap-7 shadow-sm"
             >
-              <div className="space-y-3">
-                <span className="text-sm font-semibold text-[var(--ss-ink)]">{s.name}</span>
-                <p className="text-xs leading-relaxed text-[var(--ss-muted)]">{s.body}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+                <span className="sm:col-span-4 text-sm font-semibold text-[var(--ss-ink)]">
+                  {s.name}
+                </span>
+                <p className="sm:col-span-8 text-xs leading-relaxed text-[var(--ss-muted)]">
+                  {s.body}
+                </p>
               </div>
               <div>
                 <p className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-[var(--ss-ink)]">
@@ -801,8 +815,8 @@ export function SignalStudioLanding() {
                 desc: "Full regional residency across EU and US clusters with automated consent enforcement.",
               },
             ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="border-l border-[#2246ff] pl-6 space-y-3">
-                <Icon className="h-5 w-5 text-white" strokeWidth={1.6} />
+              <div key={title} className="border-l border-[#2246ff] pl-6 space-y-4">
+                <Icon className="h-9 w-9 text-white" strokeWidth={1.3} />
                 <h3 className="text-base font-semibold">{title}</h3>
                 <p className="text-xs leading-relaxed text-[#a6aab2]">{desc}</p>
               </div>
@@ -839,7 +853,7 @@ export function SignalStudioLanding() {
           {/* Monumental Wordmark */}
           <div
             aria-hidden="true"
-            className="mt-16 sm:mt-24 select-none font-medium leading-[0.82] tracking-[-0.055em] text-[#f4f3eb] text-[clamp(76px,21vw,260px)]"
+            className="mt-16 sm:mt-24 w-full text-center select-none font-medium leading-[0.8] tracking-[-0.06em] text-[#f4f3eb] text-[clamp(88px,26vw,340px)]"
           >
             signal
           </div>

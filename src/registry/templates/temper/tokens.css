@@ -113,16 +113,58 @@
 }
 
 @keyframes temper-marquee-left {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 @keyframes temper-marquee-right {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 .tp-root .temper-marquee-mask {
-  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+}
+.tp-root .temper-marquee-left {
+  animation: temper-marquee-left 48s linear infinite;
+  will-change: transform;
+}
+.tp-root .temper-marquee-right {
+  animation: temper-marquee-right 52s linear infinite;
+  will-change: transform;
+}
+.tp-root .temper-marquee-mask:hover .temper-marquee-left,
+.tp-root .temper-marquee-mask:hover .temper-marquee-right {
+  animation-play-state: paused;
+}
+
+@keyframes temper-meteor-drift {
+  0% { opacity: 0; transform: translate3d(28px, -42px, 0) rotate(-32deg); }
+  15% { opacity: 0.42; }
+  70% { opacity: 0.22; }
+  100% { opacity: 0; transform: translate3d(-72px, 108px, 0) rotate(-32deg); }
+}
+.tp-root .temper-meteor-streak {
+  position: absolute;
+  width: 1px;
+  height: 54px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(124, 179, 255, 0.72) 55%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+  opacity: 0;
+  animation: temper-meteor-drift 6.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-root .temper-marquee-left,
+  .tp-root .temper-marquee-right,
+  .tp-root .temper-meteor-streak {
+    animation: none !important;
+  }
 }
 @keyframes temper-progress-fill {
   from { transform: scaleX(0); }

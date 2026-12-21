@@ -47,7 +47,6 @@
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   min-height: 100dvh;
-  transition: background-color 220ms ease, color 220ms ease;
 }
 
 .ss-dot-grid {
