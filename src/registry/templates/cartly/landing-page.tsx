@@ -1,364 +1,984 @@
 "use client";
 
-import { useState } from "react";
+import "./tokens.css";
 import Link from "next/link";
+import { useState } from "react";
 import {
-  ArrowRight,
+  Check,
   ChevronDown,
-  KeyRound,
+  LayoutDashboard,
+  Link2,
   Lock,
+  Menu,
+  Package,
+  Send,
   ShoppingBag,
-  Sparkles,
-  Zap,
+  X,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { CARTLY_STORE } from "./mock-data";
 
-export interface CartlyLandingProps {
-  basePath?: string;
+interface ShowcaseCardItem {
+  eyebrow: string;
+  headline: string;
+  body: string;
+  mono?: boolean;
+  highlight?: boolean;
 }
 
-const SHOWCASE_TABS = [
+interface ShowcaseTabConfig {
+  id: "overview" | "links" | "digital" | "payouts" | "receipts";
+  label: string;
+  subtitle: string;
+  ctaPath: string;
+  ctaLabel: string;
+  cards: [ShowcaseCardItem, ShowcaseCardItem, ShowcaseCardItem];
+}
+
+const SHOWCASE_TABS: readonly ShowcaseTabConfig[] = [
   {
     id: "overview",
     label: "Dashboard Overview",
-    subtitle: "Asset-native CUSD, SUSD, and CKB accounting with 52-week settlement telemetry",
-    cta: "app",
+    subtitle: "Live PostgreSQL telemetry | Asset-native CKB, SUSD, and CUSD accounting",
+    ctaPath: "/app",
     ctaLabel: "Open Overview",
     cards: [
       {
         eyebrow: "Asset-Native Revenue",
         headline: "Per-Asset Split",
-        body: "Track CUSD, SUSD, and CKB balances natively without mixing units or losing precision.",
+        body: "Tracks CKB, SUSD, and CUSD balances natively without mixing units or fabricating fiat conversions.",
         highlight: true,
       },
       {
-        eyebrow: "Activity Heatmap",
+        eyebrow: "52-Week Activity Heatmap",
         headline: "Live Daily Rhythm",
-        body: "Real-time settlement cadence, weekly revenue bars, and proportional rail breakdowns.",
+        body: "Real-time settlement cadence, 7d/30d/12m revenue bars, and proportional rail donuts.",
       },
       {
         eyebrow: "Instant Notifications",
         headline: "Real-Time Sale Alerts",
-        body: "In-app bell alerts and webhook events the second a hosted checkout settles.",
+        body: "In-app bell alerts and optional Resend sale notifications whenever Fiber invoices settle.",
       },
     ],
   },
   {
     id: "links",
     label: "Payment Links",
-    subtitle: "Clean human-readable product URLs ready for social, chat, and embeds",
-    cta: "pay",
-    ctaLabel: "Preview Payment Link",
+    subtitle: "Product-name URLs ready for WhatsApp, Instagram, and X",
+    ctaPath: "/app/products",
+    ctaLabel: "Create a Link",
     cards: [
       {
-        eyebrow: "Readable Slugs",
-        headline: "/pay/fintech-ui-kit",
-        body: "Auto-generated from product titles with collision-safe suffixes and 1-click copy.",
+        eyebrow: "Human-Readable Slugs",
+        headline: "/pay/sea-fintech-ui-kit",
+        body: "Generated automatically from your product name with collision-safe suffixes and 1-click copy.",
+        mono: true,
       },
       {
-        eyebrow: "Passkey & Instant QR",
+        eyebrow: "JoyID Passkey & Fiber QR",
         headline: "5-Second Buyer Auth",
-        body: "Fast passkey sign-in alongside instant QR invoices for zero-friction checkout.",
+        body: "Native Nervos CCC JoyID passkey sign-in alongside standard BOLT-style Fiber QR invoices.",
         highlight: true,
       },
       {
         eyebrow: "Active / Paused Controls",
         headline: "Instant Link Toggle",
-        body: "Pause sales anytime—hosted pages switch cleanly to a Sales Paused card.",
+        body: "Pause sales anytime—hosted pages switch cleanly to a Sales Paused card while APIs block new orders.",
       },
     ],
   },
   {
     id: "digital",
     label: "Zero-Knowledge E2EE",
-    subtitle: "2-of-2 XOR key split | 0 bytes plaintext ever touch the server",
-    cta: "demo",
+    subtitle: "2-of-2 XOR key split | 0 bytes plaintext ever touch Cartly",
+    ctaPath: "/demo",
     ctaLabel: "Try E2EE Demo",
     cards: [
       {
         eyebrow: "Browser-Side Cipher",
         headline: "AES-256-GCM + SHA-256",
-        body: "Files encrypt locally in the merchant browser before upload; servers store only ciphertext.",
+        body: "Files encrypt locally in the merchant browser before upload; Cartly stores only opaque ciphertext.",
+        mono: true,
       },
       {
-        eyebrow: "URL Fragment Split",
+        eyebrow: "22-Char URL Fragment",
         headline: "#Y2FydGx5LWRlbW8temswMQ",
-        body: "Half of the File Encryption Key stays in the # URL fragment, never sent over HTTP.",
+        body: "Half of the File Encryption Key stays in the # URL fragment (never transmitted to HTTP servers).",
+        mono: true,
         highlight: true,
       },
       {
         eyebrow: "Merchant Key Vault",
         headline: ".txt & .json Backup",
-        body: "Export and restore product fragment keys offline so you never lose file access.",
+        body: "Export and restore all product #fragment keys offline so clearing browser storage never locks you out.",
       },
     ],
   },
-] as const;
-
-const CARTLY_FAQS = [
   {
-    q: "How does Cartly handle digital file privacy?",
-    a: "Every digital download is encrypted client-side with AES-256-GCM before upload, using a 2-of-2 key split where one half remains in the checkout URL fragment.",
+    id: "payouts",
+    label: "Fiber Payouts",
+    subtitle: "Direct Fiber payment dispatch | Hosted relay or self-hosted BYO-FNN",
+    ctaPath: "/app/payouts",
+    ctaLabel: "Open Payouts",
+    cards: [
+      {
+        eyebrow: "Batch CSV Queue",
+        headline: "PostgreSQL-Backed Ledger",
+        body: "Stage Fiber invoices or node pubkeys (keysend) in batches with validation before dispatch.",
+      },
+      {
+        eyebrow: "Live RPC Execution",
+        headline: "Approve & Send via FNN",
+        body: "Executes real Fiber send_payment calls and records the on-network payment hash and fee.",
+        highlight: true,
+      },
+      {
+        eyebrow: "Bring Your Own Node",
+        headline: "Custom HTTPS FNN RPC",
+        body: "Point Cartly at your own self-hosted Fiber Node RPC in Settings for direct non-custodial payouts.",
+        mono: true,
+      },
+    ],
   },
   {
-    q: "Can I pause a payment link without deleting the product?",
-    a: "Yes. Toggle any product between Active and Paused from the Products dashboard—existing receipts remain accessible while new checkouts pause immediately.",
-  },
-  {
-    q: "How do payouts work?",
-    a: "Stage single or batch CSV payouts directly from your settled balance with real-time confirmation tracking.",
+    id: "receipts",
+    label: "Verifiable Receipts",
+    subtitle: "Cryptographic proof-of-purchase + downloadable PDF receipts",
+    ctaPath: "/receipt",
+    ctaLabel: "View Sample Receipt",
+    cards: [
+      {
+        eyebrow: "Public Proof Page",
+        headline: "/receipt/[orderId]",
+        body: "Displays settled Fiber payment hash, SHA-256 file commitment, and copyable cryptographic IDs.",
+        mono: true,
+      },
+      {
+        eyebrow: "Instant PDF Export",
+        headline: "Branded Cartly Receipt",
+        body: "Zero-dependency client PDF export with full line-item totals and cryptographic verification block.",
+        highlight: true,
+      },
+      {
+        eyebrow: "Accounting Statements",
+        headline: "CSV Export + Date Ranges",
+        body: "Filter settled sales with a custom date-range picker and export formula-safe CSV statements.",
+      },
+    ],
   },
 ];
 
+const FAQS = [
+  {
+    q: "Can Cartly see or read my digital product files?",
+    a: "No—we never see your content; we only hold encrypted ciphertext. Before upload, your browser encrypts the file locally with AES-256-GCM and splits the File Encryption Key into two halves: one half stays in your payment link's # fragment (which browsers never transmit to servers), and the other half is locked behind each buyer's unique Fiber HTLC payment preimage. Even with full server access, Cartly cannot decrypt a single byte.",
+  },
+  {
+    q: "How does Cartly work on Nervos Fiber Network?",
+    a: "Cartly turns any digital file into an instant zero-knowledge hosted checkout link (/pay/[slug]) settled off-chain on Nervos Fiber Network in CKB, SUSD, or CUSD—giving you sub-second finality and fractions-of-a-cent fees—using Cartly's Pudge testnet relay for instant demos or your own self-hosted Fiber node (BYO-FNN) for non-custodial settlement.",
+  },
+  {
+    q: "How does Zero-Knowledge Pay-to-Decrypt work for buyers?",
+    a: "Having the payment link (#...) alone cannot decrypt the file until payment settles. The moment the buyer's Fiber payment completes, the HTLC payment preimage unwraps the second key share in the buyer's browser, combines it with your link key in memory, decrypts the AES-256-GCM file locally, and verifies its SHA-256 digest.",
+  },
+  {
+    q: "How do merchants withdraw their earnings?",
+    a: "From the Payouts tab, merchants see their live settled balance per asset (CKB, SUSD, CUSD) and can withdraw directly to their saved Nervos L1 wallet (ckt1…), send to a Fiber invoice/node pubkey, or run Bulk CSV payouts with verifiable Explorer links.",
+  },
+  {
+    q: "What if a buyer closes their browser or retries during checkout?",
+    a: "Cartly persists active checkout sessions in both local browser state and PostgreSQL, reconciling automatically on reload. Payment endpoints enforce unique Idempotency-Key locks so retries never create duplicate invoices or double charges.",
+  },
+];
+
+const HERO_BARS = [
+  { month: "Jan", height: 42 },
+  { month: "Feb", height: 68 },
+  { month: "Mar", height: 48 },
+  { month: "Apr", height: 34 },
+  { month: "May", height: 76, active: true },
+  { month: "Jun", height: 84 },
+  { month: "Jul", height: 44 },
+  { month: "Aug", height: 38 },
+  { month: "Sep", height: 54 },
+];
+
+const ECOSYSTEM_PILLS = [
+  "Nervos CKB",
+  "Fiber Network",
+  "Zero-Knowledge E2EE",
+  "SUSD & CUSD Stablecoins",
+  "HTLC Preimages",
+  "AES-256-GCM",
+  "JoyID Passkey (CCC)",
+  "BYO-FNN Self-Hosted",
+  "Sub-Second Finality",
+];
+
+function CartlyLogo({ className = "size-8" }: { className?: string }) {
+  return (
+    <span
+      className={`inline-grid place-items-center rounded-xl bg-[var(--ct-accent)] text-[var(--ct-accent-ink)] ${className}`}
+    >
+      <ShoppingBag className="size-4" />
+    </span>
+  );
+}
+
 export function CartlyLanding({
   basePath = "/templates/cartly/preview",
-}: CartlyLandingProps) {
-  const [activeTab, setActiveTab] = useState(0);
+  heroOnly = false,
+}: {
+  basePath?: string;
+  heroOnly?: boolean;
+}) {
+  const [activeTab, setActiveTab] =
+    useState<(typeof SHOWCASE_TABS)[number]["id"]>("overview");
+  const [openMenu, setOpenMenu] = useState(false);
+  const [mobile, setMobile] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const tab = SHOWCASE_TABS[activeTab];
 
-  const linkTo = (sub: string) =>
-    basePath ? `${basePath}${sub ? `/${sub}` : ""}` : `/${sub}`;
+  const currentTab =
+    SHOWCASE_TABS.find((t) => t.id === activeTab) ?? SHOWCASE_TABS[0];
 
   return (
-    <div
-      style={{ ["--accent" as string]: "#e47911" }}
-      className="@container w-full min-h-screen bg-[#fcfbfa] dark:bg-[#121110] text-[#1c1917] dark:text-[#faf8f5] selection:bg-[#e47911] selection:text-white [&_*::selection]:bg-[#e47911] [&_*::selection]:text-white transition-colors"
-    >
-      {/* Top Floating Glass Navbar */}
-      <header className="sticky top-0 z-30 border-b border-[#e6e1da] dark:border-[#332f2b] bg-[#fcfbfa]/90 dark:bg-[#121110]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 @2xl:px-8">
-          <Link
-            href={linkTo("")}
-            className="inline-flex items-center gap-2 font-bold tracking-[-0.03em]"
-          >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#e47911] dark:bg-[#ff9900] text-white dark:text-[#121110]">
-              <ShoppingBag className="h-4 w-4" />
+    <div className="ct-root min-h-screen bg-[var(--ct-bg)] text-[var(--ct-text)] antialiased">
+      {/* 1. Top Announcement Ribbon */}
+      <div className="border-b border-[var(--ct-border)] bg-[var(--ct-surface-2)] px-4 py-2 text-center text-[12px] font-medium text-[var(--ct-text)]">
+        <span className="mr-2 inline-flex items-center rounded-md bg-[var(--ct-accent-container)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--ct-accent-text)]">
+          New
+        </span>
+        <span>
+          Zero-knowledge encrypted digital delivery on Nervos Fiber — we only hold ciphertext
+        </span>
+      </div>
+
+      {/* 2. Floating Liquid Glass Navbar */}
+      <div className="sticky top-0 z-40 px-2 pt-2 sm:px-4 sm:pt-3">
+        <header className="relative mx-auto flex h-16 max-w-[1240px] items-center gap-6 rounded-full border border-[var(--ct-border)] bg-[var(--ct-surface)]/85 px-3 backdrop-blur-md sm:px-4">
+          <Link href={basePath} aria-label="Cartly home" className="flex shrink-0 items-center gap-2.5">
+            <CartlyLogo className="size-8" />
+            <span className="text-[18px] font-semibold tracking-tight text-[var(--ct-text)]">
+              Cartly
             </span>
-            <span className="text-[16px]">Cartly</span>
           </Link>
 
-          <nav className="hidden @3xl:flex items-center gap-6 text-xs font-medium text-[#57534e] dark:text-[#b8b0a6]">
-            <Link href={linkTo("app")} className="hover:text-[#1c1917] dark:hover:text-white">
-              Dashboard
+          <nav aria-label="Main" className="mx-auto hidden items-center gap-1 rounded-full p-1 lg:flex">
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenMenu(true)}
+              onMouseLeave={() => setOpenMenu(false)}
+            >
+              <button
+                type="button"
+                aria-expanded={openMenu}
+                onClick={() => setOpenMenu((v) => !v)}
+                className={`flex h-10 items-center gap-1 rounded-full px-4 text-[14px] font-medium transition-colors cursor-pointer ${
+                  openMenu
+                    ? "bg-[var(--ct-accent)] text-[var(--ct-accent-ink)]"
+                    : "text-[var(--ct-text)] hover:bg-[var(--ct-surface-2)]"
+                }`}
+              >
+                Product
+                <ChevronDown className={`size-3.5 transition-transform ${openMenu ? "rotate-180" : ""}`} />
+              </button>
+              {openMenu && (
+                <div className="absolute left-1/2 top-full w-[320px] -translate-x-1/2 pt-3">
+                  <ul className="rounded-2xl border border-[var(--ct-border)] bg-[var(--ct-surface)] p-2 shadow-xl">
+                    {[
+                      { label: "Digital Pay-to-Decrypt", note: "AES-256-GCM files unlocked atomically by Fiber HTLC preimages.", href: "#how-it-works" },
+                      { label: "Physical Commerce", note: "Shipping capture, atomic stock decrement, and signed webhooks.", href: "#features" },
+                      { label: "Instant Payment Links", note: "Shareable /pay/[slug] links for WhatsApp, Instagram, and X.", href: `${basePath}/pay` },
+                      { label: "Live Demo Store", note: "Test a real Digital & Physical Fiber checkout end-to-end.", href: `${basePath}/demo` },
+                    ].map((it) => (
+                      <li key={it.label}>
+                        <Link
+                          href={it.href}
+                          onClick={() => setOpenMenu(false)}
+                          className="block rounded-xl px-3 py-2.5 hover:bg-[var(--ct-surface-2)]"
+                        >
+                          <span className="block text-[14px] font-semibold">{it.label}</span>
+                          <span className="block text-[13px] leading-5 text-[var(--ct-muted)]">
+                            {it.note}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                    <li className="mt-1 border-t border-[var(--ct-border)] pt-1">
+                      <Link
+                        href={`${basePath}/app`}
+                        onClick={() => setOpenMenu(false)}
+                        className="block rounded-xl px-3 py-2.5 text-[14px] font-semibold text-[var(--ct-accent-text)] hover:bg-[var(--ct-surface-2)]"
+                      >
+                        Open Merchant Dashboard
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              )}
+            </div>
+            <Link href="#how-it-works" className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
+              How it works
             </Link>
-            <Link href={linkTo("pay")} className="hover:text-[#1c1917] dark:hover:text-white">
-              Payment Link
+            <Link href={`${basePath}/demo`} className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
+              Live Demo
             </Link>
-            <Link href={linkTo("demo")} className="hover:text-[#1c1917] dark:hover:text-white">
-              E2EE Demo
+            <Link href={`${basePath}/pay`} className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
+              Hosted Checkout
             </Link>
-            <Link href={linkTo("receipt")} className="hover:text-[#1c1917] dark:hover:text-white">
-              Receipt
+            <Link href={`${basePath}/receipt`} className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
+              Receipts
+            </Link>
+            <Link href="#faq" className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
+              FAQ
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <ThemeToggle
-              start="bottom-up"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#e6e1da] dark:border-[#332f2b] bg-white dark:bg-[#1c1917] text-[#57534e] dark:text-[#b8b0a6] cursor-pointer"
-            />
+          <div className="ml-auto flex items-center gap-2 lg:ml-0">
+            <ThemeToggle />
             <Link
-              href={linkTo("app")}
-              className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-[#e47911] dark:bg-[#ff9900] px-4 text-xs font-semibold text-white dark:text-[#121110] transition hover:bg-[#c9660a] dark:hover:bg-[#ffad33]"
+              href={`${basePath}/app`}
+              className="hidden h-11 items-center rounded-full bg-[var(--ct-accent)] px-5 text-[14px] font-semibold text-[var(--ct-accent-ink)] transition-colors hover:bg-[var(--ct-accent-hover)] sm:inline-flex"
             >
-              <span>Open Dashboard</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              Open the app
             </Link>
+            <button
+              type="button"
+              aria-label={mobile ? "Close menu" : "Open menu"}
+              onClick={() => setMobile((v) => !v)}
+              className="grid size-11 place-items-center rounded-full border border-[var(--ct-border)] lg:hidden cursor-pointer"
+            >
+              {mobile ? <X className="size-4" /> : <Menu className="size-4" />}
+            </button>
           </div>
-        </div>
-      </header>
 
-      {/* Hero Section */}
-      <section className="mx-auto max-w-6xl px-5 @2xl:px-8 pt-14 pb-16 @3xl:pt-20 @3xl:pb-24">
-        <div className="grid grid-cols-1 @4xl:grid-cols-12 items-center gap-10">
-          <div className="@4xl:col-span-6 space-y-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e1da] dark:border-[#332f2b] bg-[#fff7e6] dark:bg-[#2c200e] px-3.5 py-1 text-xs font-semibold text-[#b85d08] dark:text-[#ffb84d]">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Zero-Knowledge Digital Commerce</span>
-            </span>
-
-            <h1 className="text-4xl @2xl:text-5xl @4xl:text-[3.4rem] font-bold tracking-[-0.035em] leading-[1.05]">
-              Sell digital products with instant settlement &amp;{" "}
-              <span className="text-[#e47911] dark:text-[#ff9900]">zero-knowledge</span> delivery.
-            </h1>
-
-            <p className="max-w-lg text-sm @2xl:text-base leading-relaxed text-[#57534e] dark:text-[#b8b0a6]">
-              Share a single payment link, settle asset-native balances in seconds, and unlock
-              client-side encrypted downloads automatically upon confirmation.
-            </p>
-
-            <div className="flex flex-col @xl:flex-row items-stretch @xl:items-center gap-3 pt-1">
+          {mobile && (
+            <div className="absolute inset-x-0 top-[72px] rounded-2xl border border-[var(--ct-border)] bg-[var(--ct-surface)] p-4 shadow-xl lg:hidden">
+              <div className="grid grid-cols-2 gap-2">
+                <Link href={`${basePath}/demo`} className="flex h-10 items-center justify-center rounded-full border border-[var(--ct-border)] text-sm font-semibold">
+                  Live Demo
+                </Link>
+                <Link href={`${basePath}/pay`} className="flex h-10 items-center justify-center rounded-full border border-[var(--ct-border)] text-sm font-semibold">
+                  Checkout
+                </Link>
+              </div>
               <Link
-                href={linkTo("app")}
-                className="inline-flex w-full @xl:w-auto items-center justify-center gap-2 rounded-[10px] bg-[#e47911] dark:bg-[#ff9900] px-6 py-3.5 text-sm font-semibold text-white dark:text-[#121110] transition hover:bg-[#c9660a] dark:hover:bg-[#ffad33]"
+                href={`${basePath}/app`}
+                className="mt-2.5 flex h-11 w-full items-center justify-center rounded-full bg-[var(--ct-accent)] text-sm font-semibold text-[var(--ct-accent-ink)]"
               >
-                <span>Launch Storefront</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href={linkTo("pay")}
-                className="inline-flex w-full @xl:w-auto items-center justify-center gap-2 rounded-[10px] border border-[#e6e1da] dark:border-[#332f2b] bg-white dark:bg-[#1c1917] px-6 py-3.5 text-sm font-semibold transition hover:bg-[#f5f2ee] dark:hover:bg-[#262320]"
-              >
-                <span>Try Live Checkout</span>
+                Open the app
               </Link>
             </div>
-          </div>
+          )}
+        </header>
+      </div>
 
-          {/* Right Live Merchant Telemetry Card */}
-          <div className="@4xl:col-span-6">
-            <div className="rounded-[22px] border border-[#e6e1da] dark:border-[#332f2b] bg-white dark:bg-[#1c1917] p-6 space-y-5">
-              <div className="flex items-center justify-between border-b border-[#e6e1da] dark:border-[#332f2b] pb-4">
+      {/* 3. Hero 2-Column Split */}
+      <section className="relative overflow-hidden bg-[var(--ct-bg)] pb-16 pt-12 sm:pb-24 sm:pt-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+            {/* Left Copy + CTAs + 3 Stats */}
+            <div>
+              <p className="inline-flex items-center gap-2 text-[13px] font-medium text-[var(--ct-muted)]">
+                <span className="size-1.5 rounded-full bg-[var(--ct-accent)]" />
+                Zero-knowledge commerce on Fiber
+              </p>
+
+              <h1 className="mt-4 text-4xl font-semibold leading-[1.07] tracking-[-0.03em] text-[var(--ct-text)] sm:text-5xl lg:text-[54px]">
+                Sell digital goods,
+                <br />
+                settle on Fiber
+                <br />
+                in one place
+              </h1>
+
+              <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-[var(--ct-muted)]">
+                Hosted merchant checkout powered by Nervos Fiber Network and JoyID passkeys. Digital
+                products are{" "}
+                <strong className="font-semibold text-[var(--ct-text)]">
+                  end-to-end encrypted in your browser
+                </strong>{" "}
+                between you and paid buyers—we never see your files; we only hold ciphertext until
+                HTLC settlement unlocks them.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link
+                  href={`${basePath}/demo`}
+                  className="inline-flex h-11 items-center justify-center rounded-xl bg-[var(--ct-accent)] px-5 text-[14px] font-semibold text-[var(--ct-accent-ink)] shadow-sm transition-colors hover:bg-[var(--ct-accent-hover)]"
+                >
+                  Try Demo for Free
+                </Link>
+                <Link
+                  href={`${basePath}/app`}
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-[var(--ct-border)] bg-[var(--ct-surface)] px-4 text-[14px] font-semibold text-[var(--ct-text)] shadow-sm transition-colors hover:bg-[var(--ct-surface-2)]"
+                >
+                  <LayoutDashboard className="size-4 text-[var(--ct-accent)]" />
+                  Open Merchant App
+                </Link>
+              </div>
+
+              <div className="mt-12 grid max-w-md grid-cols-3 gap-6">
                 <div>
-                  <p className="text-xs text-[#57534e] dark:text-[#b8b0a6]">{CARTLY_STORE.merchantName}</p>
-                  <p className="mt-1 text-3xl font-bold tracking-tight tabular-nums">$1,000.00</p>
+                  <p className="text-3xl font-semibold tracking-tight tabular-nums">&lt;1s</p>
+                  <p className="mt-1 text-[12px] text-[var(--ct-muted)]">Fiber Settlement</p>
                 </div>
-                <span className="rounded-full bg-[#ecfdf3] dark:bg-[#4ade80]/15 px-3 py-1 text-xs font-semibold text-[#15803d] dark:text-[#4ade80]">
-                  Settled Live
-                </span>
+                <div>
+                  <p className="text-3xl font-semibold tracking-tight tabular-nums">BYO</p>
+                  <p className="mt-1 text-[12px] text-[var(--ct-muted)]">Self-Hosted FNN</p>
+                </div>
+                <div>
+                  <p className="text-3xl font-semibold tracking-tight tabular-nums">E2EE</p>
+                  <p className="mt-1 text-[12px] text-[var(--ct-muted)]">Zero-Knowledge Files</p>
+                </div>
               </div>
+            </div>
 
-              <div className="grid grid-cols-3 gap-3 text-xs">
-                {[
-                  { label: "CUSD", val: "640.00" },
-                  { label: "SUSD", val: "360.00" },
-                  { label: "Orders", val: "18" },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-xl border border-[#e6e1da] dark:border-[#332f2b] bg-[#f5f2ee] dark:bg-[#262320] p-3.5"
-                  >
-                    <p className="text-[11px] text-[#57534e] dark:text-[#b8b0a6]">{stat.label}</p>
-                    <p className="mt-1 font-mono text-base font-bold tabular-nums">{stat.val}</p>
+            {/* Right Preview Frame */}
+            <div className="rounded-[24px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-4 shadow-sm sm:p-5">
+              <div className="grid grid-cols-2 gap-3.5">
+                {/* Revenue Card */}
+                <div className="rounded-[18px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-4">
+                  <span className="text-[13px] font-medium">Revenue</span>
+                  <p className="text-[11px] text-[var(--ct-muted)]">Last 30 days | CUSD</p>
+                  <p className="mt-2 text-2xl font-semibold tracking-tight tabular-nums">
+                    $42,000<span className="opacity-50">.00</span>
+                  </p>
+                  <div className="mt-1.5 flex items-center gap-1.5 text-[11px]">
+                    <span className="rounded-full bg-[var(--ct-success-bg)] px-1.5 py-0.5 font-semibold text-[var(--ct-success)]">
+                      +18%
+                    </span>
+                    <span className="text-[var(--ct-muted)]">+$6,400</span>
                   </div>
-                ))}
+                  <div className="mt-3 flex justify-between text-[11px] text-[var(--ct-muted)]">
+                    <span>Target $70,000</span>
+                    <span className="font-semibold text-[var(--ct-text)]">61%</span>
+                  </div>
+                  <div className="mt-1.5 h-4 w-full overflow-hidden rounded-md bg-[var(--ct-surface-2)]">
+                    <div className="h-full w-[61%] rounded-md bg-[var(--ct-accent)]" />
+                  </div>
+                </div>
+
+                {/* Paid Sales Sparkline Card */}
+                <div className="rounded-[18px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-4">
+                  <span className="text-[13px] font-medium">Paid Sales</span>
+                  <p className="text-[11px] text-[var(--ct-muted)]">Digital &amp; Physical</p>
+                  <p className="mt-2 text-2xl font-semibold tracking-tight tabular-nums">4,210</p>
+                  <div className="mt-1.5 flex items-center gap-1.5 text-[11px]">
+                    <span className="rounded-full bg-[var(--ct-crypto-bg)] px-1.5 py-0.5 font-semibold text-[var(--ct-crypto)]">
+                      +24%
+                    </span>
+                    <span className="text-[var(--ct-muted)]">Instant Fiber</span>
+                  </div>
+                  <svg viewBox="0 0 180 46" className="mt-3 h-10 w-full overflow-visible" aria-hidden="true">
+                    <path
+                      d="M2 38 Q 24 30, 42 32 T 86 24 T 132 16 T 178 6"
+                      fill="none"
+                      stroke="var(--ct-accent)"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="132" cy="16" r="3.5" fill="var(--ct-accent)" />
+                  </svg>
+                </div>
               </div>
 
-              <div className="rounded-xl border border-[#e6e1da] dark:border-[#332f2b] bg-[#fcfbfa] dark:bg-[#121110] p-4 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#fff7e6] dark:bg-[#2c200e] text-[#e47911] dark:text-[#ff9900]">
-                    <Lock className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold truncate">E2EE Vault Active</p>
-                    <p className="font-mono text-[11px] text-[#57534e] dark:text-[#b8b0a6] truncate">
-                      AES-256-GCM · 2-of-2 fragment split
+              {/* Settlement by Fulfillment Rail Bar Card */}
+              <div className="mt-3.5 rounded-[18px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-[13px] font-semibold">Settlement by Fulfillment Rail</p>
+                    <p className="text-[11px] text-[var(--ct-muted)]">
+                      CKB, SUSD, and CUSD channels on Nervos Fiber
                     </p>
                   </div>
+                  <span className="rounded-lg border border-[var(--ct-border)] bg-[var(--ct-surface-2)] px-2.5 py-1 text-[11px] font-medium text-[var(--ct-muted)]">
+                    This Month
+                  </span>
                 </div>
+
+                <div className="mt-3 grid grid-cols-2 gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="grid size-8 place-items-center rounded-full bg-[var(--ct-accent)] text-[var(--ct-accent-ink)]">
+                      <Lock className="size-4" />
+                    </span>
+                    <div>
+                      <p className="text-[11px] text-[var(--ct-muted)]">E2EE Digital Unlocks</p>
+                      <p className="text-lg font-semibold tabular-nums">
+                        $37,201<span className="opacity-50">.00</span>
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="grid size-8 place-items-center rounded-full bg-[var(--ct-accent-container)] text-[var(--ct-accent-text)]">
+                      <Package className="size-4" />
+                    </span>
+                    <div>
+                      <p className="text-[11px] text-[var(--ct-muted)]">Physical Orders</p>
+                      <p className="text-lg font-semibold tabular-nums">
+                        $4,799<span className="opacity-50">.00</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid h-28 grid-cols-9 items-end gap-2 px-1">
+                  {HERO_BARS.map((bar) => (
+                    <div key={bar.month} className="flex h-full flex-col items-center justify-end gap-1.5">
+                      <div className="flex h-[84px] w-full items-end">
+                        <div
+                          className={`w-full rounded-t-md ${
+                            bar.active ? "bg-[var(--ct-accent)]" : "bg-[var(--ct-surface-2)]"
+                          }`}
+                          style={{ height: `${Math.round((bar.height / 100) * 80)}px` }}
+                        />
+                      </div>
+                      <span className="text-[10px] font-medium text-[var(--ct-muted)]">
+                        {bar.month}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {!heroOnly && (
+        <>
+          {/* 4. Ecosystem Strip */}
+          <section className="border-y border-[var(--ct-border)] bg-[var(--ct-surface)] py-10">
+            <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
+              <p className="text-[13px] font-semibold text-[var(--ct-muted)]">
+                Built natively on Nervos CKB &amp; Fiber Network primitives
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                {ECOSYSTEM_PILLS.map((label) => (
+                  <span
+                    key={label}
+                    className="rounded-xl border border-[var(--ct-border)] bg-[var(--ct-bg)] px-4 py-2 text-[13px] font-semibold"
+                  >
+                    {label}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 5. Product Showcase Section */}
+          <section id="features" className="py-20">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6">
+              <div className="mx-auto max-w-2xl text-center">
+                <span className="text-[11px] font-semibold text-[var(--ct-accent-text)]">
+                  Merchant suite
+                </span>
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+                  Powering modern merchants on Fiber
+                </h2>
+                <p className="mt-3 text-[15px] text-[var(--ct-muted)]">
+                  One dashboard for instant hosted payment links, zero-knowledge encrypted digital
+                  delivery, verifiable receipts, and Fiber payouts.
+                </p>
+              </div>
+
+              {/* Tab Strip */}
+              <div className="mt-8 flex flex-wrap justify-center gap-2">
+                {SHOWCASE_TABS.map((tab) => {
+                  const active = tab.id === activeTab;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`rounded-full px-4 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
+                        active
+                          ? "bg-[var(--ct-accent)] text-[var(--ct-accent-ink)]"
+                          : "border border-[var(--ct-border)] bg-[var(--ct-surface)] text-[var(--ct-muted)] hover:text-[var(--ct-text)]"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Framed Dashboard Preview */}
+              <div className="mt-8 rounded-[24px] border border-[var(--ct-border)] bg-[var(--ct-surface-2)] p-4 sm:p-6">
+                <div className="rounded-[20px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-5 shadow-sm sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--ct-border)] pb-4">
+                    <div className="flex items-center gap-3">
+                      <CartlyLogo className="size-8" />
+                      <div>
+                        <p className="text-[15px] font-semibold">
+                          Nusantara Studio | {currentTab.label}
+                        </p>
+                        <p className="text-[12px] text-[var(--ct-muted)]">{currentTab.subtitle}</p>
+                      </div>
+                    </div>
+                    <Link
+                      href={`${basePath}${currentTab.ctaPath}`}
+                      className="inline-flex h-9 items-center rounded-lg bg-[var(--ct-accent)] px-4 text-[13px] font-semibold text-[var(--ct-accent-ink)] hover:bg-[var(--ct-accent-hover)]"
+                    >
+                      {currentTab.ctaLabel}
+                    </Link>
+                  </div>
+
+                  <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                    {currentTab.cards.map((card) => (
+                      <div
+                        key={card.eyebrow}
+                        className="rounded-[16px] border border-[var(--ct-border)] bg-[var(--ct-bg)] p-4"
+                      >
+                        <p className="text-[12px] text-[var(--ct-muted)]">{card.eyebrow}</p>
+                        <p
+                          className={`mt-1 truncate font-semibold ${
+                            card.mono ? "font-mono text-[13px]" : "text-[15px]"
+                          } ${card.highlight ? "text-[var(--ct-crypto)]" : "text-[var(--ct-text)]"}`}
+                        >
+                          {card.headline}
+                        </p>
+                        <p className="mt-2 text-[12px] leading-relaxed text-[var(--ct-muted)]">
+                          {card.body}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* 3-Column Feature Highlights */}
+              <div className="mt-10 grid gap-6 md:grid-cols-3">
+                {[
+                  {
+                    icon: Lock,
+                    title: "Zero-Knowledge E2EE Delivery",
+                    body: "Your digital file is encrypted in your browser before upload. We never see your content—we only hold ciphertext until each paid buyer's Fiber preimage unlocks it.",
+                    href: `${basePath}/demo`,
+                    cta: "Test digital checkout",
+                  },
+                  {
+                    icon: Link2,
+                    title: "Instant Payment Links",
+                    body: "Product-name URLs (/pay/your-product) ready for WhatsApp, Instagram, and X the second you publish.",
+                    href: `${basePath}/app/products`,
+                    cta: "Create a product",
+                  },
+                  {
+                    icon: Send,
+                    title: "Live Fiber Payouts & BYO-FNN",
+                    body: "Test instantly on our Pudge testnet relay or connect your own HTTPS Fiber Node RPC for self-custodial payouts.",
+                    href: `${basePath}/app/payouts`,
+                    cta: "View payouts",
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.title} className="flex flex-col gap-2">
+                      <span className="grid size-9 place-items-center rounded-xl bg-[var(--ct-accent-container)] text-[var(--ct-accent-text)]">
+                        <Icon className="size-4" />
+                      </span>
+                      <h3 className="mt-1 text-[16px] font-semibold">{item.title}</h3>
+                      <p className="text-[14px] leading-relaxed text-[var(--ct-muted)]">
+                        {item.body}
+                      </p>
+                      <Link
+                        href={item.href}
+                        className="mt-1 text-[13px] font-semibold text-[var(--ct-accent-text)] hover:underline"
+                      >
+                        {item.cta}
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* 6. Alternating 2-Column Feature Rows (How It Works) */}
+          <section id="how-it-works" className="py-12">
+            <div className="mx-auto flex max-w-6xl flex-col gap-16 px-4 sm:px-6">
+              {/* Row 1 */}
+              <div className="grid items-center gap-10 lg:grid-cols-2">
+                <div>
+                  <span className="text-[11px] font-semibold text-[var(--ct-accent-text)]">
+                    Zero-knowledge digital delivery
+                  </span>
+                  <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+                    End-to-end encrypted digital products. We never see it; we only hold it.
+                  </h2>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[var(--ct-muted)]">
+                    Digital products are valuable intellectual property. When you create a{" "}
+                    <strong>Digital</strong> product, your browser encrypts it with AES-256-GCM
+                    before upload and splits the key into two halves: one stays in your link&apos;s{" "}
+                    <code className="font-mono text-[var(--ct-text)]">#</code> key fragment (never
+                    sent to Cartly), and the other is locked behind each buyer&apos;s unique Fiber
+                    HTLC preimage.
+                  </p>
+                  <div className="mt-6">
+                    <Link
+                      href={`${basePath}/demo`}
+                      className="inline-flex h-11 items-center justify-center rounded-xl bg-[var(--ct-accent)] px-5 text-[14px] font-semibold text-[var(--ct-accent-ink)] shadow-sm transition-colors hover:bg-[var(--ct-accent-hover)]"
+                    >
+                      Try Digital Unlock
+                    </Link>
+                  </div>
+                </div>
+                <div className="rounded-[24px] border border-[var(--ct-border)] bg-[var(--ct-surface-2)] p-6 sm:p-8">
+                  <div className="rounded-[18px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-6 text-center shadow-sm">
+                    <p className="text-[13px] font-semibold">Cartly Server File Visibility</p>
+                    <p className="mt-3 text-4xl font-semibold tabular-nums text-[var(--ct-accent)]">
+                      0 bytes
+                    </p>
+                    <p className="mt-1 text-[12px] text-[var(--ct-muted)]">
+                      Encrypted client-side before upload | Browser-verified SHA-256 on unlock
+                    </p>
+                    <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--ct-border)] pt-4">
+                      <div>
+                        <p className="text-[11px] text-[var(--ct-muted)]">Client Cipher</p>
+                        <p className="font-mono text-[13px] font-semibold">AES-256-GCM</p>
+                      </div>
+                      <div>
+                        <p className="text-[11px] text-[var(--ct-muted)]">2-of-2 Key Split</p>
+                        <p className="font-mono text-[13px] font-semibold text-[var(--ct-crypto)]">
+                          #Key + Fiber HTLC
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Row 2 (Reversed) */}
+              <div className="grid items-center gap-10 lg:grid-cols-2">
+                <div className="order-2 rounded-[24px] border border-[var(--ct-border)] bg-[var(--ct-surface-2)] p-6 sm:p-8 lg:order-1">
+                  <div className="space-y-3 rounded-[18px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-5 shadow-sm">
+                    <p className="text-[13px] font-semibold">Live Fiber Activity</p>
+                    {[
+                      {
+                        title: "SEA Fintech UI Kit",
+                        badge: "E2EE Unlocked",
+                        meta: "5.00 SUSD | Preimage + E2EE key verified in 0.4s",
+                        tone: "bg-[var(--ct-success-bg)] text-[var(--ct-success)]",
+                      },
+                      {
+                        title: "Fiber Commerce Playbook",
+                        badge: "Unlocked",
+                        meta: "5.00 CUSD | AES-256-GCM decrypted",
+                        tone: "bg-[var(--ct-accent-container)] text-[var(--ct-accent-text)]",
+                      },
+                      {
+                        title: "Verifiable Receipt Issued",
+                        badge: "SHA-256",
+                        meta: "Receipt commitment anchored on Fiber",
+                        tone: "bg-[var(--ct-crypto-bg)] text-[var(--ct-crypto)]",
+                      },
+                    ].map((ev) => (
+                      <div
+                        key={ev.title}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[var(--ct-border)] bg-[var(--ct-bg)] px-3.5 py-2.5"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate text-[13px] font-semibold">{ev.title}</p>
+                          <p className="truncate text-[11px] text-[var(--ct-muted)]">{ev.meta}</p>
+                        </div>
+                        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${ev.tone}`}>
+                          {ev.badge}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="order-1 lg:order-2">
+                  <span className="text-[11px] font-semibold text-[var(--ct-accent-text)]">
+                    Crash-safe commerce
+                  </span>
+                  <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+                    State-aware checkout that never double-charges
+                  </h2>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[var(--ct-muted)]">
+                    Every checkout syncs local browser state with PostgreSQL and your Fiber node. If
+                    a buyer closes their tab mid-payment or hits retry on a flaky connection,
+                    idempotency keys guarantee zero duplicate payments and instant session recovery.
+                  </p>
+                  <div className="mt-6">
+                    <Link
+                      href={`${basePath}/app`}
+                      className="inline-flex h-11 items-center justify-center rounded-xl bg-[var(--ct-accent)] px-5 text-[14px] font-semibold text-[var(--ct-accent-ink)] shadow-sm transition-colors hover:bg-[var(--ct-accent-hover)]"
+                    >
+                      Explore Dashboard
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 7. Comparison Section */}
+          <section id="comparison" className="py-16 sm:py-20">
+            <div className="mx-auto max-w-5xl px-4 sm:px-6">
+              <div className="flex flex-col items-center text-center">
+                <span className="inline-flex items-center rounded-full border border-[var(--ct-border)] bg-[var(--ct-surface)] px-4 py-1.5 text-[12px] font-medium text-[var(--ct-muted)]">
+                  Comparison
+                </span>
+                <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.1]">
+                  Why get paid
+                  <br />
+                  <span className="text-[var(--ct-accent)]">through Cartly?</span>
+                </h2>
+              </div>
+
+              <div className="mt-12 grid gap-6 lg:grid-cols-2">
+                <div className="flex flex-col">
+                  <div className="mb-4 flex h-9 items-center justify-center">
+                    <h3 className="text-lg font-medium text-[var(--ct-muted)] sm:text-xl">
+                      Custodial gateways
+                    </h3>
+                  </div>
+                  <div className="flex-1 rounded-[20px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-6 sm:p-8">
+                    <ul className="space-y-5">
+                      {[
+                        "The gateway holds your money",
+                        "Percent fees and chargeback risk",
+                        "Platform sees your digital files",
+                        "Slow payouts and settlement delays",
+                        "Proof is just the gateway's word",
+                      ].map((item) => (
+                        <li key={item} className="flex items-center gap-3.5 text-[15px] text-[var(--ct-muted)]">
+                          <X className="size-4 shrink-0 text-[var(--ct-muted)]" />
+                          <span className="line-through">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="flex flex-col">
+                  <div className="mb-4 flex h-9 items-center justify-center gap-2.5">
+                    <CartlyLogo className="size-7 rounded-lg" />
+                    <h3 className="text-lg font-semibold sm:text-xl">Cartly</h3>
+                  </div>
+                  <div className="flex-1 rounded-[20px] border border-[var(--ct-accent)] bg-[var(--ct-surface)] p-6 shadow-sm sm:p-8">
+                    <ul className="space-y-5">
+                      {[
+                        "Money goes straight to your Fiber node",
+                        "Sub-second settlement, near-zero fees",
+                        "Zero-knowledge E2EE — Cartly never sees your files",
+                        "Accept CKB, SUSD, and CUSD on one link",
+                        "Verifiable Fiber receipt + on-chain Spore DOB",
+                      ].map((item) => (
+                        <li key={item} className="flex items-center gap-3.5 text-[15px] font-medium">
+                          <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[var(--ct-crypto-bg)] text-[var(--ct-crypto)]">
+                            <Check className="size-3" />
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 8. FAQ Accordion */}
+          <section id="faq" className="py-16 sm:py-20">
+            <div className="mx-auto max-w-3xl px-4 sm:px-6">
+              <div className="text-center">
+                <h2 className="text-3xl font-semibold tracking-tight">Questions and answers</h2>
+                <p className="mt-2 text-[15px] text-[var(--ct-muted)]">
+                  Everything you need to know about selling with Cartly on Nervos Fiber Network
+                </p>
+              </div>
+              <div className="mt-8 space-y-3">
+                {FAQS.map((item, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div
+                      key={item.q}
+                      className="overflow-hidden rounded-[18px] border border-[var(--ct-border)] bg-[var(--ct-surface)]"
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-semibold cursor-pointer"
+                      >
+                        <span>{item.q}</span>
+                        <ChevronDown
+                          className={`size-4 shrink-0 text-[var(--ct-muted)] transition-transform ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                      {isOpen && (
+                        <div className="px-5 pb-5 text-[14px] leading-relaxed text-[var(--ct-muted)]">
+                          {item.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* 9. Final Callout Banner */}
+          <section className="pb-16 pt-4">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6">
+              <div className="flex flex-col items-start justify-between gap-4 rounded-[22px] bg-[var(--ct-accent)] px-6 py-6 text-[var(--ct-accent-ink)] shadow-sm sm:flex-row sm:items-center sm:px-8">
+                <p className="text-lg font-semibold tracking-tight sm:text-xl">
+                  Zero-knowledge digital delivery, instant Fiber sales, and verifiable receipts in
+                  one place
+                </p>
                 <Link
-                  href={linkTo("demo")}
-                  className="shrink-0 text-xs font-semibold text-[#e47911] dark:text-[#ff9900] hover:underline"
+                  href={`${basePath}/demo`}
+                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-[var(--ct-surface)] px-4 text-[14px] font-semibold text-[var(--ct-text)] transition-colors hover:bg-[var(--ct-surface-2)]"
                 >
-                  Inspect →
+                  Try live demo
                 </Link>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      {/* Interactive Tabbed Showcase */}
-      <section className="mx-auto max-w-6xl px-5 @2xl:px-8 py-14 space-y-8">
-        <div className="flex flex-col @3xl:flex-row @3xl:items-end justify-between gap-4">
-          <div>
-            <h2 className="text-3xl font-bold tracking-[-0.03em]">Built for creators &amp; teams</h2>
-            <p className="mt-2 text-sm text-[#57534e] dark:text-[#b8b0a6]">{tab.subtitle}</p>
-          </div>
-
-          <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-2xl border border-[#e6e1da] dark:border-[#332f2b] bg-[#f5f2ee] dark:bg-[#1c1917] p-1">
-            {SHOWCASE_TABS.map((t, i) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setActiveTab(i)}
-                className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
-                  i === activeTab
-                    ? "bg-[#e47911] dark:bg-[#ff9900] text-white dark:text-[#121110]"
-                    : "text-[#57534e] dark:text-[#b8b0a6] hover:text-[#1c1917] dark:hover:text-white"
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 @3xl:grid-cols-3 gap-5">
-          {tab.cards.map((card) => (
-            <div
-              key={card.headline}
-              className={`rounded-[20px] border p-6 space-y-3 ${
-                "highlight" in card && card.highlight
-                  ? "border-[#e47911] dark:border-[#ff9900] bg-[#fff7e6] dark:bg-[#2c200e]"
-                  : "border-[#e6e1da] dark:border-[#332f2b] bg-white dark:bg-[#1c1917]"
-              }`}
-            >
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#b85d08] dark:text-[#ffb84d]">
-                {card.eyebrow}
-              </p>
-              <h3 className="text-lg font-bold tracking-[-0.02em]">{card.headline}</h3>
-              <p className="text-xs leading-relaxed text-[#57534e] dark:text-[#b8b0a6]">
-                {card.body}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ (Closed by default) */}
-      <section className="mx-auto max-w-4xl px-5 @2xl:px-8 py-16 space-y-6">
-        <h2 className="text-center text-3xl font-bold tracking-[-0.03em]">
-          Frequently asked questions
-        </h2>
-        <div className="rounded-[20px] border border-[#e6e1da] dark:border-[#332f2b] bg-white dark:bg-[#1c1917] divide-y divide-[#e6e1da] dark:divide-[#332f2b]">
-          {CARTLY_FAQS.map((item, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div key={item.q} className="px-6 py-4">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 text-left text-sm font-semibold cursor-pointer"
-                >
-                  <span>{item.q}</span>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#57534e] transition-transform ${
-                      isOpen ? "rotate-180 text-[#e47911] dark:text-[#ff9900]" : ""
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#57534e] dark:text-[#b8b0a6]">
-                    {item.a}
+          {/* 10. Bottom Footer */}
+          <footer className="border-t border-[var(--ct-border)] bg-[var(--ct-surface)] py-12">
+            <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 sm:flex-row sm:items-center sm:px-6">
+              <div className="flex items-center gap-3">
+                <CartlyLogo className="size-9" />
+                <div>
+                  <p className="text-base font-semibold">Cartly</p>
+                  <p className="text-[12px] text-[var(--ct-muted)]">
+                    Zero-knowledge hosted merchant checkout on Nervos Fiber Network
                   </p>
-                )}
+                </div>
               </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-[#e6e1da] dark:border-[#332f2b] py-10">
-        <div className="mx-auto max-w-6xl px-5 @2xl:px-8 flex flex-col @2xl:flex-row items-center justify-between gap-4 text-xs text-[#57534e] dark:text-[#b8b0a6]">
-          <span className="inline-flex items-center gap-2 font-bold text-[#1c1917] dark:text-white">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#e47911] dark:bg-[#ff9900] text-white dark:text-[#121110]">
-              <ShoppingBag className="h-3.5 w-3.5" />
-            </span>
-            Cartly
-          </span>
-          <div className="flex flex-wrap gap-6">
-            <Link href={linkTo("app")} className="hover:text-[#e47911] dark:hover:text-[#ff9900]">Dashboard</Link>
-            <Link href={linkTo("pay")} className="hover:text-[#e47911] dark:hover:text-[#ff9900]">Payment Link</Link>
-            <Link href={linkTo("demo")} className="hover:text-[#e47911] dark:hover:text-[#ff9900]">E2EE Demo</Link>
-            <Link href={linkTo("receipt")} className="hover:text-[#e47911] dark:hover:text-[#ff9900]">Receipt</Link>
-          </div>
-          <p className="font-mono text-[11px]">© 2026 Cartly.</p>
-        </div>
-      </footer>
+              <div className="flex flex-wrap gap-6 text-[13px] font-medium text-[var(--ct-muted)]">
+                <Link href={`${basePath}/demo`} className="hover:text-[var(--ct-text)]">
+                  Live Demo
+                </Link>
+                <Link href={`${basePath}/pay`} className="hover:text-[var(--ct-text)]">
+                  Hosted Checkout
+                </Link>
+                <Link href={`${basePath}/receipt`} className="hover:text-[var(--ct-text)]">
+                  Receipts
+                </Link>
+                <Link href={`${basePath}/app`} className="hover:text-[var(--ct-text)]">
+                  Overview
+                </Link>
+                <Link href={`${basePath}/app/products`} className="hover:text-[var(--ct-text)]">
+                  Products
+                </Link>
+                <Link href={`${basePath}/app/sales`} className="hover:text-[var(--ct-text)]">
+                  Sales
+                </Link>
+                <Link href={`${basePath}/app/payouts`} className="hover:text-[var(--ct-text)]">
+                  Payouts
+                </Link>
+              </div>
+            </div>
+          </footer>
+        </>
+      )}
     </div>
   );
 }

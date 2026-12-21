@@ -131,12 +131,39 @@ export function BlockPreviewCard({ item }: { item: RegistryItemMeta }) {
         </div>
       </div>
 
-      {/* Live Preview Only */}
-      <div className="bg-[var(--surface)] overflow-x-clip">
+      {/* Live Preview Only — templates show hero only on listing pages */}
+      <div
+        className={
+          item.categorySlug === "templates"
+            ? "relative bg-[var(--surface)] overflow-hidden max-h-[700px]"
+            : "bg-[var(--surface)] overflow-x-clip"
+        }
+      >
         <RegistryPreview
           slug={item.slug}
           accentColor={item.accentConfig ? accentColor : undefined}
+          heroOnly={item.categorySlug === "templates"}
         />
+        {item.categorySlug === "templates" && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-center bg-gradient-to-t from-black/70 via-black/25 to-transparent pb-5 pt-20">
+            <div className="pointer-events-auto flex flex-wrap items-center gap-2">
+              <Link
+                href={href}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-semibold text-neutral-950 shadow-lg transition hover:bg-neutral-100"
+              >
+                <span>Inspect Full Template</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href={`/templates/${item.slug}/preview`}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/25 bg-black/65 px-4 text-xs font-medium text-white backdrop-blur-md transition hover:bg-black/80"
+              >
+                <span>Live Full Preview</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+        )}
       </div>
     </article>
   );

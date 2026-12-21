@@ -1,43 +1,114 @@
-/* OpenRail Template — Design Tokens (Light + AMOLED Dark)
- * Matches the cobalt #3f46fe payment rail design system 1:1.
- */
-:root {
-  --sr-bg: #f7f8fa;
-  --sr-surface: #ffffff;
-  --sr-surface-2: #f1f3f7;
-  --sr-sidebar: #ffffff;
-  --sr-border: #e4e7ee;
-  --sr-text: #0f172a;
-  --sr-text-muted: #5b6b82;
-  --sr-accent: #3f46fe;
-  --sr-accent-hover: #2e35e0;
-  --sr-accent-soft: #ecedff;
-  --sr-accent-text: #3f46fe;
-  --sr-on-accent: #ffffff;
-  --sr-mint: #9ffada;
-  --sr-success: #047857;
-  --sr-warning: #b45309;
-  --sr-danger: #b91c1c;
-  --sr-radius-control: 10px;
-  --sr-radius-card: 16px;
-  --sr-radius-feature: 24px;
+/* OpenRail Template — Design Tokens & Keyframes (1:1 clone of openrail.incepture.dev) */
+
+.or-root {
+  --or-bg: #e9ebef;
+  --or-surface: #ffffff;
+  --or-surface-2: #f1f3f7;
+  --or-sidebar: #ffffff;
+  --or-border: #e4e7ee;
+  --or-text: #0f172a;
+  --or-muted: #5b6b82;
+  --or-accent: #3f46fe;
+  --or-accent-hover: #2e35e0;
+  --or-accent-soft: #ecedff;
+  --or-accent-text: #3f46fe;
+  --or-on-accent: #ffffff;
+  --or-success: #0e9f6e;
+  --or-success-text: #047857;
+  --or-warning: #b45309;
+  --or-danger: #dc2626;
+  --or-danger-text: #b91c1c;
+  --or-mint: #9ffada;
+  --or-on-mint: #0b0d17;
+  --or-glass-bg: rgba(255, 255, 255, 0.78);
+  --or-glass-border: rgba(15, 23, 42, 0.12);
 }
 
-.dark,
-[data-theme="dark"] {
-  --sr-bg: #000000;
-  --sr-surface: #121216;
-  --sr-surface-2: #1c1c22;
-  --sr-sidebar: #0d0d11;
-  --sr-border: #2b2b33;
-  --sr-text: #f2f3f7;
-  --sr-text-muted: #9aa3b2;
-  --sr-accent: #3f46fe;
-  --sr-accent-hover: #2e35e0;
-  --sr-accent-soft: #14163f;
-  --sr-accent-text: #8b90ff;
-  --sr-on-accent: #ffffff;
-  --sr-success: #34d399;
-  --sr-warning: #fbbf24;
-  --sr-danger: #f87171;
+.dark .or-root {
+  --or-bg: #000000;
+  --or-surface: #121216;
+  --or-surface-2: #1c1c22;
+  --or-sidebar: #0d0d11;
+  --or-border: #2b2b33;
+  --or-text: #f2f3f7;
+  --or-muted: #9aa3b2;
+  --or-accent: #3f46fe;
+  --or-accent-hover: #2e35e0;
+  --or-accent-soft: #14163f;
+  --or-accent-text: #8b90ff;
+  --or-on-accent: #ffffff;
+  --or-success: #34d399;
+  --or-success-text: #34d399;
+  --or-warning: #fbbf24;
+  --or-danger: #f87171;
+  --or-danger-text: #f87171;
+  --or-glass-bg: rgba(18, 18, 22, 0.78);
+  --or-glass-border: rgba(255, 255, 255, 0.14);
+}
+
+.or-root ::selection {
+  background-color: #3f46fe;
+  color: #ffffff;
+}
+
+@keyframes or-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes or-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.3333%);
+  }
+}
+
+.or-globe-chip {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--or-surface);
+  border: 1px solid var(--or-border);
+  font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--or-text);
+  white-space: nowrap;
+  animation: or-globe-chip 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.or-globe-chip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--or-accent);
+}
+
+.or-globe-chip b {
+  color: var(--or-accent-text);
+  font-weight: 500;
+}
+
+@keyframes or-globe-chip {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.9);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -16px) scale(1);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -46px);
+  }
 }

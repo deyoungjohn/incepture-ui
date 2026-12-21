@@ -31,17 +31,19 @@ import { WaitlistAction } from "@/registry/waitlist-action";
 export function RegistryPreview({
   slug,
   accentColor,
+  heroOnly = false,
 }: {
   slug: string;
   accentColor?: string;
+  heroOnly?: boolean;
 }) {
   switch (slug) {
     case "openrail":
-      return <SettlementRailLanding />;
+      return <SettlementRailLanding heroOnly={heroOnly} />;
     case "cartly":
-      return <CartlyLanding />;
+      return <CartlyLanding heroOnly={heroOnly} />;
     case "temper":
-      return <TemperLanding />;
+      return <TemperLanding heroOnly={heroOnly} />;
     case "obsidian-crypto":
       return <ObsidianCryptoLanding />;
     case "skyline-saas":

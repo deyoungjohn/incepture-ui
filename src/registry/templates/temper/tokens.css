@@ -1,35 +1,88 @@
 /* Temper Template — Design Tokens (Porcelain Light + Carbon Obsidian Dark) */
-:root {
+:root,
+.tp-root {
   --temper-bg: #f1f4f9;
   --temper-surface: #ffffff;
   --temper-surface-2: #edf1f8;
   --temper-text: #0f172a;
   --temper-muted: #475569;
   --temper-border: #cbd5e1;
-
   --temper-accent: #2563eb;
   --temper-accent-hover: #1d4ed8;
   --temper-accent-text: #1d4ed8;
-
   --temper-bull: #047857;
   --temper-bear: #dc2626;
   --temper-warn: #b45309;
+
+  --tp-bg: #f1f4f9;
+  --tp-bg-soft: #e6ebf4;
+  --tp-surface: #ffffff;
+  --tp-surface-2: #edf1f8;
+  --tp-text: #0f172a;
+  --tp-muted: #475569;
+  --tp-border: #cbd5e1;
+  --tp-accent: #2563eb;
+  --tp-accent-hover: #1d4ed8;
+  --tp-accent-ink: #ffffff;
+  --tp-accent-text: #1d4ed8;
+  --tp-success: #047857;
+  --tp-success-bg: rgba(4, 120, 87, 0.12);
+  --tp-danger: #dc2626;
+  --tp-danger-bg: rgba(220, 38, 38, 0.12);
 }
 
 .dark,
-[data-theme="dark"] {
+[data-theme="dark"],
+.dark .tp-root {
   --temper-bg: #09090b;
   --temper-surface: #121215;
   --temper-surface-2: #1a1a1f;
   --temper-text: #f5f5f7;
   --temper-muted: #9898a0;
   --temper-border: #222227;
-
   --temper-accent: #1d6bff;
   --temper-accent-hover: #1558d6;
   --temper-accent-text: #5b9cf6;
-
   --temper-bull: #16c784;
   --temper-bear: #f23645;
   --temper-warn: #f59e0b;
+
+  --tp-bg: #09090b;
+  --tp-bg-soft: #101014;
+  --tp-surface: #121215;
+  --tp-surface-2: #1a1a1f;
+  --tp-text: #f5f5f7;
+  --tp-muted: #9898a0;
+  --tp-border: #222227;
+  --tp-accent: #1d6bff;
+  --tp-accent-hover: #1558d6;
+  --tp-accent-ink: #ffffff;
+  --tp-accent-text: #5b9cf6;
+  --tp-success: #16c784;
+  --tp-success-bg: rgba(22, 199, 132, 0.14);
+  --tp-danger: #f23645;
+  --tp-danger-bg: rgba(242, 54, 69, 0.14);
+}
+
+.tp-root ::selection {
+  background-color: #1d6bff;
+  color: #ffffff;
+}
+
+@keyframes temper-beam-slide {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes temper-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
