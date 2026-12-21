@@ -377,23 +377,65 @@ export function TemperAppShell({
 
         {(section === "terminal" || section === "firewall") && (
           <div className="space-y-5">
-            <div className="rounded-2xl border border-[var(--tp-border)] bg-[var(--tp-surface)] p-5">
-              <h1 className="text-xl font-semibold">
-                {section === "firewall" ? "Onchain Risk Firewall" : "Live Trading Terminal"}
+            <div className="rounded-2xl border border-[var(--tp-border)] bg-[var(--tp-surface)] px-5 py-4">
+              <h1 className="text-xl font-semibold tracking-tight">
+                {section === "firewall" ? "Anchor Risk Firewall" : "Live Trading Terminal"}
               </h1>
               <p className="mt-1 text-xs text-[var(--tp-muted)]">
                 Non-custodial PolicyAccount PDA enforcing ±75 bps basis caps, $250K CLMM depth
-                floors, and 24h spend ceilings.
+                floors, and 24h spend ceilings on Solana Mainnet.
               </p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                {[
-                  ["Realized PnL", "+$1,000.00"],
-                  ["Active Policy PDAs", "6 Armed"],
-                  ["Max Basis Cap", "±75 bps"],
-                ].map(([k, v]) => (
-                  <div key={k} className="rounded-xl border border-[var(--tp-border)] bg-[var(--tp-bg-soft)] p-3.5">
-                    <p className="text-xs text-[var(--tp-muted)]">{k}</p>
-                    <p className="mt-1 text-xl font-bold tabular-nums">{v}</p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { label: "Realized PnL", value: "+$1,000.00", tone: "text-[var(--tp-success)]" },
+                { label: "Active Policy PDAs", value: "6 Armed", tone: "" },
+                { label: "Max Basis Cap", value: "±75 bps", tone: "" },
+                { label: "CLMM Depth Floor", value: "$250,000", tone: "" },
+              ].map((k) => (
+                <div
+                  key={k.label}
+                  className="rounded-2xl border border-[var(--tp-border)] bg-[var(--tp-surface)] p-4"
+                >
+                  <p className="text-xs text-[var(--tp-muted)]">{k.label}</p>
+                  <p className={`mt-1 text-2xl font-bold tabular-nums ${k.tone}`}>{k.value}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-[var(--tp-border)] bg-[var(--tp-surface)]">
+              <div className="border-b border-[var(--tp-border)] px-5 py-3.5 text-sm font-semibold">
+                {section === "firewall" ? "Onchain Policy PDA Guardrails" : "Active Executor Bots"}
+              </div>
+              <div className="divide-y divide-[var(--tp-border)] text-xs">
+                {strategies.map((st) => (
+                  <div
+                    key={st.id}
+                    className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5"
+                  >
+                    <div>
+                      <p className="font-semibold">{st.name}</p>
+                      <p className="text-[var(--tp-muted)]">
+                        {st.pair} · Win rate {st.winRate} · Sharpe {st.sharpe} · Basis cap ±75 bps
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="font-semibold text-[var(--tp-success)] tabular-nums">
+                        {st.pnlUsd}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => toggleStrategy(st.id)}
+                        className={`rounded-full px-3 py-1 font-semibold cursor-pointer ${
+                          st.status === "Active"
+                            ? "bg-[var(--tp-success-bg)] text-[var(--tp-success)]"
+                            : "bg-[var(--tp-surface-2)] text-[var(--tp-muted)]"
+                        }`}
+                      >
+                        {st.status}
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>

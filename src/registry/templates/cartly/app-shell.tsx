@@ -557,6 +557,9 @@ export function CartlyAppShell({
   const [payoutMode, setPayoutMode] = useState<"wallet" | "fiber" | "bulk">("wallet");
   const [selectedWithdrawAsset, setSelectedWithdrawAsset] = useState<"CUSD" | "CKB">("CUSD");
   const [withdrawAmount, setWithdrawAmount] = useState("");
+  const [settingsTab, setSettingsTab] = useState<
+    "store-profile" | "e2ee-key-vault" | "web-notifications" | "fiber-status" | "email-delivery-log"
+  >("store-profile");
   const [products, setProducts] = useState(CARTLY_PRODUCTS);
 
   const chart = REVENUE_SERIES[revenueAsset];
@@ -1407,23 +1410,190 @@ export function CartlyAppShell({
         )}
 
         {section === "settings" && (
-          <Card className="max-w-2xl p-6">
-            <div className="flex items-center gap-3">
-              <IconBox name="lock" tint="teal" />
-              <div>
-                <h2 className="text-[15px] font-semibold">E2EE Key Vault &amp; BYO-FNN RPC</h2>
-                <p className="text-[13px] text-[var(--ct-muted)]">
-                  Export your product #fragment keys offline or point Cartly to your self-hosted Fiber Node.
-                </p>
-              </div>
+          <div className="flex flex-col gap-4 sm:gap-5">
+            {/* 5-Tab Bar matching cartly-lab/cartly/src/components/dashboard/settings-view.tsx */}
+            <div className="flex flex-wrap gap-1.5 rounded-[14px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-1.5">
+              {(
+                [
+                  { id: "store-profile", label: "Store profile" },
+                  { id: "e2ee-key-vault", label: "E2EE Key Vault" },
+                  { id: "web-notifications", label: "Notifications" },
+                  { id: "fiber-status", label: "Fiber status" },
+                  { id: "email-delivery-log", label: "Email log" },
+                ] as const
+              ).map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setSettingsTab(t.id)}
+                  className={`cursor-pointer rounded-[10px] px-3.5 py-2 text-[13px] font-semibold transition-colors ${
+                    settingsTab === t.id
+                      ? "bg-[var(--ct-accent)] text-[var(--ct-accent-ink)]"
+                      : "text-[var(--ct-muted)] hover:bg-[var(--ct-surface-2)] hover:text-[var(--ct-text)]"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
             </div>
-            <input
-              type="text"
-              readOnly
-              value="https://fnn.nusantara-studio.example/rpc"
-              className="mt-4 h-10 w-full rounded-[10px] border border-[var(--ct-border)] bg-[var(--ct-bg)] px-3 font-mono text-xs"
-            />
-          </Card>
+
+            {settingsTab === "store-profile" && (
+              <Card className="max-w-3xl p-6">
+                <div className="flex items-start gap-3">
+                  <IconBox name="settings" tint="accent" />
+                  <div>
+                    <h2 className="text-[15px] font-semibold">Store profile &amp; BYO-FNN RPC</h2>
+                    <p className="text-[13px] text-[var(--ct-muted)]">
+                      Update your merchant display name, default Nervos payout wallet, or custom
+                      Fiber Node RPC URL.
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="text-[12px] font-medium text-[var(--ct-muted)]">
+                      Store name
+                    </label>
+                    <input
+                      type="text"
+                      defaultValue="Nusantara Studio"
+                      className="mt-1.5 h-11 w-full rounded-[12px] border border-[var(--ct-border)] bg-[var(--ct-bg)] px-3.5 text-[13px]"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[12px] font-medium text-[var(--ct-muted)]">
+                      Contact email
+                    </label>
+                    <input
+                      type="email"
+                      defaultValue="merchant@cartly.demo"
+                      className="mt-1.5 h-11 w-full rounded-[12px] border border-[var(--ct-border)] bg-[var(--ct-bg)] px-3.5 text-[13px]"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="text-[12px] font-medium text-[var(--ct-muted)]">
+                      Payout wallet (Nervos Pudge ckt1…)
+                    </label>
+                    <input
+                      type="text"
+                      defaultValue="ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqf9k8v2m"
+                      className="mt-1.5 h-11 w-full rounded-[12px] border border-[var(--ct-border)] bg-[var(--ct-bg)] px-3.5 font-mono text-xs"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="text-[12px] font-medium text-[var(--ct-muted)]">
+                      Custom HTTPS Fiber Node RPC (BYO-FNN)
+                    </label>
+                    <input
+                      type="text"
+                      defaultValue="https://fnn.nusantara-studio.example/rpc"
+                      className="mt-1.5 h-11 w-full rounded-[12px] border border-[var(--ct-border)] bg-[var(--ct-bg)] px-3.5 font-mono text-xs"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="mt-5 inline-flex h-10 items-center rounded-[10px] bg-[var(--ct-accent)] px-4 text-[13px] font-semibold text-[var(--ct-accent-ink)] hover:bg-[var(--ct-accent-hover)] cursor-pointer"
+                >
+                  Save store settings
+                </button>
+              </Card>
+            )}
+
+            {settingsTab === "e2ee-key-vault" && (
+              <Card className="max-w-3xl p-6">
+                <div className="flex items-start gap-3">
+                  <IconBox name="lock" tint="teal" />
+                  <div>
+                    <h2 className="text-[15px] font-semibold">Zero-Knowledge E2EE Key Vault</h2>
+                    <p className="text-[13px] text-[var(--ct-muted)]">
+                      Export and restore all product #fragment keys offline so clearing browser
+                      storage never locks you out.
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    className="inline-flex h-10 items-center rounded-[10px] bg-[var(--ct-accent)] px-4 text-[13px] font-semibold text-[var(--ct-accent-ink)] cursor-pointer"
+                  >
+                    Export Backup (.json)
+                  </button>
+                  <button
+                    type="button"
+                    className="inline-flex h-10 items-center rounded-[10px] border border-[var(--ct-border)] px-4 text-[13px] font-semibold hover:bg-[var(--ct-surface-2)] cursor-pointer"
+                  >
+                    Import Key Vault
+                  </button>
+                </div>
+              </Card>
+            )}
+
+            {settingsTab === "web-notifications" && (
+              <Card className="max-w-3xl p-6 space-y-3">
+                <h2 className="text-[15px] font-semibold">In-app &amp; email notification rules</h2>
+                {[
+                  "New settled Fiber sale",
+                  "Digital E2EE unlock verified",
+                  "Payout dispatched on Pudge",
+                  "Low channel liquidity alert",
+                ].map((label) => (
+                  <div
+                    key={label}
+                    className="flex items-center justify-between rounded-[12px] border border-[var(--ct-border)] bg-[var(--ct-bg)] px-4 py-3 text-[13px]"
+                  >
+                    <span>{label}</span>
+                    <Chip tone="success">Enabled</Chip>
+                  </div>
+                ))}
+              </Card>
+            )}
+
+            {settingsTab === "fiber-status" && (
+              <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
+                <Card className="p-5">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[14px] font-semibold">Merchant Relay Node</p>
+                    <Chip tone="success">online</Chip>
+                  </div>
+                  <p className="mt-2 font-mono text-xs text-[var(--ct-muted)]">
+                    fnn v0.5.1 · Pudge Testnet
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--ct-muted)]">3 active channels</p>
+                </Card>
+                <Card className="p-5">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[14px] font-semibold">Demo Buyer Node</p>
+                    <Chip tone="success">online</Chip>
+                  </div>
+                  <p className="mt-2 font-mono text-xs text-[var(--ct-muted)]">
+                    fnn v0.5.1 · Pudge Testnet
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--ct-muted)]">2 active channels</p>
+                </Card>
+              </div>
+            )}
+
+            {settingsTab === "email-delivery-log" && (
+              <Card className="max-w-3xl p-6">
+                <h2 className="text-[15px] font-semibold">Email delivery log</h2>
+                <p className="mt-1 text-[13px] text-[var(--ct-muted)]">
+                  Receipt and sale alerts dispatched via Resend.
+                </p>
+                <div className="mt-4 divide-y divide-[var(--ct-border)] text-xs">
+                  {CARTLY_ORDERS.slice(0, 3).map((o) => (
+                    <div key={o.id} className="flex items-center justify-between py-3">
+                      <div>
+                        <p className="font-semibold">Receipt: {o.product}</p>
+                        <p className="text-[var(--ct-muted)]">{o.email}</p>
+                      </div>
+                      <Chip tone="success">Delivered</Chip>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            )}
+          </div>
         )}
       </div>
     </div>
