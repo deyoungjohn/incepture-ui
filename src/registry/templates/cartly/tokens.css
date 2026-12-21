@@ -78,7 +78,9 @@
   color-scheme: light;
 }
 
+:root.dark:has(.ct-root),
 :root[data-theme="dark"]:has(.ct-root),
+.dark .ct-root,
 [data-theme="dark"] .ct-root,
 .ct-root[data-theme="dark"] {
   --bg: #121110;

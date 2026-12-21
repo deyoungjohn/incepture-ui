@@ -13,7 +13,6 @@ import { HostedCheckout } from "@ct/components/checkout/hosted-checkout";
 import { CopyableHash } from "@ct/components/receipt/copyable-hash";
 import { DownloadPdfButton } from "@ct/components/receipt/download-pdf-button";
 import { MintSporeCard } from "@ct/components/receipt/mint-spore-card";
-import { ReceiptBackLink } from "@ct/components/receipt/receipt-back-link";
 import { DashboardShell } from "@ct/components/dashboard/sidebar";
 import { ToastProvider } from "@ct/components/providers/toast-provider";
 import { OverviewView } from "@ct/components/dashboard/overview-view";
@@ -24,6 +23,7 @@ import { PayoutsView } from "@ct/components/dashboard/payouts-view";
 import { NotificationsView } from "@ct/components/dashboard/notifications-view";
 import { SettingsView } from "@ct/components/dashboard/settings-view";
 import type { MerchantSessionSummary } from "@ct/components/dashboard/wallet-connect-modal";
+import { handleCartlyApiRequest } from "./preview-mock-api";
 import {
   getPopulatedOverviewSnapshot,
   getPopulatedPayoutsSnapshot,
@@ -49,10 +49,10 @@ const DEMO_PRODUCTS: DemoProductCard[] = [
     type: "DIGITAL",
     title: "SEA Fintech UI Kit",
     description:
-      "Production-ready React & Tailwind component kit encrypted in the browser with AES-256-GCM before upload.",
-    priceDisplay: "10.00 CKB",
+      "Production-ready Figma + React checkout components encrypted in the browser with AES-256-GCM before upload.",
+    priceDisplay: "10.00",
     asset: "CKB",
-    fileName: "sea-fintech-ui-kit-v2.zip",
+    fileName: "sea-fintech-ui-kit-manifest.json",
     e2eeClientEncrypted: true,
     demoLinkKey: "Y2FydGx5LWRlbW8temswMQ",
     seeded: true,
@@ -62,10 +62,10 @@ const DEMO_PRODUCTS: DemoProductCard[] = [
     type: "DIGITAL",
     title: "Fiber Commerce Playbook",
     description:
-      "End-to-end engineering handbook covering HTLC settlement, preimage unlock, and Spore DOB receipts.",
-    priceDisplay: "5.00 CUSD",
+      "Complete engineering handbook covering Nervos Fiber HTLC preimages, instant cross-chain settlement, and CKB Spore DOB receipts.",
+    priceDisplay: "5.00",
     asset: "CUSD",
-    fileName: "fiber-commerce-playbook.pdf",
+    fileName: "fiber-commerce-playbook.json",
     e2eeClientEncrypted: true,
     demoLinkKey: "Y2FydGx5LWRlbW8temswMg",
     seeded: true,
@@ -95,74 +95,116 @@ function getCheckoutProduct(slug: string) {
 }
 
 function CartlyReceiptView({ orderId }: { orderId: string }) {
-  const txHash = "0x9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08";
+  const commitment = "4f5d3228d960e81c4392aa11bb22cc33dd44ee55ff6677889900aabb746bf533";
+  const sporeTx = "0x7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d";
   return (
-    <main className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-      <ReceiptBackLink slug="sea-fintech-ui-kit" e2eeClientEncrypted />
-      <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-[var(--muted)]">
-              Verified Settlement Receipt
-            </p>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-[var(--text)]">
-              SEA Fintech UI Kit
-            </h1>
-            <p className="mt-1 font-mono text-xs text-[var(--muted)]">{orderId}</p>
-          </div>
-          <span className="inline-flex items-center rounded-full bg-[var(--success-bg)] px-3 py-1 text-xs font-semibold text-[var(--success)]">
-            Settled
+    <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
+      <div className="mb-6 flex items-center justify-between">
+        <a
+          href="/templates/cartly/preview"
+          className="inline-flex items-center gap-2 font-heading text-lg font-bold text-fg"
+        >
+          <span className="grid h-8 w-8 place-items-center rounded-control bg-accent text-accent-ink">
+            C
           </span>
+          Cartly
+        </a>
+        <span className="inline-flex items-center rounded-full bg-success-bg px-3 py-1 text-xs font-semibold text-success">
+          PAID
+        </span>
+      </div>
+
+      <div className="rounded-card border border-line bg-surface p-6 sm:p-8 shadow-card">
+        <div className="border-b border-line pb-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+            Verifiable Fiber Receipt
+          </p>
+          <h1 className="mt-1 font-heading text-2xl font-bold tracking-tight text-fg">
+            Fiber Commerce Playbook
+          </h1>
+          <p className="mt-1 font-mono text-xs text-muted">{orderId}</p>
         </div>
 
-        <dl className="mt-5 divide-y divide-[var(--border)] text-sm">
-          <div className="flex justify-between py-3">
-            <dt className="text-[var(--muted)]">Amount Paid</dt>
-            <dd className="font-mono font-semibold text-[var(--text)]">10.00 CKB</dd>
+        <dl className="mt-5 divide-y divide-line text-sm">
+          <div className="flex items-center justify-between py-3">
+            <dt className="text-muted">Amount Paid</dt>
+            <dd className="font-mono font-semibold text-fg">5.00 CUSD</dd>
           </div>
-          <div className="flex justify-between py-3">
-            <dt className="text-[var(--muted)]">Merchant</dt>
-            <dd className="text-[var(--text)]">Nusantara Studio</dd>
+          <div className="flex items-center justify-between py-3">
+            <dt className="text-muted">Merchant</dt>
+            <dd className="text-fg">Nusantara Studio</dd>
           </div>
-          <div className="flex justify-between py-3">
-            <dt className="text-[var(--muted)]">Product Type</dt>
-            <dd className="font-mono text-xs text-[var(--crypto-accent)]">DIGITAL · E2EE</dd>
+          <div className="flex items-center justify-between py-3">
+            <dt className="text-muted">Product Type</dt>
+            <dd>
+              <span className="inline-flex rounded-full bg-crypto-bg px-2.5 py-0.5 text-xs font-semibold text-crypto-accent">
+                DIGITAL
+              </span>
+            </dd>
           </div>
-          <div className="flex justify-between py-3">
-            <dt className="text-[var(--muted)]">Fulfillment</dt>
-            <dd className="text-[var(--success)]">Preimage unlocked & decrypted</dd>
+          <div className="flex items-center justify-between py-3">
+            <dt className="text-muted">Fulfillment</dt>
+            <dd className="text-success">Delivered cryptographically</dd>
+          </div>
+          <div className="flex items-center justify-between py-3">
+            <dt className="text-muted">On-Chain Proof</dt>
+            <dd>
+              <a
+                href={`https://pudge.explorer.nervos.org/transaction/${sporeTx}`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-crypto-accent hover:underline"
+              >
+                View on Nervos Explorer
+              </a>
+            </dd>
+          </div>
+          <div className="flex items-center justify-between py-3">
+            <dt className="text-muted">Settled At</dt>
+            <dd className="text-fg">Dec 18, 2026, 9:18 PM UTC</dd>
           </div>
           <div className="py-3">
-            <dt className="mb-1 text-[var(--muted)]">SHA-256 Commitment</dt>
+            <dt className="mb-1.5 text-muted">Fiber Receipt Commitment (SHA-256)</dt>
             <dd>
-              <CopyableHash value={txHash} />
+              <CopyableHash value={commitment} />
             </dd>
           </div>
         </dl>
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          <DownloadPdfButton
-            data={{
-              orderId,
-              productTitle: "SEA Fintech UI Kit",
-              merchantName: "Nusantara Studio",
-              amountDisplay: "10.00 CKB",
-              asset: "CKB",
-              productType: "DIGITAL",
-              status: "SETTLED",
-              fulfillment: "Preimage unlocked & decrypted",
-              explorerUrl: `https://pudge.explorer.nervos.org/transaction/${txHash}`,
-              commitment: txHash,
-              settledAt: "2026-12-18 14:22:10 UTC",
-            }}
-          />
-        </div>
-
         <div className="mt-6">
           <MintSporeCard
             orderId={orderId}
-            initialSpore={null}
-            sporeConfigured={false}
+            initialSpore={{
+              sporeId: "0x4f5d3228d960e81c4392aa11bb22cc33dd44ee55ff6677889900aabb746bf533",
+              txHash: sporeTx,
+              ownerAddress: "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqt435c3epyrupszm7khk6weq5lrlyt52lg48ucew",
+              explorerUrl: `https://pudge.explorer.nervos.org/transaction/${sporeTx}`,
+            } as never}
+            sporeConfigured
+          />
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+          <a
+            href="/templates/cartly/preview"
+            className="inline-flex h-10 items-center rounded-control border border-line bg-surface-2 px-4 text-sm font-medium text-fg hover:bg-surface"
+          >
+            Back to Cartly
+          </a>
+          <DownloadPdfButton
+            data={{
+              orderId,
+              productTitle: "Fiber Commerce Playbook",
+              merchantName: "Nusantara Studio",
+              amountDisplay: "5.00 CUSD",
+              asset: "CUSD",
+              productType: "DIGITAL",
+              status: "PAID",
+              fulfillment: "Delivered cryptographically",
+              explorerUrl: `https://pudge.explorer.nervos.org/transaction/${sporeTx}`,
+              commitment,
+              settledAt: "Dec 18, 2026, 9:18 PM UTC",
+            }}
           />
         </div>
       </div>
@@ -257,6 +299,41 @@ function pathToSubpath(pathname: string): string[] {
 export function CartlyRealPreview({ subpath }: { subpath: string[] }) {
   const router = useRouter();
   const [activeSubpath, setActiveSubpath] = useState<string[]>(subpath);
+
+  // 1) Sync data-theme="dark" on <html> when host uses .dark class so Cartly's Dark Mode activates immediately.
+  useEffect(() => {
+    const html = document.documentElement;
+    if (!html.dataset.theme) {
+      html.dataset.theme = html.classList.contains("dark") ? "dark" : "light";
+    }
+  }, []);
+
+  // 2) Intercept Cartly relative /api/* fetches cleanly in preview mode (zero 404 HTML errors).
+  useEffect(() => {
+    const origFetch = window.fetch.bind(window);
+    window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
+      const urlStr =
+        typeof input === "string"
+          ? input
+          : input instanceof URL
+            ? input.toString()
+            : input.url;
+      const mocked = handleCartlyApiRequest(urlStr, init);
+      if (mocked) return mocked;
+      return origFetch(input, init);
+    };
+    return () => {
+      window.fetch = origFetch;
+    };
+  }, []);
+
+  // 3) Auto-supply demo E2EE #fragment key on /pay/<slug> when missing so checkout renders directly.
+  useEffect(() => {
+    if (activeSubpath[0] === "pay" && !window.location.hash) {
+      const prod = getCheckoutProduct(activeSubpath[1] || "sea-fintech-ui-kit");
+      window.history.replaceState(null, "", `${window.location.pathname}#${prod.demoLinkKey}`);
+    }
+  }, [activeSubpath]);
 
   const subpathKey = subpath.join("/");
   useEffect(() => {
