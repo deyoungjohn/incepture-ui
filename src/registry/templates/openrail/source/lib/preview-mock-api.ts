@@ -35,10 +35,11 @@ const DEMO_INVOICES = [
     amount_usd: "420.00",
     amount_due: "420000000",
     booked_total: "420000000",
+    paid_total: "420000000",
     outstanding: "0",
     surplus: "0",
     credit_total: "0",
-    due_date: NOW + 86400 * 14,
+    due_date: "2027-01-04",
     status: "Paid",
     terms_hash: "0x82c0dd15895dbb114c0d7d0e04b1123d62ec5ddacfeec9d067df71555b03edea",
     created_at: "2026-12-12T09:15:00Z",
@@ -56,10 +57,11 @@ const DEMO_INVOICES = [
     amount_usd: "386.50",
     amount_due: "386500000",
     booked_total: "0",
+    paid_total: "0",
     outstanding: "386500000",
     surplus: "0",
     credit_total: "0",
-    due_date: NOW + 86400 * 21,
+    due_date: "2027-01-11",
     status: "Issued",
     terms_hash: "0x9f1e2d3c4b5a69788796a5b4c3d2e1f00112233445566778899aabbccddeeff0",
     created_at: "2026-12-15T11:30:00Z",
@@ -77,10 +79,11 @@ const DEMO_INVOICES = [
     amount_usd: "193.50",
     amount_due: "193500000",
     booked_total: "193500000",
+    paid_total: "193500000",
     outstanding: "0",
     surplus: "0",
     credit_total: "0",
-    due_date: NOW + 86400 * 7,
+    due_date: "2026-12-28",
     status: "Paid",
     terms_hash: "0x4a5b6c7d8e9f0123456789abcdef0123456789abcdef0123456789abcdef0123",
     created_at: "2026-12-17T16:45:00Z",
@@ -215,7 +218,31 @@ export function mockOpenrailFetch(input: string, init?: RequestInit): Promise<Re
     return Promise.resolve(json(200, { data: DEMO_INVOICES, next_cursor: null }));
   }
   if (path.startsWith("/v1/invoices/")) {
-    const id = decodeURIComponent(path.slice("/v1/invoices/".length));
+    const rest = path.slice("/v1/invoices/".length);
+    if (rest.endsWith("/receipts")) {
+      const id = decodeURIComponent(rest.slice(0, -"/receipts".length));
+      const inv = DEMO_INVOICES.find((x) => x.id === id);
+      const receipts =
+        inv && inv.status === "Paid"
+          ? [
+              {
+                id: `rcpt_${id}`,
+                invoice_id: id,
+                amount: inv.amount_due,
+                asset: "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1",
+                time: inv.created_at,
+                origin_chain: inv.origin_chain,
+                origin_tx: { chain: inv.origin_chain, hash: "0x9b8c7d6e5f4a", sender: inv.debtor_account },
+                booking_tx_hash: "4wFEBE6KaMVdXU1TwH8SmdC7NGDA3q5TVEK9eP6LQqSY",
+              },
+            ]
+          : [];
+      return Promise.resolve(json(200, { data: receipts, next_cursor: null }));
+    }
+    if (rest.endsWith("/pdf")) {
+      return Promise.resolve(json(200, { filename: "invoice.pdf", content_base64: "" }));
+    }
+    const id = decodeURIComponent(rest);
     const found = DEMO_INVOICES.find((inv) => inv.id === id) ?? DEMO_INVOICES[0];
     return Promise.resolve(json(200, found));
   }

@@ -19,15 +19,7 @@ import {
   ObsidianHowItWorksPage,
 } from "./obsidian-crypto/subpages";
 import { OpenRailRealPreview } from "./openrail/openrail-preview";
-import { CartlyLanding } from "./cartly/landing-page";
-import {
-  CartlyDemoPage,
-  CartlyDocsPage,
-  CartlyFaucetPage,
-  CartlyHostedPayPage,
-  CartlyReceiptPage,
-} from "./cartly/external-pages";
-import { CartlyAppShell } from "./cartly/app-shell";
+import { CartlyRealPreview } from "./cartly/cartly-preview";
 import { TemperLanding } from "./temper/landing-page";
 import {
   TemperDemoPage,
@@ -67,14 +59,7 @@ function renderTemplatePage(slug: string, subpath: string[]) {
   }
 
   if (slug === "cartly") {
-    if (head === "") return <CartlyLanding basePath={basePath} />;
-    if (head === "demo") return <CartlyDemoPage basePath={basePath} />;
-    if (head === "faucet") return <CartlyFaucetPage basePath={basePath} />;
-    if (head === "docs") return <CartlyDocsPage basePath={basePath} />;
-    if (head === "pay") return <CartlyHostedPayPage basePath={basePath} />;
-    if (head === "receipt") return <CartlyReceiptPage basePath={basePath} />;
-    if (head === "app") return <CartlyAppShell basePath={basePath} subpath={subpath} />;
-    return <CartlyLanding basePath={basePath} />;
+    return <CartlyRealPreview subpath={subpath} />;
   }
 
   if (slug === "temper") {

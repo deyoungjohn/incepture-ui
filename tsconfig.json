@@ -20,7 +20,8 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@or/*": ["./src/registry/templates/openrail/source/*"]
+      "@or/*": ["./src/registry/templates/openrail/source/*"],
+      "@ct/*": ["./src/registry/templates/cartly/source/*"]
     }
   },
   "include": [

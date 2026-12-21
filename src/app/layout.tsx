@@ -31,6 +31,13 @@ export const metadata: Metadata = {
   description:
     "Copy-paste and CLI-importable React + Tailwind sections, UI components, and full-stack Next.js server blocks built for rapid shipping and hackathons.",
   authors: [{ name: "Young John", url: "https://incepture.dev" }],
+  icons: {
+    icon: [
+      { url: "/incepture.svg", type: "image/svg+xml" },
+      { url: "/incepture.png", type: "image/png" },
+    ],
+    apple: "/incepture.png",
+  },
   openGraph: {
     type: "website",
     url: "https://ui.incepture.dev",

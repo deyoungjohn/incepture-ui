@@ -1,94 +1,191 @@
-/* Cartly Template — Design Tokens (Warm Paper Light + Espresso Dark) */
-:root,
-.ct-root {
-  --cartly-bg: #fcfbfa;
-  --cartly-surface: #ffffff;
-  --cartly-surface-2: #f5f2ee;
-  --cartly-text: #1c1917;
-  --cartly-muted: #57534e;
-  --cartly-border: #e6e1da;
-  --cartly-accent: #e47911;
-  --cartly-accent-hover: #c9660a;
-  --cartly-accent-ink: #ffffff;
-  --cartly-accent-soft: #fff7e6;
-  --cartly-rail: #2563eb;
-  --cartly-success: #15803d;
-  --cartly-warn: #b45309;
-  --cartly-danger: #b91c1c;
-
-  --ct-bg: #fcfbfa;
-  --ct-surface: #ffffff;
-  --ct-surface-2: #f5f2ee;
-  --ct-text: #1c1917;
-  --ct-muted: #57534e;
-  --ct-border: #e6e1da;
-  --ct-accent: #e47911;
-  --ct-accent-hover: #c9660a;
-  --ct-accent-ink: #ffffff;
-  --ct-accent-text: #b85d08;
-  --ct-accent-container: #fff7e6;
-  --ct-crypto: #2563eb;
-  --ct-crypto-bg: #eff6ff;
-  --ct-success: #15803d;
-  --ct-success-bg: #ecfdf3;
-  --ct-warn: #b45309;
-  --ct-warn-bg: #fef7e6;
-  --ct-danger: #b91c1c;
-  --ct-danger-bg: #fef2f2;
-  --ct-heat-0: #efeae4;
-  --ct-heat-1: #fde6bd;
-  --ct-heat-2: #fbcc7c;
-  --ct-heat-3: #f5ad3c;
-  --ct-heat-4: #e47911;
-  --ct-heat-5: #2563eb;
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/cartly/DMSans-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
-.dark,
-[data-theme="dark"],
-.dark .ct-root {
-  --cartly-bg: #121110;
-  --cartly-surface: #1c1917;
-  --cartly-surface-2: #262320;
-  --cartly-text: #faf8f5;
-  --cartly-muted: #b8b0a6;
-  --cartly-border: #332f2b;
-  --cartly-accent: #ff9900;
-  --cartly-accent-hover: #ffad33;
-  --cartly-accent-ink: #121110;
-  --cartly-accent-soft: #2c200e;
-  --cartly-rail: #60a5fa;
-  --cartly-success: #4ade80;
-  --cartly-warn: #fbbf24;
-  --cartly-danger: #f87171;
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/cartly/Figtree-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
 
-  --ct-bg: #121110;
-  --ct-surface: #1c1917;
-  --ct-surface-2: #262320;
-  --ct-text: #faf8f5;
-  --ct-muted: #b8b0a6;
-  --ct-border: #332f2b;
-  --ct-accent: #ff9900;
-  --ct-accent-hover: #ffad33;
-  --ct-accent-ink: #121110;
-  --ct-accent-text: #ffb84d;
-  --ct-accent-container: #2c200e;
-  --ct-crypto: #60a5fa;
-  --ct-crypto-bg: rgba(96, 165, 250, 0.14);
-  --ct-success: #4ade80;
-  --ct-success-bg: rgba(74, 222, 128, 0.15);
-  --ct-warn: #fbbf24;
-  --ct-warn-bg: rgba(251, 191, 36, 0.14);
-  --ct-danger: #f87171;
-  --ct-danger-bg: rgba(248, 113, 113, 0.15);
-  --ct-heat-0: #262320;
-  --ct-heat-1: #3b2a12;
-  --ct-heat-2: #664415;
-  --ct-heat-3: #a6690c;
-  --ct-heat-4: #ff9900;
-  --ct-heat-5: #60a5fa;
+/**
+ * Cartly exact design tokens (from src/app/globals.css @ f45d063).
+ * Scoped to :root:has(.ct-root) so portaled modals/popovers inherit Cartly's tokens too.
+ */
+:root:has(.ct-root),
+.ct-root {
+  --font-dm-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-figtree: "Figtree", ui-sans-serif, system-ui, sans-serif;
+
+  --bg: #fcfbfa;
+  --surface: #ffffff;
+  --surface-2: #f5f2ee;
+  --text: #1c1917;
+  --muted: #57534e;
+  --muted-soft: #8a8179;
+  --border: #e6e1da;
+
+  --accent: #e47911;
+  --accent-hover: #c9660a;
+  --accent-ink: #ffffff;
+  --accent-text: #b85d08;
+  --accent-container: #fff7e6;
+
+  --crypto-accent: #2563eb;
+  --crypto-bg: #eff6ff;
+
+  --success: #15803d;
+  --success-bg: #ecfdf3;
+  --warn: #b45309;
+  --warn-bg: #fef7e6;
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+  --info: #2563eb;
+  --info-bg: #eff6ff;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --control-radius: 10px;
+  --card-radius: 22px;
+  --card-shadow: 0 1px 2px rgb(28 25 23 / 0.05);
+
+  --chart-1: #2563eb;
+  --chart-2: #e47911;
+  --chart-3: #15803d;
+  --chart-4: #b45309;
+  --chart-muted: #e6e1da;
+
+  --heat-0: #efeae4;
+  --heat-1: #fde6bd;
+  --heat-2: #fbcc7c;
+  --heat-3: #f5ad3c;
+  --heat-4: #e47911;
+  --heat-5: #2563eb;
+
+  --radius-card: 16px;
+  --pop-bg: rgb(255 255 255 / 0.94);
+  --pop-blur: blur(10px);
+  --pop-bg-fallback: rgb(255 255 255 / 0.98);
+  --edge: rgb(15 23 42 / 0.14);
+  --pop-top-light: rgb(255 255 255 / 0.7);
+  --pop-drop: rgb(15 23 42 / 0.22);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"]:has(.ct-root),
+[data-theme="dark"] .ct-root,
+.ct-root[data-theme="dark"] {
+  --bg: #121110;
+  --surface: #1c1917;
+  --surface-2: #262320;
+  --text: #faf8f5;
+  --muted: #b8b0a6;
+  --muted-soft: #877f76;
+  --border: #332f2b;
+
+  --accent: #ff9900;
+  --accent-hover: #ffad33;
+  --accent-ink: #121110;
+  --accent-text: #ffb84d;
+  --accent-container: #2c200e;
+
+  --crypto-accent: #60a5fa;
+  --crypto-bg: rgb(96 165 250 / 0.14);
+
+  --success: #4ade80;
+  --success-bg: rgb(74 222 128 / 0.15);
+  --warn: #fbbf24;
+  --warn-bg: rgb(251 191 36 / 0.14);
+  --danger: #f87171;
+  --danger-bg: rgb(248 113 113 / 0.15);
+  --info: #60a5fa;
+  --info-bg: rgb(96 165 250 / 0.14);
+
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.45);
+
+  --chart-1: #60a5fa;
+  --chart-2: #ff9900;
+  --chart-3: #4ade80;
+  --chart-4: #fbbf24;
+  --chart-muted: #332f2b;
+
+  --heat-0: #262320;
+  --heat-1: #3b2a12;
+  --heat-2: #664415;
+  --heat-3: #a6690c;
+  --heat-4: #ff9900;
+  --heat-5: #60a5fa;
+
+  --pop-bg: rgb(28 25 23 / 0.96);
+  --pop-blur: blur(10px);
+  --pop-bg-fallback: rgb(28 25 23 / 0.98);
+  --edge: rgb(255 255 255 / 0.14);
+  --pop-top-light: rgb(255 255 255 / 0.1);
+  --pop-drop: rgb(0 0 0 / 0.7);
+
+  color-scheme: dark;
+}
+
+.ct-root {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-figtree);
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+.ct-root h1,
+.ct-root h2,
+.ct-root h3,
+.ct-root h4 {
+  font-family: var(--font-dm-sans);
 }
 
 .ct-root ::selection {
-  background-color: #e47911;
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.ct-root .glass {
+  position: relative;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--edge);
+  background: var(--pop-bg);
+  backdrop-filter: var(--pop-blur);
+  box-shadow:
+    inset 0 1px 0 var(--pop-top-light),
+    0 24px 60px -28px var(--pop-drop);
+}
+
+@keyframes beui-dot-matrix-wave {
+  0%, 100% { opacity: 0.2; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.ct-root .beui-dot-matrix-cell {
+  animation-name: beui-dot-matrix-wave;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.ct-root .cartly-desktop-sidebar {
+  display: none;
+}
+.ct-root .cartly-mobile-nav {
+  display: block;
+}
+@media (min-width: 1024px) {
+  .ct-root .cartly-desktop-sidebar {
+    display: block !important;
+  }
+  .ct-root .cartly-mobile-nav {
+    display: none !important;
+  }
 }

@@ -19,24 +19,11 @@ export function SiteHeader() {
           href="/"
           className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.025em] text-[var(--ink)] shrink-0"
         >
-          <svg
-            className="h-5 w-5 text-[var(--accent)]"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <rect
-              x="2.5"
-              y="2.5"
-              width="19"
-              height="19"
-              rx="5.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              opacity="0.38"
-            />
-            <circle cx="12" cy="12" r="4" fill="currentColor" />
-          </svg>
+          <img
+            src="/incepture.svg"
+            alt="Incepture"
+            className="h-6 w-6 shrink-0 object-contain"
+          />
           <span>
             <span className="font-mono text-xs text-[var(--accent)] mr-1">ui.</span>
             incepture
