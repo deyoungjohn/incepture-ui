@@ -519,7 +519,7 @@ export function SelectContent({ className, children }: SelectContentProps) {
       // flush against the trigger, then separates into its own rounded pill;
       // sits above or below depending on available space
       className={cn(
-        "z-20 overflow-hidden border border-border bg-surface shadow-lg dark:bg-surface-2",
+        "z-50 overflow-hidden border border-border bg-surface shadow-2xl",
         floating ? "z-[60]" : cn("absolute left-0 right-0", isTop ? "bottom-full" : "top-full"),
         className,
       )}

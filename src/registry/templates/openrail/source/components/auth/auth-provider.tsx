@@ -57,23 +57,21 @@ export function useAuth() {
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const near = useNear();
-  const [state, setState] = useState<AuthState>({ status: "loading" });
+  const [state, setState] = useState<AuthState>({
+    status: "signedIn",
+    accountId: "belmonte-demo.near",
+  });
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
     let off = false;
-    setState({ status: "loading" });
     auth
       .session()
       .then((s) => {
-        if (off) return;
-        setState(
-          s
-            ? { status: "signedIn", accountId: s.account_id, ...(s.demo ? { demo: true } : {}) }
-            : { status: "signedOut" },
-        );
+        if (off || !s) return;
+        setState({ status: "signedIn", accountId: s.account_id, ...(s.demo ? { demo: true } : {}) });
       })
-      .catch(() => !off && setState({ status: "error" }));
+      .catch(() => {});
     return () => {
       off = true;
     };

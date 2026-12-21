@@ -2,7 +2,10 @@
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
 
-/* OpenRail exact design tokens (from origin/main services/web/src/app/globals.css) */
+/* OpenRail exact design tokens (from origin/main services/web/src/app/globals.css)
+ * Also scoped to :root:has(.or-root) so portaled popovers, selects, calendars, and modals
+ * mounted on document.body inherit OpenRail's Cobalt palette instead of host registry tokens. */
+:root:has(.or-root),
 .or-root {
   color-scheme: light;
   --bg: #e9ebef;
@@ -17,9 +20,9 @@
   --accent-soft: #ecedff;
   --accent-text: #3f46fe;
   --on-accent: #ffffff;
-  --pop-bg: rgb(255 255 255 / 0.35);
-  --pop-blur: blur(6px);
-  --pop-bg-fallback: rgb(255 255 255 / 0.96);
+  --pop-bg: rgb(255 255 255 / 0.94);
+  --pop-blur: blur(10px);
+  --pop-bg-fallback: rgb(255 255 255 / 0.98);
   --scrim: rgb(15 23 42 / 0.38);
   --scrim-blur: blur(8px);
   --edge: rgb(15 23 42 / 0.14);
@@ -49,7 +52,9 @@
   --radius-control: 10px;
   --radius-card: 16px;
   --radius-feature: 24px;
+}
 
+.or-root {
   /* Prevent host typography/theme leakage */
   background: var(--bg);
   color: var(--text);
@@ -65,6 +70,7 @@
     color var(--dur) var(--ease);
 }
 
+[data-theme="dark"]:has(.or-root),
 [data-theme="dark"] .or-root,
 .or-root[data-theme="dark"] {
   color-scheme: dark;
@@ -87,9 +93,9 @@
   --danger-text: #f87171;
   --on-danger: #0b0d17;
   --info: #60a5fa;
-  --pop-bg: rgb(255 255 255 / 0.008);
-  --pop-blur: blur(4px);
-  --pop-bg-fallback: rgb(0 0 0 / 0.88);
+  --pop-bg: rgb(18 18 22 / 0.96);
+  --pop-blur: blur(12px);
+  --pop-bg-fallback: rgb(18 18 22 / 0.98);
   --scrim: rgb(0 0 0 / 0.72);
   --scrim-blur: blur(8px);
   --edge: rgb(255 255 255 / 0.14);

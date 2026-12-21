@@ -1,7 +1,7 @@
 "use client";
 
 import "./tokens.css";
-import { useCallback, type MouseEvent } from "react";
+import { useCallback, useEffect, useState, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import { OPENRAIL_PREVIEW_BASE, prefixOpenrailHref } from "@or/lib/preview-next-link";
 import { Providers } from "@or/components/providers";
@@ -116,8 +116,32 @@ function renderRoute(subpath: string[]) {
   return <LandingPage />;
 }
 
+function pathToSubpath(pathname: string): string[] {
+  const rel = pathname.startsWith(OPENRAIL_PREVIEW_BASE)
+    ? pathname.slice(OPENRAIL_PREVIEW_BASE.length)
+    : pathname;
+  return rel.split("/").filter(Boolean);
+}
+
 export function OpenRailRealPreview({ subpath }: { subpath: string[] }) {
   const router = useRouter();
+  const [activeSubpath, setActiveSubpath] = useState<string[]>(subpath);
+
+  // Sync when Next.js route prop updates (e.g. external navigation or route switcher).
+  const subpathKey = subpath.join("/");
+  useEffect(() => {
+    setActiveSubpath(subpath);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subpathKey]);
+
+  // Handle browser back/forward seamlessly inside /app/*.
+  useEffect(() => {
+    const onPop = () => {
+      setActiveSubpath(pathToSubpath(window.location.pathname));
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   const handleClickCapture = useCallback(
     (e: MouseEvent<HTMLDivElement>) => {
@@ -127,19 +151,31 @@ export function OpenRailRealPreview({ subpath }: { subpath: string[] }) {
       const target = e.target as HTMLElement | null;
       const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
-      const href = anchor.getAttribute("href");
-      if (!href || !href.startsWith("/") || href.startsWith(OPENRAIL_PREVIEW_BASE)) return;
-      const prefixed = prefixOpenrailHref(href);
-      if (prefixed === href) return;
-      e.preventDefault();
-      router.push(prefixed);
+      const rawHref = anchor.getAttribute("href");
+      if (!rawHref || !rawHref.startsWith("/")) return;
+      const prefixed = prefixOpenrailHref(rawHref);
+      const nextPath = prefixed.split("#")[0]?.split("?")[0] ?? prefixed;
+      const nextSubpath = pathToSubpath(nextPath);
+
+      // Instant in-place transitions inside /app/* so AppShell stays mounted with zero blank flash.
+      if (activeSubpath[0] === "app" && nextSubpath[0] === "app") {
+        e.preventDefault();
+        window.history.pushState(null, "", prefixed);
+        setActiveSubpath(nextSubpath);
+        return;
+      }
+
+      if (prefixed !== rawHref) {
+        e.preventDefault();
+        router.push(prefixed);
+      }
     },
-    [router],
+    [activeSubpath, router],
   );
 
   return (
     <div className="or-root" onClickCapture={handleClickCapture}>
-      <Providers>{renderRoute(subpath)}</Providers>
+      <Providers>{renderRoute(activeSubpath)}</Providers>
     </div>
   );
 }

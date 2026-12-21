@@ -30,9 +30,12 @@ const DEMO_INVOICES = [
     invoice_number: "INV-2026-1042",
     claim_account: "c-1.openrail.near",
     debtor_name: "Northwind Studio",
+    debtor_legal_name: "Northwind Studio",
     debtor_account: "0x53C5D39A5828BaDf817E40f22d75d96D731f8239",
+    amount_usd: "420.00",
     amount_due: "420000000",
     booked_total: "420000000",
+    outstanding: "0",
     surplus: "0",
     credit_total: "0",
     due_date: NOW + 86400 * 14,
@@ -48,9 +51,12 @@ const DEMO_INVOICES = [
     invoice_number: "INV-2026-1043",
     claim_account: "c-2.openrail.near",
     debtor_name: "Spectra Labs",
+    debtor_legal_name: "Spectra Labs",
     debtor_account: "spectra.near",
+    amount_usd: "386.50",
     amount_due: "386500000",
     booked_total: "0",
+    outstanding: "386500000",
     surplus: "0",
     credit_total: "0",
     due_date: NOW + 86400 * 21,
@@ -66,9 +72,12 @@ const DEMO_INVOICES = [
     invoice_number: "INV-2026-1044",
     claim_account: "c-3.openrail.near",
     debtor_name: "Harbor Freight Co",
+    debtor_legal_name: "Harbor Freight Co",
     debtor_account: "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
+    amount_usd: "193.50",
     amount_due: "193500000",
     booked_total: "193500000",
+    outstanding: "0",
     surplus: "0",
     credit_total: "0",
     due_date: NOW + 86400 * 7,
@@ -78,6 +87,17 @@ const DEMO_INVOICES = [
     pay_url: "/pay/c-3",
     origin_chain: "solana",
   },
+];
+
+const DEMO_EVENTS = [
+  { id: "1048", type: "booked", created: NOW - 1800 },
+  { id: "1047", type: "distributed", created: NOW - 1740 },
+  { id: "1046", type: "ack", created: NOW - 7200 },
+  { id: "1045", type: "issue", created: NOW - 86400 },
+  { id: "1044", type: "booked", created: NOW - 86400 * 2 },
+  { id: "1043", type: "storage_sponsored", created: NOW - 86400 * 2 - 300 },
+  { id: "1042", type: "nft_transfer", created: NOW - 86400 * 3 },
+  { id: "1041", type: "issue", created: NOW - 86400 * 4 },
 ];
 
 const DEMO_PAYMENTS = [
@@ -326,6 +346,16 @@ export function mockOpenrailFetch(input: string, init?: RequestInit): Promise<Re
         next_cursor: null,
       }),
     );
+  }
+  if (path === "/v1/events") {
+    let typeFilter: string | null = null;
+    try {
+      typeFilter = new URL(input).searchParams.get("type");
+    } catch {
+      typeFilter = null;
+    }
+    const filtered = typeFilter ? DEMO_EVENTS.filter((e) => e.type === typeFilter) : DEMO_EVENTS;
+    return Promise.resolve(json(200, { data: filtered, next_cursor: null }));
   }
   if (path === "/v1/webhook_endpoints") {
     return Promise.resolve(
