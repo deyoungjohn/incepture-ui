@@ -25,9 +25,9 @@ import { NotificationsView } from "@ct/components/dashboard/notifications-view";
 import { SettingsView } from "@ct/components/dashboard/settings-view";
 import type { MerchantSessionSummary } from "@ct/components/dashboard/wallet-connect-modal";
 import {
-  getInitialOverviewSnapshot,
-  getInitialPayoutsSnapshot,
-} from "@ct/lib/dashboard/mock-data";
+  getPopulatedOverviewSnapshot,
+  getPopulatedPayoutsSnapshot,
+} from "./preview-snapshots";
 
 const DEMO_SESSION: MerchantSessionSummary = {
   authenticated: true,
@@ -175,17 +175,17 @@ function renderAppRoute(subpath: string[]) {
   const s2 = subpath[2] ?? "";
 
   if (s1 === "" || s1 === "overview") {
-    return <OverviewView snapshot={getInitialOverviewSnapshot()} />;
+    return <OverviewView snapshot={getPopulatedOverviewSnapshot()} />;
   }
   if (s1 === "products") {
     if (s2 === "new") return <NewProductForm />;
     return <ProductsView />;
   }
   if (s1 === "sales" || s1 === "payments") {
-    return <PaymentsView snapshot={getInitialOverviewSnapshot()} />;
+    return <PaymentsView snapshot={getPopulatedOverviewSnapshot()} />;
   }
   if (s1 === "payouts") {
-    return <PayoutsView snapshot={getInitialPayoutsSnapshot()} />;
+    return <PayoutsView snapshot={getPopulatedPayoutsSnapshot()} />;
   }
   if (s1 === "notifications") {
     return <NotificationsView />;
@@ -193,7 +193,7 @@ function renderAppRoute(subpath: string[]) {
   if (s1 === "settings") {
     return <SettingsView />;
   }
-  return <OverviewView snapshot={getInitialOverviewSnapshot()} />;
+  return <OverviewView snapshot={getPopulatedOverviewSnapshot()} />;
 }
 
 function renderRoute(subpath: string[]) {
