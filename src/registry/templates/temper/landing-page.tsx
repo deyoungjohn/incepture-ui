@@ -616,6 +616,144 @@ const FAQS = [
   },
 ];
 
+export function TemperMarketingNav({
+  basePath = "/templates/temper/preview",
+  activeTab = "home",
+}: {
+  basePath?: string;
+  activeTab?: "home" | "stats" | "demo" | "for-traders" | "docs";
+}) {
+  const tabs = [
+    { id: "home" as const, label: "Home", href: basePath },
+    { id: "stats" as const, label: "Stats", href: `${basePath}/stats` },
+    { id: "demo" as const, label: "Demo", href: `${basePath}/demo` },
+    { id: "for-traders" as const, label: "For Traders", href: `${basePath}/for-traders` },
+    { id: "docs" as const, label: "Docs", href: `${basePath}/docs` },
+  ];
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-[var(--tp-border)] bg-[var(--tp-bg)]/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <Link href={basePath} className="flex items-center gap-2.5">
+          <TemperLogoMark />
+          <span className="text-[15px] font-semibold tracking-[-0.02em]">Temper</span>
+        </Link>
+
+        <nav
+          aria-label="Primary"
+          className="hidden items-center gap-1 rounded-full border border-[var(--tp-border)] bg-[var(--tp-surface)] p-1 md:flex"
+        >
+          {tabs.map((tab) => (
+            <Link
+              key={tab.id}
+              href={tab.href}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                tab.id === activeTab
+                  ? "bg-[var(--tp-accent)] text-[var(--tp-accent-ink)]"
+                  : "text-[var(--tp-muted)] hover:text-[var(--tp-text)]"
+              }`}
+            >
+              {tab.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
+          <Link
+            href={`${basePath}/app`}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--tp-accent)] px-4 text-xs font-semibold text-[var(--tp-accent-ink)] transition-colors hover:bg-[var(--tp-accent-hover)]"
+          >
+            Launch App
+          </Link>
+        </div>
+      </div>
+
+      <div className="flex justify-center border-t border-[var(--tp-border)]/60 px-4 py-2 md:hidden">
+        <div className="flex items-center gap-1 rounded-full border border-[var(--tp-border)] bg-[var(--tp-surface)] p-1">
+          {tabs.map((tab) => (
+            <Link
+              key={tab.id}
+              href={tab.href}
+              className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                tab.id === activeTab
+                  ? "bg-[var(--tp-accent)] text-[var(--tp-accent-ink)]"
+                  : "text-[var(--tp-muted)]"
+              }`}
+            >
+              {tab.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export function TemperMarketingFooter({
+  basePath = "/templates/temper/preview",
+}: {
+  basePath?: string;
+}) {
+  return (
+    <footer className="border-t border-[var(--tp-border)] bg-[var(--tp-bg)]">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid gap-10 md:grid-cols-5">
+          <div className="md:col-span-2">
+            <Link href={basePath} className="flex items-center gap-2.5">
+              <TemperLogoMark />
+              <span className="text-[15px] font-semibold tracking-[-0.02em]">Temper</span>
+            </Link>
+            <p className="mt-3 max-w-xs text-xs leading-relaxed text-[var(--tp-muted)]">
+              Solana Tokenized Equities Pine Script Engine &amp; Risk Terminal. Stress-test
+              strategies on real CLMM liquidity before risking a single USDC.
+            </p>
+            <p className="mt-4 text-[11px] text-[var(--tp-muted)]">
+              Market data powered by CoinGecko API · Execution: Jupiter Swap V1 + Solana Anchor
+              Firewall + SPL Memo v2
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-medium">Product</h3>
+            <ul className="mt-3 space-y-1 text-xs text-[var(--tp-muted)]">
+              <li><Link href={`${basePath}/app`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Terminal</Link></li>
+              <li><Link href={`${basePath}/demo`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Interactive Demo</Link></li>
+              <li><Link href={`${basePath}/stats`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Live Stats</Link></li>
+              <li><Link href={`${basePath}/app/markets`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Equity Markets</Link></li>
+              <li><Link href={`${basePath}/app/firewall`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Risk Firewall</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-medium">Traders</h3>
+            <ul className="mt-3 space-y-1 text-xs text-[var(--tp-muted)]">
+              <li><Link href={`${basePath}/for-traders`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Why Temper</Link></li>
+              <li><Link href={`${basePath}/app/strategies`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Pine Presets</Link></li>
+              <li><Link href={`${basePath}/app/passports`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Strategy Passports</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-medium">Learn</h3>
+            <ul className="mt-3 space-y-1 text-xs text-[var(--tp-muted)]">
+              <li><Link href={`${basePath}/docs`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Docs</Link></li>
+              <li><Link href={`${basePath}/passport`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Sample Passport</Link></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--tp-border)] pt-6 text-[11px] text-[var(--tp-muted)]">
+          <span>
+            © 2026 Temper. Non-custodial Solana tokenized equities risk infrastructure.
+          </span>
+          <span>Non-custodial Anchor Risk Firewall · 0% protocol fees</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 export function TemperLanding({
   basePath = "/templates/temper/preview",
   heroOnly = false,
@@ -630,46 +768,7 @@ export function TemperLanding({
   return (
     <div className="tp-root min-h-screen bg-[var(--tp-bg)] text-[var(--tp-text)] antialiased">
       {/* 1. Sticky Navbar */}
-      <header className="sticky top-0 z-40 border-b border-[var(--tp-border)] bg-[var(--tp-bg)]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link href={basePath} className="flex items-center gap-2.5">
-            <TemperLogoMark />
-            <span className="text-[15px] font-semibold tracking-[-0.02em]">Temper</span>
-          </Link>
-
-          <nav aria-label="Primary" className="hidden items-center gap-1 rounded-full border border-[var(--tp-border)] bg-[var(--tp-surface)] p-1 md:flex">
-            {[
-              { label: "Home", href: basePath, active: true },
-              { label: "Stats", href: "#stats" },
-              { label: "Demo", href: `${basePath}/demo` },
-              { label: "Passport", href: `${basePath}/passport` },
-              { label: "For Traders", href: "#why-temper" },
-            ].map((tab) => (
-              <Link
-                key={tab.label}
-                href={tab.href}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                  tab.active
-                    ? "bg-[var(--tp-accent)] text-[var(--tp-accent-ink)]"
-                    : "text-[var(--tp-muted)] hover:text-[var(--tp-text)]"
-                }`}
-              >
-                {tab.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2.5">
-            <ThemeToggle />
-            <Link
-              href={`${basePath}/app`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--tp-accent)] px-4 text-xs font-semibold text-[var(--tp-accent-ink)] transition-colors hover:bg-[var(--tp-accent-hover)]"
-            >
-              Launch App
-            </Link>
-          </div>
-        </div>
-      </header>
+      <TemperMarketingNav basePath={basePath} activeTab="home" />
 
       {/* 2. Hero + Theme-Aware Overview Workspace Preview */}
       <section className="relative border-b border-[var(--tp-border)] bg-[var(--tp-bg)] pb-20 pt-16 sm:pt-20">
@@ -955,61 +1054,7 @@ export function TemperLanding({
           <TemperClosingCta />
 
           {/* 12. Footer */}
-          <footer className="border-t border-[var(--tp-border)] bg-[var(--tp-bg)]">
-            <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-              <div className="grid gap-10 md:grid-cols-5">
-                <div className="md:col-span-2">
-                  <Link href={basePath} className="flex items-center gap-2.5">
-                    <TemperLogoMark />
-                    <span className="text-[15px] font-semibold tracking-[-0.02em]">Temper</span>
-                  </Link>
-                  <p className="mt-3 max-w-xs text-xs leading-relaxed text-[var(--tp-muted)]">
-                    Solana Tokenized Equities Pine Script Engine &amp; Risk Terminal. Stress-test
-                    strategies on real CLMM liquidity before risking a single USDC.
-                  </p>
-                  <p className="mt-4 text-[11px] text-[var(--tp-muted)]">
-                    Market data powered by CoinGecko API · Execution: Jupiter Swap V1 + Solana
-                    Anchor Firewall + SPL Memo v2
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="text-xs font-medium">Product</h3>
-                  <ul className="mt-3 space-y-1 text-xs text-[var(--tp-muted)]">
-                    <li><Link href={`${basePath}/app`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Terminal</Link></li>
-                    <li><Link href={`${basePath}/demo`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Interactive Demo</Link></li>
-                    <li><Link href="#stats" className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Live Stats</Link></li>
-                    <li><Link href={`${basePath}/app/markets`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Equity Markets</Link></li>
-                    <li><Link href={`${basePath}/app/firewall`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Risk Firewall</Link></li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="text-xs font-medium">Traders</h3>
-                  <ul className="mt-3 space-y-1 text-xs text-[var(--tp-muted)]">
-                    <li><Link href="#why-temper" className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Why Temper</Link></li>
-                    <li><Link href={`${basePath}/app/strategies`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Pine Presets</Link></li>
-                    <li><Link href={`${basePath}/app/passports`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Strategy Passports</Link></li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="text-xs font-medium">Learn</h3>
-                  <ul className="mt-3 space-y-1 text-xs text-[var(--tp-muted)]">
-                    <li><Link href={`${basePath}/passport`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Sample Passport</Link></li>
-                    <li><Link href={`${basePath}/app/backtester`} className="inline-flex min-h-6 items-center hover:text-[var(--tp-text)]">Backtester</Link></li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--tp-border)] pt-6 text-[11px] text-[var(--tp-muted)]">
-                <span>
-                  © 2026 Temper. Non-custodial Solana tokenized equities risk infrastructure.
-                </span>
-                <span>Non-custodial Anchor Risk Firewall · 0% protocol fees</span>
-              </div>
-            </div>
-          </footer>
+          <TemperMarketingFooter basePath={basePath} />
         </>
       )}
     </div>

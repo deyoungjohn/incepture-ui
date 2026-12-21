@@ -241,7 +241,7 @@ function OpenRailGlobe() {
     let cancelled = false;
     void (async () => {
       const [THREE, world] = await Promise.all([
-        import("three"),
+        import("three/webgpu"),
         import("@/registry/openrail-globe/world.js"),
       ]);
       if (cancelled || canvas.current === null) return;
@@ -843,6 +843,247 @@ const QA = [
   },
 ];
 
+export function OpenRailNav({ basePath = "/templates/openrail/preview" }: { basePath?: string }) {
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobile, setMobile] = useState(false);
+
+  const menus = [
+    {
+      label: "Features",
+      items: [
+        { label: "All features", href: `${basePath}/features`, note: "Everything Openrail does, screen by screen" },
+        { label: "Invoices", href: `${basePath}/features#invoices`, note: "Bill a client; they pay from any chain" },
+        { label: "Checkout", href: `${basePath}/checkout`, note: "A hosted stablecoin checkout for stores" },
+        { label: "Confidential payouts", href: `${basePath}/features#confidential`, note: "A balance only you can see" },
+        { label: "Agent MCP", href: `${basePath}/agents`, note: "Let an AI agent issue and track payments" },
+      ],
+    },
+    {
+      label: "Use cases",
+      items: [
+        { label: "Shopify", href: `${basePath}/use-cases#shopify`, note: "The Shopify app, proven on a real store" },
+        { label: "WooCommerce", href: `${basePath}/use-cases#woocommerce`, note: "The WordPress plugin, proven on a real store" },
+      ],
+    },
+    {
+      label: "Developers",
+      items: [
+        { label: "Overview", href: `${basePath}/developers`, note: "Quickstart, API and docs on one page" },
+        { label: "API reference", href: `${basePath}/docs`, note: "OpenAPI 3.1, every route" },
+        { label: "Documentation", href: `${basePath}/docs`, note: "How it is built, part by part" },
+        { label: "Live Receipt", href: `${basePath}/receipt`, note: "Cryptographic payment receipt page" },
+      ],
+    },
+  ];
+
+  return (
+    <div className="sticky top-0 z-40 px-2 pt-2 sm:px-4 sm:pt-3">
+      <header
+        className="relative mx-auto flex h-16 max-w-[1240px] items-center gap-6 rounded-full border border-[var(--or-glass-border)] px-3 backdrop-blur-md sm:px-4"
+        style={{ backgroundColor: "var(--or-glass-bg)" }}
+      >
+        <Link href={basePath} aria-label="Openrail home" className="shrink-0">
+          <Brand className="h-8 w-auto" />
+        </Link>
+
+        <nav aria-label="Main" className="mx-auto hidden items-center gap-1 rounded-full p-1 lg:flex">
+          {menus.map((m) => (
+            <div
+              key={m.label}
+              className="relative"
+              onMouseEnter={() => setOpenMenu(m.label)}
+              onMouseLeave={() => setOpenMenu((o) => (o === m.label ? null : o))}
+            >
+              <button
+                type="button"
+                aria-expanded={openMenu === m.label}
+                onClick={() => setOpenMenu((o) => (o === m.label ? null : m.label))}
+                className={`flex h-10 items-center gap-1 rounded-full px-4 text-[14px] font-medium transition-colors cursor-pointer ${
+                  openMenu === m.label
+                    ? "bg-[var(--or-accent)] text-[var(--or-on-accent)]"
+                    : "text-[var(--or-text)] hover:bg-[var(--or-surface-2)]"
+                }`}
+              >
+                {m.label}
+                <ChevronDown
+                  aria-hidden
+                  size={14}
+                  className={`transition-transform ${openMenu === m.label ? "rotate-180" : ""}`}
+                />
+              </button>
+              {openMenu === m.label && (
+                <div className="absolute top-full left-1/2 w-[320px] -translate-x-1/2 pt-3">
+                  <ul className="rounded-2xl border border-[var(--or-border)] bg-[var(--or-surface)] p-2 shadow-xl">
+                    {m.items.map((it) => (
+                      <li key={it.label}>
+                        <Link
+                          href={it.href}
+                          onClick={() => setOpenMenu(null)}
+                          className="flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-[var(--or-surface-2)]"
+                        >
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[14px] font-semibold">{it.label}</span>
+                            <span className="block text-[13px] leading-5 text-[var(--or-muted)]">
+                              {it.note}
+                            </span>
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          ))}
+          <Link
+            href={`${basePath}/how-it-works`}
+            className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--or-surface-2)]"
+          >
+            How it works
+          </Link>
+          <Link
+            href={`${basePath}/proof`}
+            className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--or-surface-2)]"
+          >
+            Proof
+          </Link>
+        </nav>
+
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <ThemeToggle />
+          <Link
+            href={`${basePath}/app`}
+            className="hidden h-11 items-center rounded-full bg-[var(--or-accent)] px-5 text-[14px] font-semibold text-[var(--or-on-accent)] hover:bg-[var(--or-accent-hover)] sm:inline-flex"
+          >
+            Open the app
+          </Link>
+          <button
+            type="button"
+            aria-label={mobile ? "Close menu" : "Open menu"}
+            onClick={() => setMobile((v) => !v)}
+            className="grid size-11 place-items-center rounded-full border border-[var(--or-border)] lg:hidden cursor-pointer"
+          >
+            {mobile ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+
+        {mobile && (
+          <div className="absolute inset-x-0 top-[72px] rounded-2xl border border-[var(--or-border)] bg-[var(--or-surface)] p-4 shadow-xl lg:hidden">
+            <div className="flex flex-col gap-1.5">
+              <Link href={`${basePath}/features`} onClick={() => setMobile(false)} className="rounded-lg px-3 py-2 text-sm hover:bg-[var(--or-surface-2)]">Features</Link>
+              <Link href={`${basePath}/use-cases`} onClick={() => setMobile(false)} className="rounded-lg px-3 py-2 text-sm hover:bg-[var(--or-surface-2)]">Use cases</Link>
+              <Link href={`${basePath}/developers`} onClick={() => setMobile(false)} className="rounded-lg px-3 py-2 text-sm hover:bg-[var(--or-surface-2)]">Developers</Link>
+              <Link href={`${basePath}/agents`} onClick={() => setMobile(false)} className="rounded-lg px-3 py-2 text-sm hover:bg-[var(--or-surface-2)]">Agent MCP</Link>
+              <Link href={`${basePath}/how-it-works`} onClick={() => setMobile(false)} className="rounded-lg px-3 py-2 text-sm hover:bg-[var(--or-surface-2)]">How it works</Link>
+              <Link href={`${basePath}/proof`} onClick={() => setMobile(false)} className="rounded-lg px-3 py-2 text-sm hover:bg-[var(--or-surface-2)]">Proof</Link>
+              <Link
+                href={`${basePath}/app`}
+                onClick={() => setMobile(false)}
+                className="mt-2 flex h-11 items-center justify-center rounded-full bg-[var(--or-accent)] text-[14px] font-semibold text-[var(--or-on-accent)]"
+              >
+                Open the app
+              </Link>
+            </div>
+          </div>
+        )}
+      </header>
+    </div>
+  );
+}
+
+export function OpenRailFooter({ basePath = "/templates/openrail/preview" }: { basePath?: string }) {
+  const cols = [
+    {
+      label: "Features",
+      items: [
+        { label: "All features", href: `${basePath}/features` },
+        { label: "Invoices", href: `${basePath}/features#invoices` },
+        { label: "Checkout", href: `${basePath}/checkout` },
+        { label: "Confidential payouts", href: `${basePath}/features#confidential` },
+        { label: "Agent MCP", href: `${basePath}/agents` },
+      ],
+    },
+    {
+      label: "Use cases",
+      items: [
+        { label: "Shopify", href: `${basePath}/use-cases#shopify` },
+        { label: "WooCommerce", href: `${basePath}/use-cases#woocommerce` },
+      ],
+    },
+    {
+      label: "Developers",
+      items: [
+        { label: "Overview", href: `${basePath}/developers` },
+        { label: "Documentation", href: `${basePath}/docs` },
+        { label: "Live Receipt", href: `${basePath}/receipt` },
+      ],
+    },
+  ];
+  return (
+    <footer className="border-t border-[var(--or-border)]">
+      <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_repeat(4,1fr)]">
+        <div>
+          <Brand className="h-8 w-auto" />
+          <p className="mt-4 max-w-[30ch] text-[14px] leading-6 text-[var(--or-muted)]">
+            Stablecoin invoices and checkout, booked on NEAR.
+          </p>
+        </div>
+        {cols.map((m) => (
+          <div key={m.label}>
+            <p className="text-[14px] font-medium text-[var(--or-muted)]">{m.label}</p>
+            <ul className="mt-3 space-y-2">
+              {m.items.map((it) => (
+                <li key={it.label}>
+                  <Link href={it.href} className="text-[14px] hover:text-[var(--or-accent-text)]">
+                    {it.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div>
+          <p className="text-[14px] font-medium text-[var(--or-muted)]">More</p>
+          <ul className="mt-3 space-y-2 text-[14px]">
+            <li>
+              <Link href={`${basePath}/how-it-works`} className="hover:text-[var(--or-accent-text)]">
+                How it works
+              </Link>
+            </li>
+            <li>
+              <Link href={`${basePath}/proof`} className="hover:text-[var(--or-accent-text)]">
+                Proof
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div className="mx-auto flex max-w-[1240px] items-center justify-between border-t border-[var(--or-border)] px-4 py-6 text-[13px] text-[var(--or-muted)] sm:px-6">
+        <span>© 2026 Openrail</span>
+        <Link href={`${basePath}/docs`} className="hover:text-[var(--or-text)]">
+          Documentation
+        </Link>
+      </div>
+      <div className="mx-auto max-w-[1240px] overflow-hidden px-4 pt-6 pb-10 sm:px-6">
+        <p
+          aria-hidden
+          className="flex items-end justify-center leading-[0.8] font-extrabold tracking-[-0.04em] text-[var(--or-accent)] [font-variant-caps:all-small-caps] text-[clamp(72px,19vw,240px)] select-none"
+        >
+          openrail
+          <span className="mb-[0.06em] ml-[0.04em] inline-block size-[0.14em] rounded-full bg-[var(--or-accent)]" />
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--or-border)] pt-5 text-[13px] font-light text-[var(--or-muted)]">
+          <p>
+            Payments are booked by{" "}
+            <code className="font-mono text-[var(--or-text)]">openrail.near</code> on NEAR mainnet.
+          </p>
+          <p>MIT licensed</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 export function SettlementRailLanding({
   basePath = "/templates/openrail/preview",
   heroOnly = false,
@@ -850,37 +1091,7 @@ export function SettlementRailLanding({
   basePath?: string;
   heroOnly?: boolean;
 }) {
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const [mobile, setMobile] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  const menus = [
-    {
-      label: "Features",
-      items: [
-        { label: "All features", href: "#features", note: "Everything Openrail does, screen by screen" },
-        { label: "Invoices", href: "#invoices", note: "Bill a client; they pay from any chain" },
-        { label: "Checkout", href: `${basePath}/checkout`, note: "A hosted stablecoin checkout for stores" },
-        { label: "Confidential payouts", href: `${basePath}/app/cashout`, note: "A balance only you can see" },
-        { label: "Agent MCP", href: "#agents", note: "Let an AI agent issue and track payments" },
-      ],
-    },
-    {
-      label: "Use cases",
-      items: [
-        { label: "Shopify", href: "#any-store", note: "The Shopify app, proven on a real store" },
-        { label: "WooCommerce", href: "#any-store", note: "The WordPress plugin, proven on a real store" },
-      ],
-    },
-    {
-      label: "Developers",
-      items: [
-        { label: "Documentation", href: `${basePath}/docs`, note: "How it is built, part by part" },
-        { label: "Live Receipt", href: `${basePath}/receipt`, note: "Cryptographic payment receipt page" },
-        { label: "Interactive Demo", href: `${basePath}/demo`, note: "Walk through invoice & checkout" },
-      ],
-    },
-  ];
 
   const marks: ({ key: string; label: string; chain: ChainId } | { key: string; label: string; coin: string })[] = [
     ...(
@@ -895,119 +1106,7 @@ export function SettlementRailLanding({
   return (
     <div className="or-root min-h-screen bg-[var(--or-bg)] text-[var(--or-text)] antialiased">
       {/* 1. Sticky Pill Navbar */}
-      <div className="sticky top-0 z-40 px-2 pt-2 sm:px-4 sm:pt-3">
-        <header
-          className="relative mx-auto flex h-16 max-w-[1240px] items-center gap-6 rounded-full border border-[var(--or-glass-border)] px-3 backdrop-blur-md sm:px-4"
-          style={{ backgroundColor: "var(--or-glass-bg)" }}
-        >
-          <Link href={basePath} aria-label="Openrail home" className="shrink-0">
-            <Brand className="h-8 w-auto" />
-          </Link>
-
-          <nav aria-label="Main" className="mx-auto hidden items-center gap-1 rounded-full p-1 lg:flex">
-            {menus.map((m) => (
-              <div
-                key={m.label}
-                className="relative"
-                onMouseEnter={() => setOpenMenu(m.label)}
-                onMouseLeave={() => setOpenMenu((o) => (o === m.label ? null : o))}
-              >
-                <button
-                  type="button"
-                  aria-expanded={openMenu === m.label}
-                  onClick={() => setOpenMenu((o) => (o === m.label ? null : m.label))}
-                  className={`flex h-10 items-center gap-1 rounded-full px-4 text-[14px] font-medium transition-colors cursor-pointer ${
-                    openMenu === m.label
-                      ? "bg-[var(--or-accent)] text-[var(--or-on-accent)]"
-                      : "text-[var(--or-text)] hover:bg-[var(--or-surface-2)]"
-                  }`}
-                >
-                  {m.label}
-                  <ChevronDown
-                    aria-hidden
-                    size={14}
-                    className={`transition-transform ${openMenu === m.label ? "rotate-180" : ""}`}
-                  />
-                </button>
-                {openMenu === m.label && (
-                  <div className="absolute top-full left-1/2 w-[320px] -translate-x-1/2 pt-3">
-                    <ul className="rounded-2xl border border-[var(--or-border)] bg-[var(--or-surface)] p-2 shadow-xl">
-                      {m.items.map((it) => (
-                        <li key={it.label}>
-                          <Link
-                            href={it.href}
-                            onClick={() => setOpenMenu(null)}
-                            className="flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-[var(--or-surface-2)]"
-                          >
-                            <span className="min-w-0 flex-1">
-                              <span className="block text-[14px] font-semibold">{it.label}</span>
-                              <span className="block text-[13px] leading-5 text-[var(--or-muted)]">
-                                {it.note}
-                              </span>
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            ))}
-            <Link
-              href={`${basePath}/docs`}
-              className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--or-surface-2)]"
-            >
-              How it works
-            </Link>
-            <Link
-              href={`${basePath}/receipt`}
-              className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--or-surface-2)]"
-            >
-              Proof
-            </Link>
-          </nav>
-
-          <div className="ml-auto flex items-center gap-2 lg:ml-0">
-            <ThemeToggle />
-            <Link
-              href={`${basePath}/app`}
-              className="hidden h-11 items-center rounded-full bg-[var(--or-accent)] px-5 text-[14px] font-semibold text-[var(--or-on-accent)] hover:bg-[var(--or-accent-hover)] sm:inline-flex"
-            >
-              Open the app
-            </Link>
-            <button
-              type="button"
-              aria-label={mobile ? "Close menu" : "Open menu"}
-              onClick={() => setMobile((v) => !v)}
-              className="grid size-11 place-items-center rounded-full border border-[var(--or-border)] lg:hidden cursor-pointer"
-            >
-              {mobile ? <X size={18} /> : <Menu size={18} />}
-            </button>
-          </div>
-
-          {mobile && (
-            <div className="absolute inset-x-0 top-[72px] rounded-2xl border border-[var(--or-border)] bg-[var(--or-surface)] p-4 shadow-xl lg:hidden">
-              <div className="flex flex-col gap-2">
-                <Link href={`${basePath}/checkout`} className="rounded-lg px-3 py-2 text-sm hover:bg-[var(--or-surface-2)]">
-                  Hosted Checkout
-                </Link>
-                <Link href={`${basePath}/docs`} className="rounded-lg px-3 py-2 text-sm hover:bg-[var(--or-surface-2)]">
-                  How it works
-                </Link>
-                <Link href={`${basePath}/receipt`} className="rounded-lg px-3 py-2 text-sm hover:bg-[var(--or-surface-2)]">
-                  Proof
-                </Link>
-                <Link
-                  href={`${basePath}/app`}
-                  className="mt-2 flex h-11 items-center justify-center rounded-full bg-[var(--or-accent)] text-[14px] font-semibold text-[var(--or-on-accent)]"
-                >
-                  Open the app
-                </Link>
-              </div>
-            </div>
-          )}
-        </header>
-      </div>
+      <OpenRailNav basePath={basePath} />
 
       <main>
         {/* 2. Hero with 3D Interactive Globe */}
@@ -1055,7 +1154,32 @@ export function SettlementRailLanding({
                 </div>
               </div>
               <div className="mx-auto w-full max-w-[620px] lg:-mr-6">
-                <OpenRailGlobe />
+                {heroOnly ? (
+                  <div className="relative aspect-square w-full flex items-center justify-center">
+                    <svg
+                      viewBox="0 0 400 400"
+                      aria-hidden
+                      fill="none"
+                      stroke="currentColor"
+                      className="h-[82%] w-[82%] text-[var(--or-accent)]/40"
+                    >
+                      <circle cx="200" cy="200" r="150" strokeWidth="1.5" />
+                      <ellipse cx="200" cy="200" rx="60" ry="150" />
+                      <ellipse cx="200" cy="200" rx="115" ry="150" />
+                      <path d="M50 200h300M70 125h260M70 275h260" />
+                      <ellipse
+                        cx="200"
+                        cy="200"
+                        rx="190"
+                        ry="54"
+                        transform="rotate(-18 200 200)"
+                        strokeDasharray="4 6"
+                      />
+                    </svg>
+                  </div>
+                ) : (
+                  <OpenRailGlobe />
+                )}
               </div>
             </div>
           </div>
@@ -1512,68 +1636,7 @@ export function SettlementRailLanding({
             </section>
 
             {/* 14. Footer with Giant Wordmark */}
-            <footer className="border-t border-[var(--or-border)]">
-              <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_repeat(4,1fr)]">
-                <div>
-                  <Brand className="h-8 w-auto" />
-                  <p className="mt-4 max-w-[30ch] text-[14px] leading-6 text-[var(--or-muted)]">
-                    Stablecoin invoices and checkout, booked on NEAR.
-                  </p>
-                </div>
-                {menus.map((m) => (
-                  <div key={m.label}>
-                    <p className="text-[14px] font-medium text-[var(--or-muted)]">{m.label}</p>
-                    <ul className="mt-3 space-y-2">
-                      {m.items.map((it) => (
-                        <li key={it.label}>
-                          <Link href={it.href} className="text-[14px] hover:text-[var(--or-accent-text)]">
-                            {it.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-                <div>
-                  <p className="text-[14px] font-medium text-[var(--or-muted)]">More</p>
-                  <ul className="mt-3 space-y-2 text-[14px]">
-                    <li>
-                      <Link href={`${basePath}/docs`} className="hover:text-[var(--or-accent-text)]">
-                        How it works
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href={`${basePath}/receipt`} className="hover:text-[var(--or-accent-text)]">
-                        Proof
-                      </Link>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div className="mx-auto flex max-w-[1240px] items-center justify-between border-t border-[var(--or-border)] px-4 py-6 text-[13px] text-[var(--or-muted)] sm:px-6">
-                <span>© 2026 Openrail</span>
-                <Link href={`${basePath}/docs`} className="hover:text-[var(--or-text)]">
-                  Documentation
-                </Link>
-              </div>
-              <div className="mx-auto max-w-[1240px] overflow-hidden px-4 pt-6 pb-10 sm:px-6">
-                <p
-                  aria-hidden
-                  className="flex items-end justify-center leading-[0.8] font-extrabold tracking-[-0.04em] text-[var(--or-accent)] [font-variant-caps:all-small-caps] text-[clamp(72px,19vw,240px)] select-none"
-                >
-                  openrail
-                  <span className="mb-[0.06em] ml-[0.04em] inline-block size-[0.14em] rounded-full bg-[var(--or-accent)]" />
-                </p>
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--or-border)] pt-5 text-[13px] font-light text-[var(--or-muted)]">
-                  <p>
-                    Payments are booked by{" "}
-                    <code className="font-mono text-[var(--or-text)]">openrail.near</code> on NEAR
-                    mainnet.
-                  </p>
-                  <p>MIT licensed</p>
-                </div>
-              </div>
-            </footer>
+            <OpenRailFooter basePath={basePath} />
           </>
         )}
       </main>

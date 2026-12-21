@@ -1,149 +1,329 @@
 "use client";
 
-import { useState } from "react";
+import "./tokens.css";
 import Link from "next/link";
+import { useState } from "react";
 import {
-  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Check,
   CheckCircle2,
-  Download,
-  KeyRound,
+  Copy,
+  Droplets,
+  FileDown,
   Lock,
-  QrCode,
-  ShoppingBag,
-  Unlock,
+  Search,
+  ShieldCheck,
+  Sparkles,
 } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { CARTLY_PRODUCTS, CARTLY_STORE } from "./mock-data";
+import { CartlyExternalNav } from "./landing-page";
+import { CARTLY_ORDERS, CARTLY_PRODUCTS } from "./mock-data";
 
-interface CartlyExternalProps {
-  basePath: string;
-}
-
-function CartlyTopBar({ basePath, title }: { basePath: string; title: string }) {
+/* ============================================================================
+ * /demo — Live Demo Store (1:1 clone of cartly.incepture.dev/demo)
+ * ========================================================================== */
+export function CartlyDemoPage({
+  basePath = "/templates/cartly/preview",
+}: {
+  basePath?: string;
+}) {
   return (
-    <header className="border-b border-[#e6e1da] dark:border-[#332f2b] bg-white/90 dark:bg-[#1c1917]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5 sm:px-8">
-        <div className="flex items-center gap-2.5">
-          <Link href={basePath} className="inline-flex items-center gap-2 font-bold">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#e47911] dark:bg-[#ff9900] text-white dark:text-[#121110]">
-              <ShoppingBag className="h-3.5 w-3.5" />
-            </span>
-            <span className="text-sm">Cartly</span>
-          </Link>
-          <span className="text-xs text-[#57534e] dark:text-[#b8b0a6]">/ {title}</span>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <ThemeToggle
-            start="bottom-up"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#e6e1da] dark:border-[#332f2b] bg-[#fcfbfa] dark:bg-[#121110] text-[#57534e] dark:text-[#b8b0a6] cursor-pointer"
-          />
-          <Link
-            href={`${basePath}/app`}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#e6e1da] dark:border-[#332f2b] px-3 text-xs font-medium"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Dashboard</span>
-          </Link>
-        </div>
+    <div className="ct-root min-h-screen bg-[var(--ct-bg)] text-[var(--ct-text)] antialiased">
+      <div className="border-b border-[var(--ct-border)] bg-[var(--ct-accent-container)] px-4 py-2.5 text-center text-[13px] text-[var(--ct-accent-text)]">
+        Live Demo Store powered by <strong>Cartly</strong> on Nervos Fiber Network — try buying
+        either encrypted digital download, then watch it settle live in the{" "}
+        <Link href={`${basePath}/app`} className="font-semibold underline underline-offset-2">
+          Merchant Dashboard
+        </Link>
       </div>
-    </header>
+      <CartlyExternalNav basePath={basePath} />
+
+      <main className="mx-auto max-w-5xl px-6 pt-8 pb-20">
+        <span className="inline-flex rounded-full bg-[var(--ct-crypto-bg)] px-3 py-1 text-xs font-semibold text-[var(--ct-crypto)]">
+          Nervos Fiber Testnet | CKB &amp; CUSD
+        </span>
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+          Zero-knowledge digital delivery, settled over Fiber
+        </h1>
+        <p className="mt-2 max-w-2xl text-[15px] text-[var(--ct-muted)]">
+          Every demo product is encrypted client-side with AES-256-GCM. Paying the Fiber invoice
+          reveals the HTLC preimage, which combines with the URL{" "}
+          <code className="font-mono text-[13px]">#fragment</code> key to decrypt the file right
+          inside your browser.
+        </p>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {CARTLY_PRODUCTS.slice(0, 2).map((item) => (
+            <div
+              key={item.slug}
+              className="flex flex-col justify-between gap-6 rounded-[20px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-6 sm:p-7"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-3">
+                  <span className="grid size-10 place-items-center rounded-xl bg-[var(--ct-crypto-bg)] text-[var(--ct-crypto)]">
+                    <Lock className="size-4" />
+                  </span>
+                  <span className="rounded-full bg-[var(--ct-success-bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ct-success)]">
+                    AES-256-GCM E2EE
+                  </span>
+                </div>
+                <h2 className="mt-4 text-xl font-semibold">{item.title}</h2>
+                <p className="mt-2 text-sm text-[var(--ct-muted)]">
+                  Encrypted digital download with 2-of-2 XOR key split and SHA-256 client integrity
+                  verification.
+                </p>
+                <div className="mt-4 rounded-xl border border-[var(--ct-border)] bg-[var(--ct-bg)] p-3 font-mono text-[11.5px] text-[var(--ct-muted)]">
+                  /pay/{item.slug}#Y2FydGx5LWRlbW8temswMQ
+                </div>
+              </div>
+              <div className="flex items-center justify-between border-t border-[var(--ct-border)] pt-4">
+                <span className="text-xl font-bold tabular-nums">
+                  {item.price} {item.asset}
+                </span>
+                <Link
+                  href={`${basePath}/pay`}
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--ct-accent)] px-4 text-xs font-semibold text-[var(--ct-accent-ink)] hover:bg-[var(--ct-accent-hover)]"
+                >
+                  Open Hosted Checkout <ArrowRight className="size-3.5" />
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </main>
+    </div>
   );
 }
 
-export function CartlyPayPage({ basePath }: CartlyExternalProps) {
-  const product = CARTLY_PRODUCTS[0];
-  const [asset, setAsset] = useState<"CUSD" | "SUSD" | "CKB">("CUSD");
-  const [paid, setPaid] = useState(false);
+/* ============================================================================
+ * /faucet — CUSD Testnet Faucet (1:1 clone of cartly.incepture.dev/faucet)
+ * ========================================================================== */
+export function CartlyFaucetPage({
+  basePath = "/templates/cartly/preview",
+}: {
+  basePath?: string;
+}) {
+  const [address, setAddress] = useState("ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqf9k8v2m");
+  const [claimed, setClaimed] = useState(false);
+
+  const recentClaims = [
+    { addr: "ckt1qzda…9k8v2m", amount: "100.00 CUSD", tx: "0x8a4e…91c2", time: "2m ago" },
+    { addr: "ckt1qyq9…3f7d1a", amount: "100.00 CUSD", tx: "0x4b12…08e7", time: "14m ago" },
+    { addr: "ckt1qzx2…7c4b9e", amount: "100.00 CUSD", tx: "0x9f33…52a1", time: "41m ago" },
+  ];
 
   return (
-    <div
-      style={{ ["--accent" as string]: "#e47911" }}
-      className="min-h-screen bg-[#fcfbfa] dark:bg-[#121110] text-[#1c1917] dark:text-[#faf8f5] selection:bg-[#e47911] selection:text-white [&_*::selection]:bg-[#e47911] [&_*::selection]:text-white"
-    >
-      <CartlyTopBar basePath={basePath} title={`pay/${product.slug}`} />
-      <main className="mx-auto max-w-4xl px-5 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-        <div className="md:col-span-5 rounded-[20px] border border-[#e6e1da] dark:border-[#332f2b] bg-white dark:bg-[#1c1917] p-6 space-y-4">
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#fff7e6] dark:bg-[#2c200e] px-2.5 py-0.5 text-[11px] font-semibold text-[#b85d08] dark:text-[#ffb84d]">
-            <Lock className="h-3 w-3" />
-            Zero-Knowledge E2EE Download
-          </span>
-          <h1 className="text-xl font-bold">{product.title}</h1>
-          <p className="text-xs text-[#57534e] dark:text-[#b8b0a6]">
-            Sold by {CARTLY_STORE.merchantName}. Instant browser-side decryption unlocks right
-            after payment settles.
-          </p>
-          <p className="pt-2 text-3xl font-bold font-mono tabular-nums">
-            {product.price}.00 {asset}
-          </p>
+    <div className="ct-root min-h-screen bg-[var(--ct-bg)] text-[var(--ct-text)] antialiased">
+      <CartlyExternalNav basePath={basePath} />
+      <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ct-crypto-bg)] px-3 py-1 text-xs font-semibold text-[var(--ct-crypto)]">
+          <Droplets className="size-3.5" /> Nervos Pudge Testnet · CUSD Stablecoin Faucet
+        </span>
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+          Claim Testnet CUSD for Fiber Checkout
+        </h1>
+        <p className="mt-2 max-w-2xl text-[15px] text-[var(--ct-muted)]">
+          Mint 100.00 test CUSD directly to your Nervos Pudge testnet address to test hosted
+          checkout links, zero-knowledge E2EE unlocks, and merchant payouts.
+        </p>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {[
+            ["Drip Amount", "100.00 CUSD"],
+            ["Daily Cap Remaining", "8,400 CUSD"],
+            ["Total Claims", "142"],
+          ].map(([k, v]) => (
+            <div key={k} className="rounded-2xl border border-[var(--ct-border)] bg-[var(--ct-surface)] p-4">
+              <p className="text-xs text-[var(--ct-muted)]">{k}</p>
+              <p className="mt-1 text-2xl font-semibold tabular-nums">{v}</p>
+            </div>
+          ))}
         </div>
 
-        <div className="md:col-span-7 rounded-[20px] border border-[#e6e1da] dark:border-[#332f2b] bg-white dark:bg-[#1c1917] p-6 space-y-5">
-          {paid ? (
-            <div className="py-8 text-center space-y-4">
-              <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#ecfdf3] dark:bg-[#4ade80]/15 text-[#15803d] dark:text-[#4ade80]">
-                <Unlock className="h-6 w-6" />
-              </span>
-              <h2 className="text-lg font-bold">Decrypted &amp; Ready</h2>
-              <p className="text-xs text-[#57534e] dark:text-[#b8b0a6]">
-                SHA-256 verified locally. Your file is ready to download.
+        <div className="mt-6 rounded-[20px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-6">
+          <label className="block text-xs font-semibold text-[var(--ct-muted)]">
+            Nervos CKB Testnet Address (ckt1…)
+          </label>
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+            <input
+              type="text"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              className="h-11 flex-1 rounded-xl border border-[var(--ct-border)] bg-[var(--ct-bg)] px-3.5 font-mono text-xs"
+            />
+            <button
+              type="button"
+              onClick={() => setClaimed(true)}
+              className="inline-flex h-11 items-center justify-center rounded-xl bg-[var(--ct-accent)] px-5 text-sm font-semibold text-[var(--ct-accent-ink)] hover:bg-[var(--ct-accent-hover)] cursor-pointer"
+            >
+              Claim 100 CUSD
+            </button>
+          </div>
+          {claimed && (
+            <div className="mt-4 flex items-center gap-2 rounded-xl bg-[var(--ct-success-bg)] px-4 py-3 text-xs font-medium text-[var(--ct-success)]">
+              <CheckCircle2 className="size-4 shrink-0" />
+              Dispatched 100.00 CUSD to {address.slice(0, 14)}… (tx 0x7c19…b4e2)
+            </div>
+          )}
+        </div>
+
+        <div className="mt-6 overflow-hidden rounded-[20px] border border-[var(--ct-border)] bg-[var(--ct-surface)]">
+          <div className="border-b border-[var(--ct-border)] px-5 py-3.5 text-sm font-semibold">
+            Recent Testnet Claims
+          </div>
+          <div className="divide-y divide-[var(--ct-border)] text-xs">
+            {recentClaims.map((c) => (
+              <div key={c.tx} className="flex items-center justify-between px-5 py-3">
+                <span className="font-mono">{c.addr}</span>
+                <span className="font-semibold text-[var(--ct-crypto)]">{c.amount}</span>
+                <span className="font-mono text-[var(--ct-muted)]">{c.tx}</span>
+                <span className="text-[var(--ct-muted)]">{c.time}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+/* ============================================================================
+ * /docs — Documentation Shell (1:1 clone of cartly.incepture.dev/docs)
+ * ========================================================================== */
+const CARTLY_DOCS = [
+  {
+    slug: "zk-e2ee",
+    title: "Zero-Knowledge E2EE Delivery",
+    body: "Before upload, your browser encrypts each digital file locally with AES-256-GCM and splits the 256-bit File Encryption Key via 2-of-2 XOR: half stays in the payment link's #fragment (never sent to HTTP servers), and half is wrapped behind each buyer's Fiber HTLC payment preimage.",
+    code: `// Buyer browser unwrap after Fiber HTLC settlement\nconst keyShare2 = xor(wrappedShare, sha256(htlcPreimage));\nconst fek = xor(urlFragmentKey, keyShare2);\nconst plaintext = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, fek, ciphertext);`,
+  },
+  {
+    slug: "hosted-checkout",
+    title: "Hosted Payment Links (/pay/[slug])",
+    body: "Every published product gets a human-readable payment link (/pay/sea-fintech-ui-kit) supporting JoyID passkey sign-in and BOLT-style Fiber QR invoices across CKB, SUSD, and CUSD.",
+    code: `POST /api/orders\nIdempotency-Key: ord_9921_retry_safe\n{ "productSlug": "sea-fintech-ui-kit", "asset": "CUSD" }`,
+  },
+  {
+    slug: "byo-fnn",
+    title: "Self-Hosted Fiber Node (BYO-FNN)",
+    body: "Use Cartly's hosted Pudge testnet relay for instant demos, or point Settings → Fiber Node RPC at your own HTTPS FNN node for direct non-custodial payouts and keysend dispatch.",
+    code: `FIBER_RPC_URL="https://fnn.your-domain.com"\nFIBER_RPC_AUTH="Bearer fnn_live_..."`,
+  },
+];
+
+export function CartlyDocsPage({
+  basePath = "/templates/cartly/preview",
+}: {
+  basePath?: string;
+}) {
+  const [active, setActive] = useState(CARTLY_DOCS[0].slug);
+  const [query, setQuery] = useState("");
+  const current = CARTLY_DOCS.find((d) => d.slug === active) ?? CARTLY_DOCS[0];
+
+  return (
+    <div className="ct-root min-h-screen bg-[var(--ct-bg)] text-[var(--ct-text)] antialiased">
+      <CartlyExternalNav basePath={basePath} />
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[240px_1fr]">
+        <aside className="space-y-4">
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-3 size-4 text-[var(--ct-muted)]" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Filter docs..."
+              className="h-10 w-full rounded-xl border border-[var(--ct-border)] bg-[var(--ct-surface)] pl-9 pr-3 text-xs"
+            />
+          </div>
+          <nav className="space-y-1">
+            {CARTLY_DOCS.filter((d) =>
+              d.title.toLowerCase().includes(query.toLowerCase())
+            ).map((d) => (
+              <button
+                key={d.slug}
+                type="button"
+                onClick={() => setActive(d.slug)}
+                className={`flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-semibold cursor-pointer ${
+                  d.slug === active
+                    ? "bg-[var(--ct-accent-container)] text-[var(--ct-accent-text)]"
+                    : "text-[var(--ct-muted)] hover:bg-[var(--ct-surface-2)]"
+                }`}
+              >
+                <BookOpen className="size-3.5 shrink-0" />
+                {d.title}
+              </button>
+            ))}
+          </nav>
+        </aside>
+
+        <article className="rounded-[24px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-6 sm:p-10">
+          <span className="text-xs font-semibold text-[var(--ct-accent-text)]">
+            Cartly Documentation
+          </span>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight">{current.title}</h1>
+          <p className="mt-4 text-[15px] leading-relaxed text-[var(--ct-muted)]">{current.body}</p>
+          <pre className="mt-6 overflow-x-auto rounded-2xl bg-[#141210] p-4 font-mono text-xs leading-relaxed text-[#f5e7d3]">
+            {current.code}
+          </pre>
+        </article>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+ * /pay & /receipt (existing exports upgraded)
+ * ========================================================================== */
+export function CartlyHostedPayPage({
+  basePath = "/templates/cartly/preview",
+}: {
+  basePath?: string;
+}) {
+  const [settled, setSettled] = useState(false);
+  const product = CARTLY_PRODUCTS[0];
+
+  return (
+    <div className="ct-root min-h-screen bg-[var(--ct-bg)] text-[var(--ct-text)] antialiased">
+      <CartlyExternalNav basePath={basePath} />
+      <main className="mx-auto max-w-xl px-4 py-12 sm:px-6">
+        <div className="rounded-[24px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-6 sm:p-8">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ct-crypto-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--ct-crypto)]">
+            <Lock className="size-3.5" /> Zero-Knowledge Fiber Checkout
+          </span>
+          <h1 className="mt-3 text-2xl font-semibold">{product.title}</h1>
+          <p className="mt-1 text-sm text-[var(--ct-muted)]">
+            Nusantara Studio · Settled in {product.asset} on Nervos Fiber
+          </p>
+
+          <div className="mt-6 flex items-baseline justify-between border-y border-[var(--ct-border)] py-4">
+            <span className="text-sm text-[var(--ct-muted)]">Total due</span>
+            <span className="text-3xl font-bold tabular-nums">
+              {product.price} {product.asset}
+            </span>
+          </div>
+
+          {settled ? (
+            <div className="mt-6 space-y-3 rounded-2xl bg-[var(--ct-success-bg)] p-4 text-sm text-[var(--ct-success)]">
+              <p className="flex items-center gap-2 font-semibold">
+                <Sparkles className="size-4" /> HTLC Preimage Verified · AES-256-GCM Decrypted
               </p>
-              <div className="flex justify-center gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 <Link
                   href={`${basePath}/receipt`}
-                  className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#e47911] dark:bg-[#ff9900] px-4 py-2.5 text-xs font-semibold text-white dark:text-[#121110]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ct-accent)] px-3.5 text-xs font-semibold text-[var(--ct-accent-ink)]"
                 >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>View Receipt</span>
+                  <FileDown className="size-3.5" /> View Verifiable Receipt
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => setPaid(false)}
-                  className="rounded-[10px] border border-[#e6e1da] dark:border-[#332f2b] px-4 py-2.5 text-xs font-medium cursor-pointer"
-                >
-                  Reset
-                </button>
               </div>
             </div>
           ) : (
-            <>
-              <div className="flex gap-1.5">
-                {(["CUSD", "SUSD", "CKB"] as const).map((a) => (
-                  <button
-                    key={a}
-                    type="button"
-                    onClick={() => setAsset(a)}
-                    className={`rounded-lg px-3.5 py-1.5 font-mono text-xs font-semibold cursor-pointer ${
-                      asset === a
-                        ? "bg-[#e47911] dark:bg-[#ff9900] text-white dark:text-[#121110]"
-                        : "bg-[#f5f2ee] dark:bg-[#262320] text-[#57534e] dark:text-[#b8b0a6]"
-                    }`}
-                  >
-                    {a}
-                  </button>
-                ))}
-              </div>
-
-              <div className="rounded-xl border border-[#e6e1da] dark:border-[#332f2b] bg-[#fcfbfa] dark:bg-[#121110] p-4 flex items-center gap-4">
-                <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border border-[#e6e1da] dark:border-[#332f2b] bg-white dark:bg-[#1c1917]">
-                  <QrCode className="h-12 w-12" />
-                </div>
-                <div className="text-xs space-y-1">
-                  <p className="font-semibold">Scan Fiber QR or Pay via Passkey</p>
-                  <p className="font-mono text-[11px] text-[#57534e] dark:text-[#b8b0a6]">
-                    lnbc7900u1p0cartlydemo...
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setPaid(true)}
-                className="w-full rounded-[10px] bg-[#e47911] dark:bg-[#ff9900] py-3 text-xs font-semibold text-white dark:text-[#121110] cursor-pointer"
-              >
-                Simulate Instant Checkout ({product.price}.00 {asset})
-              </button>
-            </>
+            <button
+              type="button"
+              onClick={() => setSettled(true)}
+              className="mt-6 flex h-12 w-full items-center justify-center rounded-xl bg-[var(--ct-accent)] text-sm font-semibold text-[var(--ct-accent-ink)] hover:bg-[var(--ct-accent-hover)] cursor-pointer"
+            >
+              Pay {product.price} {product.asset} &amp; Decrypt File
+            </button>
           )}
         </div>
       </main>
@@ -151,76 +331,56 @@ export function CartlyPayPage({ basePath }: CartlyExternalProps) {
   );
 }
 
-export function CartlyDemoPage({ basePath }: CartlyExternalProps) {
-  const [encrypted, setEncrypted] = useState(true);
+export function CartlyReceiptPage({
+  basePath = "/templates/cartly/preview",
+}: {
+  basePath?: string;
+}) {
+  const [copied, setCopied] = useState(false);
+  const order = CARTLY_ORDERS[0];
 
   return (
-    <div
-      style={{ ["--accent" as string]: "#e47911" }}
-      className="min-h-screen bg-[#fcfbfa] dark:bg-[#121110] text-[#1c1917] dark:text-[#faf8f5] selection:bg-[#e47911] selection:text-white [&_*::selection]:bg-[#e47911] [&_*::selection]:text-white"
-    >
-      <CartlyTopBar basePath={basePath} title="Zero-Knowledge E2EE Demo" />
-      <main className="mx-auto max-w-3xl px-5 sm:px-8 py-14 space-y-6">
-        <div className="space-y-2 text-center">
-          <h1 className="text-3xl font-bold tracking-[-0.03em]">2-of-2 XOR Key Split Demo</h1>
-          <p className="text-xs text-[#57534e] dark:text-[#b8b0a6]">
-            Toggle local decryption to see how fragment + server half recombine in the browser.
-          </p>
-        </div>
+    <div className="ct-root min-h-screen bg-[var(--ct-bg)] text-[var(--ct-text)] antialiased">
+      <CartlyExternalNav basePath={basePath} />
+      <main className="mx-auto max-w-xl px-4 py-12 sm:px-6">
+        <div className="rounded-[24px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-6 sm:p-8">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ct-success-bg)] px-3 py-1 text-xs font-semibold text-[var(--ct-success)]">
+              <ShieldCheck className="size-3.5" /> Fiber Proof Verified
+            </span>
+            <span className="font-mono text-xs text-[var(--ct-muted)]">{order.id}</span>
+          </div>
+          <h1 className="mt-4 text-2xl font-semibold">{order.product}</h1>
+          <p className="mt-1 text-3xl font-bold tabular-nums">{order.amount}</p>
 
-        <div className="rounded-[20px] border border-[#e6e1da] dark:border-[#332f2b] bg-white dark:bg-[#1c1917] p-6 space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
-            <div className="rounded-xl bg-[#f5f2ee] dark:bg-[#262320] p-3.5">
-              <p className="text-[10px] text-[#57534e] dark:text-[#b8b0a6]">URL #Fragment Half</p>
-              <p className="mt-1 truncate">#Y2FydGx5LWRlbW8temswMQ</p>
+          <div className="mt-6 space-y-2.5 border-y border-[var(--ct-border)] py-4 text-xs">
+            <div className="flex justify-between">
+              <span className="text-[var(--ct-muted)]">Buyer</span>
+              <span className="font-medium">{order.buyer}</span>
             </div>
-            <div className="rounded-xl bg-[#f5f2ee] dark:bg-[#262320] p-3.5">
-              <p className="text-[10px] text-[#57534e] dark:text-[#b8b0a6]">Post-Pay Server Half</p>
-              <p className="mt-1 truncate">{encrypted ? "Locked until settled" : "0x94c2...e81a (released)"}</p>
+            <div className="flex justify-between">
+              <span className="text-[var(--ct-muted)]">SHA-256 File Commitment</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 1500);
+                }}
+                className="inline-flex items-center gap-1 font-mono text-[var(--ct-crypto)] cursor-pointer"
+              >
+                9f86d081…49a2 {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
+              </button>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setEncrypted((v) => !v)}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#e47911] dark:bg-[#ff9900] py-3 text-xs font-semibold text-white dark:text-[#121110] cursor-pointer"
-          >
-            <KeyRound className="h-4 w-4" />
-            <span>{encrypted ? "Simulate Settlement & Decrypt Locally" : "Re-Lock Ciphertext"}</span>
-          </button>
-        </div>
-      </main>
-    </div>
-  );
-}
-
-export function CartlyReceiptPage({ basePath }: CartlyExternalProps) {
-  return (
-    <div
-      style={{ ["--accent" as string]: "#e47911" }}
-      className="min-h-screen bg-[#fcfbfa] dark:bg-[#121110] text-[#1c1917] dark:text-[#faf8f5] selection:bg-[#e47911] selection:text-white [&_*::selection]:bg-[#e47911] [&_*::selection]:text-white"
-    >
-      <CartlyTopBar basePath={basePath} title="Order Receipt" />
-      <main className="mx-auto max-w-xl px-5 sm:px-8 py-12">
-        <div className="rounded-[20px] border border-[#e6e1da] dark:border-[#332f2b] bg-white dark:bg-[#1c1917] p-6 space-y-5">
-          <div className="flex items-center gap-2 text-[#15803d] dark:text-[#4ade80] text-xs font-semibold">
-            <CheckCircle2 className="h-4 w-4" />
-            <span>Order ORD-7821 · Settled</span>
+          <div className="mt-6 flex gap-3">
+            <Link
+              href={`${basePath}/app`}
+              className="inline-flex h-10 items-center rounded-xl bg-[var(--ct-accent)] px-4 text-xs font-semibold text-[var(--ct-accent-ink)]"
+            >
+              Open Merchant Dashboard
+            </Link>
           </div>
-          <h1 className="text-2xl font-bold">Fintech Design System Kit</h1>
-          <dl className="space-y-2.5 text-xs border-t border-[#e6e1da] dark:border-[#332f2b] pt-4">
-            {[
-              ["Buyer", "Clara Vance"],
-              ["Amount", "79.00 CUSD"],
-              ["Rail", "Fiber Instant"],
-              ["Delivery", "AES-256-GCM Decrypted"],
-            ].map(([k, v]) => (
-              <div key={k} className="flex justify-between">
-                <dt className="text-[#57534e] dark:text-[#b8b0a6]">{k}</dt>
-                <dd className="font-mono font-semibold">{v}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </main>
     </div>

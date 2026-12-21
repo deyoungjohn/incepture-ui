@@ -20,20 +20,35 @@ import {
 } from "./obsidian-crypto/subpages";
 import { SettlementRailLanding } from "./openrail/landing-page";
 import {
-  SettlementCheckoutPage,
-  SettlementPayPage,
-  SettlementReceiptPage,
+  OpenRailAgentsPage,
+  OpenRailDevelopersPage,
+  OpenRailFeaturesPage,
+  OpenRailHowItWorksPage,
+  OpenRailProofPage,
+  OpenRailUseCasesPage,
+  SettlementRailCheckoutPage,
+  SettlementRailDemoPage,
+  SettlementRailDocsPage,
+  SettlementRailReceiptPage,
 } from "./openrail/external-pages";
 import { SettlementAppShell } from "./openrail/app-shell";
 import { CartlyLanding } from "./cartly/landing-page";
 import {
   CartlyDemoPage,
-  CartlyPayPage,
+  CartlyDocsPage,
+  CartlyFaucetPage,
+  CartlyHostedPayPage,
   CartlyReceiptPage,
 } from "./cartly/external-pages";
 import { CartlyAppShell } from "./cartly/app-shell";
 import { TemperLanding } from "./temper/landing-page";
-import { TemperDemoPage, TemperPassportPage } from "./temper/external-pages";
+import {
+  TemperDemoPage,
+  TemperDocsPage,
+  TemperForTradersPage,
+  TemperPassportPage,
+  TemperStatsPage,
+} from "./temper/external-pages";
 import { TemperAppShell } from "./temper/app-shell";
 
 function renderTemplatePage(slug: string, subpath: string[]) {
@@ -62,17 +77,28 @@ function renderTemplatePage(slug: string, subpath: string[]) {
 
   if (slug === "openrail") {
     if (head === "") return <SettlementRailLanding basePath={basePath} />;
-    if (head === "pay") return <SettlementPayPage basePath={basePath} />;
-    if (head === "checkout") return <SettlementCheckoutPage basePath={basePath} />;
-    if (head === "receipt") return <SettlementReceiptPage basePath={basePath} />;
+    if (head === "features") return <OpenRailFeaturesPage basePath={basePath} />;
+    if (head === "use-cases") return <OpenRailUseCasesPage basePath={basePath} />;
+    if (head === "developers") return <OpenRailDevelopersPage basePath={basePath} />;
+    if (head === "agents") return <OpenRailAgentsPage basePath={basePath} />;
+    if (head === "how-it-works") return <OpenRailHowItWorksPage basePath={basePath} />;
+    if (head === "proof") return <OpenRailProofPage basePath={basePath} />;
+    if (head === "docs") return <SettlementRailDocsPage basePath={basePath} />;
+    if (head === "demo") return <SettlementRailDemoPage basePath={basePath} />;
+    if (head === "pay" || head === "checkout" || head === "c")
+      return <SettlementRailCheckoutPage basePath={basePath} />;
+    if (head === "receipt" || head === "r")
+      return <SettlementRailReceiptPage basePath={basePath} />;
     if (head === "app") return <SettlementAppShell basePath={basePath} subpath={subpath} />;
     return <SettlementRailLanding basePath={basePath} />;
   }
 
   if (slug === "cartly") {
     if (head === "") return <CartlyLanding basePath={basePath} />;
-    if (head === "pay") return <CartlyPayPage basePath={basePath} />;
     if (head === "demo") return <CartlyDemoPage basePath={basePath} />;
+    if (head === "faucet") return <CartlyFaucetPage basePath={basePath} />;
+    if (head === "docs") return <CartlyDocsPage basePath={basePath} />;
+    if (head === "pay") return <CartlyHostedPayPage basePath={basePath} />;
     if (head === "receipt") return <CartlyReceiptPage basePath={basePath} />;
     if (head === "app") return <CartlyAppShell basePath={basePath} subpath={subpath} />;
     return <CartlyLanding basePath={basePath} />;
@@ -80,6 +106,9 @@ function renderTemplatePage(slug: string, subpath: string[]) {
 
   if (slug === "temper") {
     if (head === "") return <TemperLanding basePath={basePath} />;
+    if (head === "stats") return <TemperStatsPage basePath={basePath} />;
+    if (head === "for-traders") return <TemperForTradersPage basePath={basePath} />;
+    if (head === "docs") return <TemperDocsPage basePath={basePath} />;
     if (head === "passport") return <TemperPassportPage basePath={basePath} />;
     if (head === "demo") return <TemperDemoPage basePath={basePath} />;
     if (head === "app") return <TemperAppShell basePath={basePath} subpath={subpath} />;
@@ -96,8 +125,6 @@ function renderTemplatePage(slug: string, subpath: string[]) {
 /**
  * Frameless multi-page preview host for `/templates/[slug]/preview` and
  * `/templates/[slug]/preview/[...path]`.
- * Renders the template cleanly at 100vw with an unobtrusive collapsible route switcher
- * in the bottom-right corner so humans can hop across Landing, App Shell, Docs, Demo, etc.
  */
 export function TemplatePreviewRouter({
   slug,
@@ -109,7 +136,7 @@ export function TemplatePreviewRouter({
   pages: TemplatePageSpec[];
 }) {
   const [open, setOpen] = useState(false);
-  const currentKey = subpath[0] ?? "";
+  const currentKey = subpath.join("/");
 
   return (
     <div className="relative min-h-screen">
@@ -118,8 +145,8 @@ export function TemplatePreviewRouter({
       {/* Collapsible Floating Route Switcher */}
       <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
         {open && (
-          <div className="w-60 rounded-2xl border border-white/15 bg-neutral-950/95 p-2 text-white shadow-2xl backdrop-blur-md">
-            <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-white/10">
+          <div className="max-h-[70vh] w-64 overflow-y-auto rounded-2xl border border-white/15 bg-neutral-950/95 p-2 text-white shadow-2xl backdrop-blur-md">
+            <div className="flex items-center justify-between border-b border-white/10 px-2.5 py-1.5">
               <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
                 Template Routes
               </span>

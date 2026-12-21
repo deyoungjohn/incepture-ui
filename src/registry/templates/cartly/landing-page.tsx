@@ -224,6 +224,143 @@ function CartlyLogo({ className = "size-8" }: { className?: string }) {
   );
 }
 
+export function CartlyExternalNav({
+  basePath = "/templates/cartly/preview",
+}: {
+  basePath?: string;
+}) {
+  const [openMenu, setOpenMenu] = useState(false);
+  const [mobile, setMobile] = useState(false);
+
+  return (
+    <div className="sticky top-0 z-40 px-2 pt-2 sm:px-4 sm:pt-3">
+      <header className="relative mx-auto flex h-16 max-w-[1240px] items-center gap-6 rounded-full border border-[var(--ct-border)] bg-[var(--ct-surface)]/85 px-3 backdrop-blur-md sm:px-4">
+        <Link href={basePath} aria-label="Cartly home" className="flex shrink-0 items-center gap-2.5">
+          <CartlyLogo className="size-8" />
+          <span className="text-[18px] font-semibold tracking-tight text-[var(--ct-text)]">
+            Cartly
+          </span>
+        </Link>
+
+        <nav aria-label="Main" className="mx-auto hidden items-center gap-1 rounded-full p-1 lg:flex">
+          <div
+            className="relative"
+            onMouseEnter={() => setOpenMenu(true)}
+            onMouseLeave={() => setOpenMenu(false)}
+          >
+            <button
+              type="button"
+              aria-expanded={openMenu}
+              onClick={() => setOpenMenu((v) => !v)}
+              className={`flex h-10 items-center gap-1 rounded-full px-4 text-[14px] font-medium transition-colors cursor-pointer ${
+                openMenu
+                  ? "bg-[var(--ct-accent)] text-[var(--ct-accent-ink)]"
+                  : "text-[var(--ct-text)] hover:bg-[var(--ct-surface-2)]"
+              }`}
+            >
+              Product
+              <ChevronDown className={`size-3.5 transition-transform ${openMenu ? "rotate-180" : ""}`} />
+            </button>
+            {openMenu && (
+              <div className="absolute left-1/2 top-full w-[320px] -translate-x-1/2 pt-3">
+                <ul className="rounded-2xl border border-[var(--ct-border)] bg-[var(--ct-surface)] p-2 shadow-xl">
+                  {[
+                    { label: "Digital Pay-to-Decrypt", note: "AES-256-GCM files unlocked atomically by Fiber HTLC preimages.", href: `${basePath}#how-it-works` },
+                    { label: "Physical Commerce", note: "Shipping capture, atomic stock decrement, and signed webhooks.", href: `${basePath}#features` },
+                    { label: "Instant Payment Links", note: "Shareable /pay/[slug] links for WhatsApp, Instagram, and X.", href: `${basePath}/pay` },
+                    { label: "Live Demo Store", note: "Test a real Digital & Physical Fiber checkout end-to-end.", href: `${basePath}/demo` },
+                  ].map((it) => (
+                    <li key={it.label}>
+                      <Link
+                        href={it.href}
+                        onClick={() => setOpenMenu(false)}
+                        className="block rounded-xl px-3 py-2.5 hover:bg-[var(--ct-surface-2)]"
+                      >
+                        <span className="block text-[14px] font-semibold">{it.label}</span>
+                        <span className="block text-[13px] leading-5 text-[var(--ct-muted)]">
+                          {it.note}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                  <li className="mt-1 border-t border-[var(--ct-border)] pt-1">
+                    <Link
+                      href={`${basePath}/app`}
+                      onClick={() => setOpenMenu(false)}
+                      className="block rounded-xl px-3 py-2.5 text-[14px] font-semibold text-[var(--ct-accent-text)] hover:bg-[var(--ct-surface-2)]"
+                    >
+                      Open Merchant Dashboard
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            )}
+          </div>
+          <Link href={`${basePath}#how-it-works`} className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
+            How it works
+          </Link>
+          <Link href={`${basePath}/demo`} className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
+            Live Demo
+          </Link>
+          <Link href={`${basePath}/faucet`} className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
+            Faucet
+          </Link>
+          <Link href={`${basePath}/docs`} className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
+            Docs
+          </Link>
+          <Link href={`${basePath}#faq`} className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
+            FAQ
+          </Link>
+        </nav>
+
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <ThemeToggle />
+          <Link
+            href={`${basePath}/app`}
+            className="hidden h-11 items-center rounded-full bg-[var(--ct-accent)] px-5 text-[14px] font-semibold text-[var(--ct-accent-ink)] transition-colors hover:bg-[var(--ct-accent-hover)] sm:inline-flex"
+          >
+            Open the app
+          </Link>
+          <button
+            type="button"
+            aria-label={mobile ? "Close menu" : "Open menu"}
+            onClick={() => setMobile((v) => !v)}
+            className="grid size-11 place-items-center rounded-full border border-[var(--ct-border)] lg:hidden cursor-pointer"
+          >
+            {mobile ? <X className="size-4" /> : <Menu className="size-4" />}
+          </button>
+        </div>
+
+        {mobile && (
+          <div className="absolute inset-x-0 top-[72px] rounded-2xl border border-[var(--ct-border)] bg-[var(--ct-surface)] p-4 shadow-xl lg:hidden">
+            <div className="grid grid-cols-2 gap-2">
+              <Link href={`${basePath}/demo`} onClick={() => setMobile(false)} className="flex h-10 items-center justify-center rounded-full border border-[var(--ct-border)] text-sm font-semibold">
+                Live Demo
+              </Link>
+              <Link href={`${basePath}/faucet`} onClick={() => setMobile(false)} className="flex h-10 items-center justify-center rounded-full border border-[var(--ct-border)] text-sm font-semibold">
+                Faucet
+              </Link>
+              <Link href={`${basePath}/docs`} onClick={() => setMobile(false)} className="flex h-10 items-center justify-center rounded-full border border-[var(--ct-border)] text-sm font-semibold">
+                Docs
+              </Link>
+              <Link href={`${basePath}/pay`} onClick={() => setMobile(false)} className="flex h-10 items-center justify-center rounded-full border border-[var(--ct-border)] text-sm font-semibold">
+                Checkout
+              </Link>
+            </div>
+            <Link
+              href={`${basePath}/app`}
+              onClick={() => setMobile(false)}
+              className="mt-2.5 flex h-11 w-full items-center justify-center rounded-full bg-[var(--ct-accent)] text-sm font-semibold text-[var(--ct-accent-ink)]"
+            >
+              Open the app
+            </Link>
+          </div>
+        )}
+      </header>
+    </div>
+  );
+}
+
 export function CartlyLanding({
   basePath = "/templates/cartly/preview",
   heroOnly = false,
@@ -233,8 +370,6 @@ export function CartlyLanding({
 }) {
   const [activeTab, setActiveTab] =
     useState<(typeof SHOWCASE_TABS)[number]["id"]>("overview");
-  const [openMenu, setOpenMenu] = useState(false);
-  const [mobile, setMobile] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const currentTab =
@@ -253,124 +388,7 @@ export function CartlyLanding({
       </div>
 
       {/* 2. Floating Liquid Glass Navbar */}
-      <div className="sticky top-0 z-40 px-2 pt-2 sm:px-4 sm:pt-3">
-        <header className="relative mx-auto flex h-16 max-w-[1240px] items-center gap-6 rounded-full border border-[var(--ct-border)] bg-[var(--ct-surface)]/85 px-3 backdrop-blur-md sm:px-4">
-          <Link href={basePath} aria-label="Cartly home" className="flex shrink-0 items-center gap-2.5">
-            <CartlyLogo className="size-8" />
-            <span className="text-[18px] font-semibold tracking-tight text-[var(--ct-text)]">
-              Cartly
-            </span>
-          </Link>
-
-          <nav aria-label="Main" className="mx-auto hidden items-center gap-1 rounded-full p-1 lg:flex">
-            <div
-              className="relative"
-              onMouseEnter={() => setOpenMenu(true)}
-              onMouseLeave={() => setOpenMenu(false)}
-            >
-              <button
-                type="button"
-                aria-expanded={openMenu}
-                onClick={() => setOpenMenu((v) => !v)}
-                className={`flex h-10 items-center gap-1 rounded-full px-4 text-[14px] font-medium transition-colors cursor-pointer ${
-                  openMenu
-                    ? "bg-[var(--ct-accent)] text-[var(--ct-accent-ink)]"
-                    : "text-[var(--ct-text)] hover:bg-[var(--ct-surface-2)]"
-                }`}
-              >
-                Product
-                <ChevronDown className={`size-3.5 transition-transform ${openMenu ? "rotate-180" : ""}`} />
-              </button>
-              {openMenu && (
-                <div className="absolute left-1/2 top-full w-[320px] -translate-x-1/2 pt-3">
-                  <ul className="rounded-2xl border border-[var(--ct-border)] bg-[var(--ct-surface)] p-2 shadow-xl">
-                    {[
-                      { label: "Digital Pay-to-Decrypt", note: "AES-256-GCM files unlocked atomically by Fiber HTLC preimages.", href: "#how-it-works" },
-                      { label: "Physical Commerce", note: "Shipping capture, atomic stock decrement, and signed webhooks.", href: "#features" },
-                      { label: "Instant Payment Links", note: "Shareable /pay/[slug] links for WhatsApp, Instagram, and X.", href: `${basePath}/pay` },
-                      { label: "Live Demo Store", note: "Test a real Digital & Physical Fiber checkout end-to-end.", href: `${basePath}/demo` },
-                    ].map((it) => (
-                      <li key={it.label}>
-                        <Link
-                          href={it.href}
-                          onClick={() => setOpenMenu(false)}
-                          className="block rounded-xl px-3 py-2.5 hover:bg-[var(--ct-surface-2)]"
-                        >
-                          <span className="block text-[14px] font-semibold">{it.label}</span>
-                          <span className="block text-[13px] leading-5 text-[var(--ct-muted)]">
-                            {it.note}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                    <li className="mt-1 border-t border-[var(--ct-border)] pt-1">
-                      <Link
-                        href={`${basePath}/app`}
-                        onClick={() => setOpenMenu(false)}
-                        className="block rounded-xl px-3 py-2.5 text-[14px] font-semibold text-[var(--ct-accent-text)] hover:bg-[var(--ct-surface-2)]"
-                      >
-                        Open Merchant Dashboard
-                      </Link>
-                    </li>
-                  </ul>
-                </div>
-              )}
-            </div>
-            <Link href="#how-it-works" className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
-              How it works
-            </Link>
-            <Link href={`${basePath}/demo`} className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
-              Live Demo
-            </Link>
-            <Link href={`${basePath}/pay`} className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
-              Hosted Checkout
-            </Link>
-            <Link href={`${basePath}/receipt`} className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
-              Receipts
-            </Link>
-            <Link href="#faq" className="flex h-10 items-center rounded-full px-4 text-[14px] font-medium hover:bg-[var(--ct-surface-2)]">
-              FAQ
-            </Link>
-          </nav>
-
-          <div className="ml-auto flex items-center gap-2 lg:ml-0">
-            <ThemeToggle />
-            <Link
-              href={`${basePath}/app`}
-              className="hidden h-11 items-center rounded-full bg-[var(--ct-accent)] px-5 text-[14px] font-semibold text-[var(--ct-accent-ink)] transition-colors hover:bg-[var(--ct-accent-hover)] sm:inline-flex"
-            >
-              Open the app
-            </Link>
-            <button
-              type="button"
-              aria-label={mobile ? "Close menu" : "Open menu"}
-              onClick={() => setMobile((v) => !v)}
-              className="grid size-11 place-items-center rounded-full border border-[var(--ct-border)] lg:hidden cursor-pointer"
-            >
-              {mobile ? <X className="size-4" /> : <Menu className="size-4" />}
-            </button>
-          </div>
-
-          {mobile && (
-            <div className="absolute inset-x-0 top-[72px] rounded-2xl border border-[var(--ct-border)] bg-[var(--ct-surface)] p-4 shadow-xl lg:hidden">
-              <div className="grid grid-cols-2 gap-2">
-                <Link href={`${basePath}/demo`} className="flex h-10 items-center justify-center rounded-full border border-[var(--ct-border)] text-sm font-semibold">
-                  Live Demo
-                </Link>
-                <Link href={`${basePath}/pay`} className="flex h-10 items-center justify-center rounded-full border border-[var(--ct-border)] text-sm font-semibold">
-                  Checkout
-                </Link>
-              </div>
-              <Link
-                href={`${basePath}/app`}
-                className="mt-2.5 flex h-11 w-full items-center justify-center rounded-full bg-[var(--ct-accent)] text-sm font-semibold text-[var(--ct-accent-ink)]"
-              >
-                Open the app
-              </Link>
-            </div>
-          )}
-        </header>
-      </div>
+      <CartlyExternalNav basePath={basePath} />
 
       {/* 3. Hero 2-Column Split */}
       <section className="relative overflow-hidden bg-[var(--ct-bg)] pb-16 pt-12 sm:pb-24 sm:pt-16">
