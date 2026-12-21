@@ -551,75 +551,262 @@ function PaymentsView() {
 }
 
 function StatementsView() {
+  const [from, setFrom] = useState("2026-11-01");
+  const [to, setTo] = useState("2026-11-30");
+  const [format, setFormat] = useState<"csv" | "pdf">("csv");
+  const [generated, setGenerated] = useState(true);
+  const fingerprint = "8f4e2a9c7d1b6e3f5a0c4d8e2b7f1a9c3e5d7b2f4a6c8e0d1b3f5a7c9e2d4b6f";
+
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6">
       <header className="space-y-1">
-        <h1 className="text-[30px] leading-9 font-bold tracking-[-0.02em]">Statements</h1>
-        <p className="text-xs text-[#5b6b82] dark:text-[#9aa3b2]">
-          Monthly settlement summaries formatted for accounting exports.
+        <h1 className="text-[32px] leading-10 font-bold tracking-[-0.02em]">Statements</h1>
+        <p className="text-sm text-[#5b6b82] dark:text-[#9aa3b2]">
+          Download a deterministic CSV or A4 PDF statement for any period. Its SHA-256 fingerprint
+          proves the file was not edited after it was generated.
         </p>
       </header>
 
-      <div className="rounded-2xl border border-[#e4e7ee] dark:border-[#2b2b33] bg-white dark:bg-[#121216] divide-y divide-[#e4e7ee] dark:divide-[#2b2b33]">
-        {MOCK_STATEMENTS.map((st) => (
-          <div key={st.period} className="flex flex-wrap items-center justify-between gap-4 p-5 text-xs">
-            <div>
-              <p className="font-semibold text-sm">{st.period}</p>
-              <p className="text-[#5b6b82] dark:text-[#9aa3b2]">
-                {st.paymentsCount} settled payments · Fees {formatUsd(st.feesUsd)}
-              </p>
-            </div>
-            <div className="flex items-center gap-4">
-              <span className="font-mono text-sm font-bold tabular-nums">
-                {formatUsd(st.netUsd)}
-              </span>
-              <button
-                type="button"
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#e4e7ee] dark:border-[#2b2b33] px-3 py-1.5 font-medium hover:bg-[#f1f3f7] dark:hover:bg-[#1c1c22] cursor-pointer"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>CSV</span>
-              </button>
+      <div className="rounded-[20px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-white dark:bg-[#121216] p-6 space-y-4">
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div>
+            <label className="text-xs font-medium text-[#5b6b82] dark:text-[#9aa3b2]">From</label>
+            <input
+              type="date"
+              value={from}
+              onChange={(e) => setFrom(e.target.value)}
+              className="mt-1.5 h-11 w-full rounded-[10px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-[#f7f8fa] dark:bg-[#0d0d11] px-3 text-xs"
+            />
+          </div>
+          <div>
+            <label className="text-xs font-medium text-[#5b6b82] dark:text-[#9aa3b2]">To</label>
+            <input
+              type="date"
+              value={to}
+              onChange={(e) => setTo(e.target.value)}
+              className="mt-1.5 h-11 w-full rounded-[10px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-[#f7f8fa] dark:bg-[#0d0d11] px-3 text-xs"
+            />
+          </div>
+          <div>
+            <label className="text-xs font-medium text-[#5b6b82] dark:text-[#9aa3b2]">Format</label>
+            <div className="mt-1.5 flex h-11 gap-1.5 rounded-[10px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-[#f7f8fa] dark:bg-[#0d0d11] p-1">
+              {(["csv", "pdf"] as const).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setFormat(f)}
+                  className={`flex-1 rounded-[7px] text-xs font-semibold uppercase cursor-pointer ${
+                    format === f
+                      ? "bg-[#3f46fe] text-white"
+                      : "text-[#5b6b82] dark:text-[#9aa3b2]"
+                  }`}
+                >
+                  {f}
+                </button>
+              ))}
             </div>
           </div>
-        ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => setGenerated(true)}
+          className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-[#3f46fe] px-5 text-sm font-semibold text-white hover:bg-[#2e35e0] cursor-pointer"
+        >
+          Generate {format.toUpperCase()} Statement
+        </button>
       </div>
+
+      {generated && (
+        <div className="space-y-4">
+          <div className="rounded-[20px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-white dark:bg-[#121216] p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm font-bold">SHA-256 Fingerprint</p>
+              <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                Checksum verified ✓
+              </span>
+            </div>
+            <p className="break-all rounded-xl bg-[#f7f8fa] dark:bg-[#0d0d11] p-3 font-mono text-[11.5px] text-[#5b6b82] dark:text-[#9aa3b2]">
+              {fingerprint}
+            </p>
+            <button
+              type="button"
+              className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-[#e4e7ee] dark:border-[#2b2b33] px-4 text-xs font-semibold hover:bg-[#f1f3f7] dark:hover:bg-[#1c1c22] cursor-pointer"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Download openrail-statement-{from}-to-{to}.{format}
+            </button>
+          </div>
+
+          <div className="overflow-hidden rounded-[20px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-white dark:bg-[#121216]">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#e4e7ee] dark:border-[#2b2b33] bg-[#f7f8fa] dark:bg-[#0d0d11] text-[#5b6b82] dark:text-[#9aa3b2]">
+                <tr>
+                  <th className="px-4 py-3 font-medium">Period</th>
+                  <th className="px-4 py-3 font-medium">Payments</th>
+                  <th className="px-4 py-3 font-medium">Gross</th>
+                  <th className="px-4 py-3 font-medium">Fees (0.25%)</th>
+                  <th className="px-4 py-3 text-right font-medium">Net Settled</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#e4e7ee] dark:divide-[#2b2b33]">
+                {MOCK_STATEMENTS.map((st) => (
+                  <tr key={st.period}>
+                    <td className="px-4 py-3 font-semibold">{st.period}</td>
+                    <td className="px-4 py-3 tabular-nums">{st.paymentsCount}</td>
+                    <td className="px-4 py-3 font-mono tabular-nums">{formatUsd(st.grossUsd)}</td>
+                    <td className="px-4 py-3 font-mono tabular-nums text-[#5b6b82] dark:text-[#9aa3b2]">
+                      {formatUsd(st.feesUsd)}
+                    </td>
+                    <td className="px-4 py-3 text-right font-mono font-bold tabular-nums">
+                      {formatUsd(st.netUsd)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
 function CashoutView() {
-  const [submitted, setSubmitted] = useState(false);
+  const chains = ["Base", "Arbitrum", "Optimism", "Polygon", "Solana", "Ethereum", "NEAR"] as const;
+  const [chain, setChain] = useState<(typeof chains)[number]>("Base");
+  const [percent, setPercent] = useState(50);
+  const [address, setAddress] = useState("0x742d35Cc6634C0532925a3b844Bc454e4438f44e");
+  const [quoted, setQuoted] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  const amountUsd = (MOCK_ACCOUNT.settledBalanceUsd * percent) / 100;
+  const routeFee = Math.max(0.15, amountUsd * 0.002);
 
   return (
-    <div className="max-w-xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-6">
       <header className="space-y-1">
-        <h1 className="text-[30px] leading-9 font-bold tracking-[-0.02em]">Cashout</h1>
-        <p className="text-xs text-[#5b6b82] dark:text-[#9aa3b2]">
-          Withdraw settled treasury balance to your linked bank or external wallet.
+        <h1 className="text-[32px] leading-10 font-bold tracking-[-0.02em]">Payout</h1>
+        <p className="text-sm text-[#5b6b82] dark:text-[#9aa3b2]">
+          Send USDC from your settled NEAR Intents balance to any supported chain in one signature.
         </p>
       </header>
 
-      <div className="rounded-2xl border border-[#e4e7ee] dark:border-[#2b2b33] bg-white dark:bg-[#121216] p-6 space-y-5">
-        <div className="flex items-baseline justify-between border-b border-[#e4e7ee] dark:border-[#2b2b33] pb-4">
-          <span className="text-xs text-[#5b6b82] dark:text-[#9aa3b2]">Available to withdraw</span>
+      <div className="rounded-[22px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-white dark:bg-[#121216] p-6 sm:p-8 space-y-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e4e7ee] dark:border-[#2b2b33] pb-4">
+          <span className="text-xs text-[#5b6b82] dark:text-[#9aa3b2]">
+            Available USDC balance
+          </span>
           <span className="text-2xl font-bold font-mono tabular-nums">
             {formatUsd(MOCK_ACCOUNT.settledBalanceUsd)}
           </span>
         </div>
-        <div className="space-y-1.5 text-xs">
-          <p className="font-medium">Destination</p>
-          <div className="rounded-xl border border-[#e4e7ee] dark:border-[#2b2b33] bg-[#f7f8fa] dark:bg-[#0d0d11] p-3.5 font-mono">
-            Treasury Checking ···· 4829 (ACH / Instant)
+
+        <div>
+          <p className="mb-2 text-xs font-medium text-[#5b6b82] dark:text-[#9aa3b2]">
+            Destination chain
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {chains.map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => {
+                  setChain(c);
+                  setQuoted(false);
+                  setSent(false);
+                }}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  chain === c
+                    ? "bg-[#3f46fe] text-white"
+                    : "border border-[#e4e7ee] dark:border-[#2b2b33] text-[#5b6b82] dark:text-[#9aa3b2] hover:bg-[#f1f3f7] dark:hover:bg-[#1c1c22]"
+                }`}
+              >
+                {c}
+              </button>
+            ))}
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setSubmitted((v) => !v)}
-          className="w-full rounded-[10px] bg-[#3f46fe] py-3 text-xs font-semibold text-white hover:bg-[#2e35e0] cursor-pointer"
-        >
-          {submitted ? "Withdrawal Scheduled ($1,000.00) ✓" : "Withdraw $1,000.00"}
-        </button>
+
+        <div className="space-y-3">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-medium text-[#5b6b82] dark:text-[#9aa3b2]">Amount ({percent}%)</span>
+            <span className="font-mono text-lg font-bold tabular-nums">{formatUsd(amountUsd)}</span>
+          </div>
+          <input
+            type="range"
+            min={5}
+            max={100}
+            step={5}
+            value={percent}
+            onChange={(e) => {
+              setPercent(Number(e.target.value));
+              setQuoted(false);
+              setSent(false);
+            }}
+            className="w-full accent-[#3f46fe]"
+          />
+          <div className="flex justify-between gap-2">
+            {[25, 50, 75, 100].map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => setPercent(p)}
+                className="flex-1 rounded-lg border border-[#e4e7ee] dark:border-[#2b2b33] py-1 text-[11px] font-semibold hover:bg-[#f1f3f7] dark:hover:bg-[#1c1c22] cursor-pointer"
+              >
+                {p}%
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <label className="text-xs font-medium text-[#5b6b82] dark:text-[#9aa3b2]">
+            Recipient address on {chain}
+          </label>
+          <input
+            type="text"
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+            className="mt-1.5 h-12 w-full rounded-[12px] border border-[#e4e7ee] dark:border-[#2b2b33] bg-[#f7f8fa] dark:bg-[#0d0d11] px-4 font-mono text-xs"
+          />
+        </div>
+
+        {quoted && (
+          <div className="rounded-2xl border border-[#3f46fe]/30 bg-[#ecedff] dark:bg-[#14163f] p-4 text-xs space-y-2">
+            <div className="flex justify-between">
+              <span className="text-[#5b6b82] dark:text-[#9aa3b2]">Route cost</span>
+              <span className="font-mono font-semibold">{formatUsd(routeFee)}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-[#5b6b82] dark:text-[#9aa3b2]">Estimated receive on {chain}</span>
+              <span className="font-mono font-bold">
+                {formatUsd(Math.max(0, amountUsd - routeFee))} USDC
+              </span>
+            </div>
+          </div>
+        )}
+
+        {sent ? (
+          <div className="rounded-xl bg-emerald-500/15 p-4 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+            Payout of {formatUsd(amountUsd)} USDC signed &amp; dispatched to {chain} ✓
+          </div>
+        ) : quoted ? (
+          <button
+            type="button"
+            onClick={() => setSent(true)}
+            className="w-full rounded-[12px] bg-[#3f46fe] py-3.5 text-sm font-semibold text-white hover:bg-[#2e35e0] cursor-pointer"
+          >
+            Sign &amp; Send {formatUsd(amountUsd)} to {chain}
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setQuoted(true)}
+            className="w-full rounded-[12px] bg-[#3f46fe] py-3.5 text-sm font-semibold text-white hover:bg-[#2e35e0] cursor-pointer"
+          >
+            Get live quote
+          </button>
+        )}
       </div>
     </div>
   );

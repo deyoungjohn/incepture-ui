@@ -560,6 +560,11 @@ export function CartlyAppShell({
   const [settingsTab, setSettingsTab] = useState<
     "store-profile" | "e2ee-key-vault" | "web-notifications" | "fiber-status" | "email-delivery-log"
   >("store-profile");
+  const [editingProductId, setEditingProductId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editPrice, setEditPrice] = useState("");
+  const [statementFormat, setStatementFormat] = useState<"pdf" | "csv">("pdf");
+  const [statementRange, setStatementRange] = useState("Last 30 days");
   const [products, setProducts] = useState(CARTLY_PRODUCTS);
 
   const chart = REVENUE_SERIES[revenueAsset];
@@ -1151,72 +1156,222 @@ export function CartlyAppShell({
         )}
 
         {section === "products" && (
-          <div className="grid gap-4 md:grid-cols-2">
-            {products.map((p) => (
-              <Card key={p.id} className="p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-base font-semibold">{p.title}</p>
-                    <p className="mt-0.5 font-mono text-xs text-[var(--ct-muted)]">/pay/{p.slug}</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setProducts((prev) =>
-                        prev.map((x) =>
-                          x.id === p.id
-                            ? { ...x, status: x.status === "Active" ? "Paused" : "Active" }
-                            : x
+          <div className="flex flex-col gap-4 sm:gap-5">
+            {/* E2EE Key Vault Backup Strip */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--ct-border)] bg-[var(--ct-surface-2)]/40 px-4 py-3 text-[12.5px] text-[var(--ct-muted)]">
+              <div className="flex flex-wrap items-center gap-2">
+                <Chip tone="teal">E2EE Key Vault</Chip>
+                <span>
+                  {products.length} product #fragment keys stored locally in your browser. Export an
+                  offline backup regularly.
+                </span>
+              </div>
+              <button
+                type="button"
+                className="shrink-0 font-semibold text-[var(--ct-accent-text)] hover:underline cursor-pointer"
+              >
+                Export .json backup
+              </button>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              {products.map((p) => (
+                <Card key={p.id} className="p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-3 min-w-0">
+                      <span className="grid size-12 shrink-0 place-items-center rounded-[12px] bg-[var(--ct-crypto-bg)] text-[var(--ct-crypto)]">
+                        <CartlyIcon name="digital" className="size-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-base font-semibold">{p.title}</p>
+                        <p className="mt-0.5 truncate font-mono text-[11.5px] text-[var(--ct-muted)]">
+                          /pay/{p.slug}#Y2FydGx5LWRlbW8temswMQ
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setProducts((prev) =>
+                          prev.map((x) =>
+                            x.id === p.id
+                              ? { ...x, status: x.status === "Active" ? "Paused" : "Active" }
+                              : x
+                          )
                         )
-                      )
-                    }
-                    className="cursor-pointer"
-                  >
-                    <Chip tone={p.status === "Active" ? "success" : "muted"}>{p.status}</Chip>
-                  </button>
-                </div>
-                <div className="mt-4 flex items-center justify-between border-t border-[var(--ct-border)] pt-3 text-xs">
-                  <span className="font-semibold tabular-nums">
-                    {p.price} {p.asset} · {p.sales} sales
-                  </span>
-                  <Link
-                    href={`${basePath}/pay`}
-                    className="rounded-[8px] bg-[var(--ct-accent)] px-3 py-1 font-semibold text-[var(--ct-accent-ink)]"
-                  >
-                    Open link
-                  </Link>
-                </div>
-              </Card>
-            ))}
+                      }
+                      className="cursor-pointer shrink-0"
+                    >
+                      <Chip tone={p.status === "Active" ? "success" : "muted"}>{p.status}</Chip>
+                    </button>
+                  </div>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ct-border)] pt-3 text-xs">
+                    <span className="font-semibold tabular-nums">
+                      {p.price} {p.asset} · {p.sales} sales
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingProductId(p.id);
+                          setEditTitle(p.title);
+                          setEditPrice(String(p.price));
+                        }}
+                        className="rounded-[8px] border border-[var(--ct-border)] px-3 py-1 font-semibold hover:bg-[var(--ct-surface-2)] cursor-pointer"
+                      >
+                        Edit
+                      </button>
+                      <Link
+                        href={`${basePath}/pay`}
+                        className="rounded-[8px] bg-[var(--ct-accent)] px-3 py-1 font-semibold text-[var(--ct-accent-ink)]"
+                      >
+                        Open link
+                      </Link>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+
+            {editingProductId && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+                <Card className="w-full max-w-md p-6 space-y-4">
+                  <h2 className="text-lg font-semibold">Edit product</h2>
+                  <div className="space-y-3">
+                    <div>
+                      <label className="text-xs text-[var(--ct-muted)]">Title</label>
+                      <input
+                        type="text"
+                        value={editTitle}
+                        onChange={(e) => setEditTitle(e.target.value)}
+                        className="mt-1 h-10 w-full rounded-[10px] border border-[var(--ct-border)] bg-[var(--ct-bg)] px-3 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs text-[var(--ct-muted)]">Price</label>
+                      <input
+                        type="text"
+                        value={editPrice}
+                        onChange={(e) => setEditPrice(e.target.value)}
+                        className="mt-1 h-10 w-full rounded-[10px] border border-[var(--ct-border)] bg-[var(--ct-bg)] px-3 text-sm tabular-nums"
+                      />
+                    </div>
+                  </div>
+                  <div className="flex justify-end gap-2 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setEditingProductId(null)}
+                      className="h-9 rounded-[10px] border border-[var(--ct-border)] px-4 text-xs font-semibold cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProducts((prev) =>
+                          prev.map((x) =>
+                            x.id === editingProductId
+                              ? { ...x, title: editTitle, price: Number(editPrice) || x.price }
+                              : x
+                          )
+                        );
+                        setEditingProductId(null);
+                      }}
+                      className="h-9 rounded-[10px] bg-[var(--ct-accent)] px-4 text-xs font-semibold text-[var(--ct-accent-ink)] cursor-pointer"
+                    >
+                      Save changes
+                    </button>
+                  </div>
+                </Card>
+              </div>
+            )}
           </div>
         )}
 
         {section === "sales" && (
-          <Card className="p-5 sm:p-6">
-            <h2 className="mb-4 text-[15px] font-semibold">All settled sales</h2>
-            <table className="w-full text-left text-[13px]">
-              <thead className="border-b border-[var(--ct-border)] text-[12px] text-[var(--ct-muted)]">
-                <tr>
-                  <th className="py-2.5 pr-4 font-medium">Order</th>
-                  <th className="py-2.5 pr-4 font-medium">Product</th>
-                  <th className="py-2.5 pr-4 font-medium">Buyer</th>
-                  <th className="py-2.5 pr-4 font-medium">Rail</th>
-                  <th className="py-2.5 text-right font-medium">Amount</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--ct-border)]">
-                {CARTLY_ORDERS.map((o) => (
-                  <tr key={o.id}>
-                    <td className="py-3 pr-4 font-mono text-xs">{o.id}</td>
-                    <td className="py-3 pr-4 font-semibold">{o.product}</td>
-                    <td className="py-3 pr-4 text-[var(--ct-muted)]">{o.buyer}</td>
-                    <td className="py-3 pr-4 text-[var(--ct-muted)]">{o.rail}</td>
-                    <td className="py-3 text-right font-semibold tabular-nums">{o.amount}</td>
+          <div className="flex flex-col gap-4 sm:gap-5">
+            <Card className="p-5 sm:p-6">
+              <h2 className="mb-4 text-[15px] font-semibold">All settled sales</h2>
+              <table className="w-full text-left text-[13px]">
+                <thead className="border-b border-[var(--ct-border)] text-[12px] text-[var(--ct-muted)]">
+                  <tr>
+                    <th className="py-2.5 pr-4 font-medium">Order</th>
+                    <th className="py-2.5 pr-4 font-medium">Product</th>
+                    <th className="py-2.5 pr-4 font-medium">Buyer</th>
+                    <th className="py-2.5 pr-4 font-medium">Rail</th>
+                    <th className="py-2.5 text-right font-medium">Amount</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </Card>
+                </thead>
+                <tbody className="divide-y divide-[var(--ct-border)]">
+                  {CARTLY_ORDERS.map((o) => (
+                    <tr key={o.id}>
+                      <td className="py-3 pr-4 font-mono text-xs">{o.id}</td>
+                      <td className="py-3 pr-4 font-semibold">{o.product}</td>
+                      <td className="py-3 pr-4 text-[var(--ct-muted)]">{o.buyer}</td>
+                      <td className="py-3 pr-4 text-[var(--ct-muted)]">{o.rail}</td>
+                      <td className="py-3 text-right font-semibold tabular-nums">{o.amount}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Card>
+
+            {/* StatementsCard matching cartly-lab/cartly/src/components/dashboard/statements-card.tsx */}
+            <Card className="p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex items-start gap-3">
+                  <IconBox name="payments" tint="teal" />
+                  <div>
+                    <h2 className="text-[15px] font-semibold">Accounting statements</h2>
+                    <p className="text-[13px] text-[var(--ct-muted)]">
+                      Export deterministic A4 PDF or formula-safe CSV statements with SHA-256
+                      integrity hash.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {["Last 7 days", "Last 30 days", "This month", "Last 90 days"].map((lbl) => (
+                    <button
+                      key={lbl}
+                      type="button"
+                      onClick={() => setStatementRange(lbl)}
+                      className={`rounded-full px-3 py-1 text-[11.5px] font-semibold cursor-pointer ${
+                        statementRange === lbl
+                          ? "bg-[var(--ct-accent)] text-[var(--ct-accent-ink)]"
+                          : "border border-[var(--ct-border)] bg-[var(--ct-bg)] text-[var(--ct-muted)]"
+                      }`}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--ct-border)] bg-[var(--ct-bg)] p-4">
+                <div className="flex gap-2">
+                  {(["pdf", "csv"] as const).map((fmt) => (
+                    <button
+                      key={fmt}
+                      type="button"
+                      onClick={() => setStatementFormat(fmt)}
+                      className={`rounded-[8px] px-3 py-1.5 text-xs font-semibold uppercase cursor-pointer ${
+                        statementFormat === fmt
+                          ? "bg-[var(--ct-accent)] text-[var(--ct-accent-ink)]"
+                          : "border border-[var(--ct-border)] text-[var(--ct-muted)]"
+                      }`}
+                    >
+                      {fmt === "pdf" ? "PDF Statement (A4)" : "CSV Spreadsheet"}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="inline-flex h-9 items-center rounded-[10px] bg-[var(--ct-accent)] px-4 text-xs font-semibold text-[var(--ct-accent-ink)] cursor-pointer"
+                >
+                  Download {statementFormat.toUpperCase()} ({statementRange})
+                </button>
+              </div>
+            </Card>
+          </div>
         )}
 
         {section === "payouts" && (
