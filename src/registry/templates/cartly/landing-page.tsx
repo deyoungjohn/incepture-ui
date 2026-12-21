@@ -334,6 +334,9 @@ export function CartlyExternalNav({
         {mobile && (
           <div className="absolute inset-x-0 top-[72px] rounded-2xl border border-[var(--ct-border)] bg-[var(--ct-surface)] p-4 shadow-xl lg:hidden">
             <div className="grid grid-cols-2 gap-2">
+              <Link href={`${basePath}#how-it-works`} onClick={() => setMobile(false)} className="flex h-10 items-center justify-center rounded-full border border-[var(--ct-border)] text-sm font-semibold">
+                How it works
+              </Link>
               <Link href={`${basePath}/demo`} onClick={() => setMobile(false)} className="flex h-10 items-center justify-center rounded-full border border-[var(--ct-border)] text-sm font-semibold">
                 Live Demo
               </Link>
@@ -342,9 +345,6 @@ export function CartlyExternalNav({
               </Link>
               <Link href={`${basePath}/docs`} onClick={() => setMobile(false)} className="flex h-10 items-center justify-center rounded-full border border-[var(--ct-border)] text-sm font-semibold">
                 Docs
-              </Link>
-              <Link href={`${basePath}/pay`} onClick={() => setMobile(false)} className="flex h-10 items-center justify-center rounded-full border border-[var(--ct-border)] text-sm font-semibold">
-                Checkout
               </Link>
             </div>
             <Link

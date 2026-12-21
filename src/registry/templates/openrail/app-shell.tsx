@@ -67,10 +67,19 @@ export function SettlementAppShell({ basePath, subpath }: AppShellProps) {
         <div>
           <div className="flex items-center justify-between px-2 pb-4 border-b border-[#e4e7ee] dark:border-[#2b2b33]">
             <Link href={basePath} className="inline-flex items-center gap-2 font-semibold">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#3f46fe] text-white">
-                <Layers className="h-4 w-4" />
-              </span>
-              {!collapsed && <span className="text-[15px] tracking-[-0.025em]">OpenRail</span>}
+              {collapsed ? (
+                <img
+                  src="/images/templates/openrail/brand/mark.svg"
+                  alt="Openrail"
+                  className="h-6 w-auto"
+                />
+              ) : (
+                <img
+                  src="/images/templates/openrail/brand/wordmark.svg"
+                  alt="Openrail"
+                  className="h-7 w-auto"
+                />
+              )}
             </Link>
 
             <button

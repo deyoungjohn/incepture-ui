@@ -188,84 +188,149 @@ export function CartlyFaucetPage({
 }
 
 /* ============================================================================
- * /docs — Documentation Shell (1:1 clone of cartly.incepture.dev/docs)
+ * /docs — 3-Column Documentation Shell (1:1 match to cartly.incepture.dev/docs)
  * ========================================================================== */
-const CARTLY_DOCS = [
+const CARTLY_DOC_GROUPS = [
   {
-    slug: "zk-e2ee",
-    title: "Zero-Knowledge E2EE Delivery",
-    body: "Before upload, your browser encrypts each digital file locally with AES-256-GCM and splits the 256-bit File Encryption Key via 2-of-2 XOR: half stays in the payment link's #fragment (never sent to HTTP servers), and half is wrapped behind each buyer's Fiber HTLC payment preimage.",
-    code: `// Buyer browser unwrap after Fiber HTLC settlement\nconst keyShare2 = xor(wrappedShare, sha256(htlcPreimage));\nconst fek = xor(urlFragmentKey, keyShare2);\nconst plaintext = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, fek, ciphertext);`,
+    group: "Getting started",
+    items: [
+      { slug: "introduction", title: "Introduction", body: "Cartly is a zero-knowledge hosted merchant checkout built natively on Nervos Fiber Network. Digital files encrypt client-side with AES-256-GCM before upload so Cartly only ever holds opaque ciphertext." },
+      { slug: "quickstart", title: "Quickstart", body: "Publish your first encrypted digital product in under 60 seconds: upload your file in the browser, share the generated /pay/[slug]#key link, and receive sub-second Fiber settlements." },
+    ],
   },
   {
-    slug: "hosted-checkout",
-    title: "Hosted Payment Links (/pay/[slug])",
-    body: "Every published product gets a human-readable payment link (/pay/sea-fintech-ui-kit) supporting JoyID passkey sign-in and BOLT-style Fiber QR invoices across CKB, SUSD, and CUSD.",
-    code: `POST /api/orders\nIdempotency-Key: ord_9921_retry_safe\n{ "productSlug": "sea-fintech-ui-kit", "asset": "CUSD" }`,
+    group: "Concepts",
+    items: [
+      { slug: "zk-e2ee", title: "Zero-Knowledge E2EE Delivery", body: "2-of-2 XOR key splitting guarantees 0 bytes of plaintext ever touch Cartly servers. Half the key stays in your payment link's #fragment and half is wrapped behind each buyer's Fiber HTLC preimage." },
+      { slug: "hosted-checkout", title: "Hosted Payment Links", body: "Human-readable /pay/[slug] URLs ready for WhatsApp, Instagram, and X with JoyID passkey sign-in and BOLT-style Fiber QR invoices." },
+    ],
   },
   {
-    slug: "byo-fnn",
-    title: "Self-Hosted Fiber Node (BYO-FNN)",
-    body: "Use Cartly's hosted Pudge testnet relay for instant demos, or point Settings → Fiber Node RPC at your own HTTPS FNN node for direct non-custodial payouts and keysend dispatch.",
-    code: `FIBER_RPC_URL="https://fnn.your-domain.com"\nFIBER_RPC_AUTH="Bearer fnn_live_..."`,
+    group: "Guides",
+    items: [
+      { slug: "byo-fnn", title: "Self-Hosted Fiber Node (BYO-FNN)", body: "Connect your own HTTPS Fiber Node RPC in Settings for direct non-custodial payouts, batch CSV dispatch, and keysend settlements." },
+      { slug: "webhooks", title: "Signed Webhooks", body: "Verify HMAC-SHA256 webhook signatures on checkout.paid events with automatic idempotency protection." },
+    ],
+  },
+  {
+    group: "Reference",
+    items: [
+      { slug: "cusd-xudt", title: "CUSD xUDT Token Spec", body: "CartlyUSD (CUSD) testnet xUDT type script specification and Fiber node UDT whitelist YAML configuration." },
+    ],
   },
 ];
+
+const FLAT_CARTLY_DOCS = CARTLY_DOC_GROUPS.flatMap((g) => g.items);
 
 export function CartlyDocsPage({
   basePath = "/templates/cartly/preview",
 }: {
   basePath?: string;
 }) {
-  const [active, setActive] = useState(CARTLY_DOCS[0].slug);
+  const [active, setActive] = useState(FLAT_CARTLY_DOCS[0].slug);
   const [query, setQuery] = useState("");
-  const current = CARTLY_DOCS.find((d) => d.slug === active) ?? CARTLY_DOCS[0];
+  const currentIdx = Math.max(0, FLAT_CARTLY_DOCS.findIndex((d) => d.slug === active));
+  const current = FLAT_CARTLY_DOCS[currentIdx] ?? FLAT_CARTLY_DOCS[0];
+  const nextDoc = FLAT_CARTLY_DOCS[currentIdx + 1] ?? null;
 
   return (
     <div className="ct-root min-h-screen bg-[var(--ct-bg)] text-[var(--ct-text)] antialiased">
-      <CartlyExternalNav basePath={basePath} />
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[240px_1fr]">
-        <aside className="space-y-4">
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-3 size-4 text-[var(--ct-muted)]" />
+      {/* Dedicated 3-Column Docs Header (matches live cartly.incepture.dev/docs) */}
+      <header className="sticky top-0 z-40 border-b border-[var(--ct-border)] bg-[var(--ct-surface)]/95 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <Link href={basePath} className="text-base font-semibold tracking-tight">
+              Cartly
+            </Link>
+            <span className="rounded-md bg-[var(--ct-accent-container)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ct-accent-text)]">
+              Docs
+            </span>
+          </div>
+          <div className="relative hidden w-72 sm:block">
+            <Search className="pointer-events-none absolute left-3 top-2.5 size-3.5 text-[var(--ct-muted)]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter docs..."
-              className="h-10 w-full rounded-xl border border-[var(--ct-border)] bg-[var(--ct-surface)] pl-9 pr-3 text-xs"
+              placeholder="Search the docs (Ctrl K)"
+              className="h-9 w-full rounded-xl border border-[var(--ct-border)] bg-[var(--ct-bg)] pl-8 pr-3 text-xs"
             />
           </div>
-          <nav className="space-y-1">
-            {CARTLY_DOCS.filter((d) =>
-              d.title.toLowerCase().includes(query.toLowerCase())
-            ).map((d) => (
-              <button
-                key={d.slug}
-                type="button"
-                onClick={() => setActive(d.slug)}
-                className={`flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-semibold cursor-pointer ${
-                  d.slug === active
-                    ? "bg-[var(--ct-accent-container)] text-[var(--ct-accent-text)]"
-                    : "text-[var(--ct-muted)] hover:bg-[var(--ct-surface-2)]"
-                }`}
-              >
-                <BookOpen className="size-3.5 shrink-0" />
-                {d.title}
-              </button>
-            ))}
-          </nav>
+          <div className="flex items-center gap-2">
+            <Link
+              href={`${basePath}/app`}
+              className="inline-flex h-9 items-center rounded-full bg-[var(--ct-accent)] px-4 text-xs font-semibold text-[var(--ct-accent-ink)]"
+            >
+              Open the app
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[240px_1fr_200px]">
+        {/* Left Sidebar */}
+        <aside className="space-y-5">
+          {CARTLY_DOC_GROUPS.map((grp) => (
+            <div key={grp.group}>
+              <p className="mb-1.5 px-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--ct-muted)]">
+                {grp.group}
+              </p>
+              <div className="space-y-0.5">
+                {grp.items
+                  .filter((d) => d.title.toLowerCase().includes(query.toLowerCase()))
+                  .map((d) => (
+                    <button
+                      key={d.slug}
+                      type="button"
+                      onClick={() => setActive(d.slug)}
+                      className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium cursor-pointer ${
+                        d.slug === active
+                          ? "bg-[var(--ct-accent-container)] font-semibold text-[var(--ct-accent-text)]"
+                          : "text-[var(--ct-muted)] hover:bg-[var(--ct-surface-2)]"
+                      }`}
+                    >
+                      <BookOpen className="size-3.5 shrink-0" />
+                      {d.title}
+                    </button>
+                  ))}
+              </div>
+            </div>
+          ))}
         </aside>
 
-        <article className="rounded-[24px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-6 sm:p-10">
-          <span className="text-xs font-semibold text-[var(--ct-accent-text)]">
-            Cartly Documentation
-          </span>
+        {/* Center Article */}
+        <main className="min-w-0 rounded-[20px] border border-[var(--ct-border)] bg-[var(--ct-surface)] p-6 sm:p-10">
+          <p className="text-xs font-semibold text-[var(--ct-accent-text)]">Cartly Documentation</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">{current.title}</h1>
           <p className="mt-4 text-[15px] leading-relaxed text-[var(--ct-muted)]">{current.body}</p>
-          <pre className="mt-6 overflow-x-auto rounded-2xl bg-[#141210] p-4 font-mono text-xs leading-relaxed text-[#f5e7d3]">
-            {current.code}
-          </pre>
-        </article>
+          <pre className="mt-6 overflow-x-auto rounded-2xl bg-[#141210] p-4 font-mono text-xs leading-relaxed text-[#f5e7d3]">{`// Zero-knowledge 2-of-2 XOR unwrap in buyer browser
+const keyShare2 = xor(wrappedShare, sha256(htlcPreimage));
+const fek = xor(urlFragmentKey, keyShare2);
+const plaintext = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, fek, ciphertext);`}</pre>
+          {nextDoc && (
+            <div className="mt-8 flex justify-end border-t border-[var(--ct-border)] pt-5">
+              <button
+                type="button"
+                onClick={() => setActive(nextDoc.slug)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--ct-border)] px-4 py-2 text-xs font-semibold hover:bg-[var(--ct-surface-2)] cursor-pointer"
+              >
+                Next: {nextDoc.title} <ArrowRight className="size-3.5" />
+              </button>
+            </div>
+          )}
+        </main>
+
+        {/* Right On This Page TOC */}
+        <aside className="hidden lg:block">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ct-muted)]">
+            On this page
+          </p>
+          <ul className="mt-3 space-y-2 border-l border-[var(--ct-border)] pl-3 text-xs text-[var(--ct-muted)]">
+            <li className="font-semibold text-[var(--ct-accent-text)]">Overview</li>
+            <li>Key split protocol</li>
+            <li>Verification</li>
+          </ul>
+        </aside>
       </div>
     </div>
   );

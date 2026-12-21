@@ -323,62 +323,114 @@ can_trade = is_us and vol_ok`}</pre>
 }
 
 /* ============================================================================
- * /docs — Documentation (1:1 clone of temper.incepture.dev/docs)
+ * /docs — 3-Column Documentation Shell (1:1 match to temper.incepture.dev/docs)
  * ========================================================================== */
-const TEMPER_DOCS = [
+const TEMPER_DOC_GROUPS = [
   {
-    slug: "getting-started",
-    title: "Getting Started",
-    body: "Paste any TradingView Pine Script v1–v6 strategy into Temper's Backtester, select one of 41 curated Solana tokenized equity pools, and run the 7-Point Preflight Gate inside a deterministic Web Worker.",
+    group: "Getting Started",
+    items: [
+      { slug: "introduction", title: "Introduction", body: "Temper is a Solana Tokenized Equities Pine Script Engine & Risk Terminal. Stress-test TradingView strategies against real Raydium CLMM liquidity before risking a single USDC." },
+      { slug: "quickstart", title: "Quickstart", body: "Paste any Pine Script v1–v6 strategy into the Backtester, run the 70/30 Dual-Window Preflight Gate in your browser Web Worker, and anchor a Strategy Passport." },
+    ],
   },
   {
-    slug: "preflight-gate",
-    title: "7-Point Preflight Gate (70/30 Split)",
-    body: "Every strategy is evaluated on 70% development candles and 30% unseen holdout candles. Scripts failing lookahead linting, max drawdown, minimum trade count, or CLMM slippage floors cannot deploy live.",
+    group: "Concepts",
+    items: [
+      { slug: "preflight-gate", title: "7-Point Preflight Gate", body: "Every strategy is evaluated on 70% development candles and 30% unseen holdout candles under an immutable SHA-256 thresholds fingerprint." },
+      { slug: "session-guards", title: "Weekend Liquidity & Session Guards", body: "Restricting entries to US equity hours (13:00–22:00 UTC) eliminates thin weekend AMM fills and basis drift." },
+    ],
   },
   {
-    slug: "risk-firewall",
-    title: "Anchor Risk Firewall Policy PDA",
-    body: "Temper is 100% non-custodial. Funds remain in your wallet ATA with a bounded SPL Token delegation enforced onchain by your PolicyAccount PDA (per-order notional cap, 24h spend cap, ±75 bps basis guard, and 1-click revoke).",
+    group: "Onchain & Solana",
+    items: [
+      { slug: "anchor-firewall", title: "Anchor Risk Firewall PDA", body: "Non-custodial PolicyAccount PDA enforcing per-order caps, 24h spend ceilings, ±75 bps basis guards, and 1-click SPL Token delegation revoke." },
+      { slug: "spl-memo", title: "SPL Memo v2 Audit Trail", body: "Every live Jupiter Swap V1 execution attaches a compact JSON memo binding the exact strategy SHA-256 hash and gate verdict onchain." },
+    ],
   },
 ];
+
+const FLAT_TEMPER_DOCS = TEMPER_DOC_GROUPS.flatMap((g) => g.items);
 
 export function TemperDocsPage({
   basePath = "/templates/temper/preview",
 }: {
   basePath?: string;
 }) {
-  const [slug, setSlug] = useState(TEMPER_DOCS[0].slug);
-  const current = TEMPER_DOCS.find((d) => d.slug === slug) ?? TEMPER_DOCS[0];
+  const [slug, setSlug] = useState(FLAT_TEMPER_DOCS[0].slug);
+  const current = FLAT_TEMPER_DOCS.find((d) => d.slug === slug) ?? FLAT_TEMPER_DOCS[0];
 
   return (
     <div className="tp-root min-h-screen bg-[var(--tp-bg)] text-[var(--tp-text)] antialiased">
-      <TemperMarketingNav basePath={basePath} activeTab="docs" />
-      <main className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[240px_1fr]">
-        <aside className="space-y-1">
-          {TEMPER_DOCS.map((d) => (
-            <button
-              key={d.slug}
-              type="button"
-              onClick={() => setSlug(d.slug)}
-              className={`flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-semibold cursor-pointer ${
-                d.slug === slug
-                  ? "bg-[var(--tp-accent)] text-[var(--tp-accent-ink)]"
-                  : "text-[var(--tp-muted)] hover:bg-[var(--tp-surface-2)]"
-              }`}
+      {/* Dedicated 3-Column Docs Header (matches live temper.incepture.dev/docs) */}
+      <header className="sticky top-0 z-40 border-b border-[var(--tp-border)] bg-[var(--tp-surface)]/95 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+          <Link href={`${basePath}/docs`} className="flex items-center gap-2 text-sm font-semibold">
+            <ShieldCheck className="size-4 text-[var(--tp-accent)]" />
+            <span>Temper Docs</span>
+          </Link>
+          <div className="flex items-center gap-2.5">
+            <Link
+              href={basePath}
+              className="text-xs font-medium text-[var(--tp-muted)] hover:text-[var(--tp-text)]"
             >
-              <BookOpen className="size-3.5 shrink-0" />
-              {d.title}
-            </button>
+              Home
+            </Link>
+            <Link
+              href={`${basePath}/app`}
+              className="inline-flex h-8 items-center rounded-lg bg-[var(--tp-accent)] px-3.5 text-xs font-semibold text-[var(--tp-accent-ink)]"
+            >
+              Open the app
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[240px_1fr_200px]">
+        <aside className="space-y-5">
+          {TEMPER_DOC_GROUPS.map((grp) => (
+            <div key={grp.group}>
+              <p className="mb-1.5 px-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--tp-muted)]">
+                {grp.group}
+              </p>
+              <div className="space-y-0.5">
+                {grp.items.map((d) => (
+                  <button
+                    key={d.slug}
+                    type="button"
+                    onClick={() => setSlug(d.slug)}
+                    className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium cursor-pointer ${
+                      d.slug === slug
+                        ? "bg-[var(--tp-accent)] text-[var(--tp-accent-ink)] font-semibold"
+                        : "text-[var(--tp-muted)] hover:bg-[var(--tp-surface-2)]"
+                    }`}
+                  >
+                    <BookOpen className="size-3.5 shrink-0" />
+                    {d.title}
+                  </button>
+                ))}
+              </div>
+            </div>
           ))}
+          <p className="px-2 pt-4 text-[10px] text-[var(--tp-muted)]">Data by CoinGecko API</p>
         </aside>
-        <article className="rounded-2xl border border-[var(--tp-border)] bg-[var(--tp-surface)] p-6 sm:p-10">
+
+        <article className="min-w-0 rounded-2xl border border-[var(--tp-border)] bg-[var(--tp-surface)] p-6 sm:p-10">
           <p className="text-xs font-semibold text-[var(--tp-accent-text)]">Temper Documentation</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">{current.title}</h1>
           <p className="mt-4 text-sm leading-relaxed text-[var(--tp-muted)]">{current.body}</p>
         </article>
-      </main>
-      <TemperMarketingFooter basePath={basePath} />
+
+        <aside className="hidden lg:block">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--tp-muted)]">
+            On this page
+          </p>
+          <ul className="mt-3 space-y-2 border-l border-[var(--tp-border)] pl-3 text-xs text-[var(--tp-muted)]">
+            <li className="font-semibold text-[var(--tp-accent-text)]">Overview</li>
+            <li>Architecture</li>
+            <li>Onchain Verification</li>
+          </ul>
+        </aside>
+      </div>
     </div>
   );
 }
