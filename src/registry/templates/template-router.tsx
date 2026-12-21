@@ -18,20 +18,7 @@ import {
   ObsidianDocsPage,
   ObsidianHowItWorksPage,
 } from "./obsidian-crypto/subpages";
-import { SettlementRailLanding } from "./openrail/landing-page";
-import {
-  OpenRailAgentsPage,
-  OpenRailDevelopersPage,
-  OpenRailFeaturesPage,
-  OpenRailHowItWorksPage,
-  OpenRailProofPage,
-  OpenRailUseCasesPage,
-  SettlementRailCheckoutPage,
-  SettlementRailDemoPage,
-  SettlementRailDocsPage,
-  SettlementRailReceiptPage,
-} from "./openrail/external-pages";
-import { SettlementAppShell } from "./openrail/app-shell";
+import { OpenRailRealPreview } from "./openrail/openrail-preview";
 import { CartlyLanding } from "./cartly/landing-page";
 import {
   CartlyDemoPage,
@@ -76,21 +63,7 @@ function renderTemplatePage(slug: string, subpath: string[]) {
   }
 
   if (slug === "openrail") {
-    if (head === "") return <SettlementRailLanding basePath={basePath} />;
-    if (head === "features") return <OpenRailFeaturesPage basePath={basePath} />;
-    if (head === "use-cases") return <OpenRailUseCasesPage basePath={basePath} />;
-    if (head === "developers") return <OpenRailDevelopersPage basePath={basePath} />;
-    if (head === "agents") return <OpenRailAgentsPage basePath={basePath} />;
-    if (head === "how-it-works") return <OpenRailHowItWorksPage basePath={basePath} />;
-    if (head === "proof") return <OpenRailProofPage basePath={basePath} />;
-    if (head === "docs") return <SettlementRailDocsPage basePath={basePath} />;
-    if (head === "demo") return <SettlementRailDemoPage basePath={basePath} />;
-    if (head === "pay" || head === "checkout" || head === "c")
-      return <SettlementRailCheckoutPage basePath={basePath} />;
-    if (head === "receipt" || head === "r")
-      return <SettlementRailReceiptPage basePath={basePath} />;
-    if (head === "app") return <SettlementAppShell basePath={basePath} subpath={subpath} />;
-    return <SettlementRailLanding basePath={basePath} />;
+    return <OpenRailRealPreview subpath={subpath} />;
   }
 
   if (slug === "cartly") {
