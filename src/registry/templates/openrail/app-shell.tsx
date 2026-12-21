@@ -46,10 +46,9 @@ export function SettlementAppShell({ basePath, subpath }: AppShellProps) {
   const navItems = [
     { id: "dashboard", label: "Dashboard", href: `${basePath}/app`, icon: LayoutDashboard },
     { id: "invoices", label: "Invoices", href: `${basePath}/app/invoices`, icon: FileText },
-    { id: "payments", label: "Payments", href: `${basePath}/app/payments`, icon: CreditCard },
     { id: "statements", label: "Statements", href: `${basePath}/app/statements`, icon: FileSpreadsheet },
-    { id: "cashout", label: "Cashout", href: `${basePath}/app/cashout`, icon: Banknote },
-    { id: "developers", label: "Developers", href: `${basePath}/app/developers`, icon: Code2 },
+    { id: "cashout", label: "Cash out", href: `${basePath}/app/cashout`, icon: Banknote },
+    { id: "developers", label: "API Integration", href: `${basePath}/app/developers`, icon: Code2 },
     { id: "settings", label: "Settings", href: `${basePath}/app/settings`, icon: Settings },
   ];
 

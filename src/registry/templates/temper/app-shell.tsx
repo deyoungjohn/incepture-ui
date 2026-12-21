@@ -65,11 +65,22 @@ export function TemperAppShell({
       >
         <div className="space-y-3.5">
           <div className="flex items-center justify-between gap-2 px-1.5 pt-1">
-            <Link href={`${basePath}/app`} className="flex items-center gap-2">
-              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[var(--tp-accent)] text-[var(--tp-accent-ink)]">
-                <ShieldCheck className="size-4" />
+            <Link href={`${basePath}/app`} className="flex items-center gap-2.5">
+              <span
+                className="inline-flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-[var(--tp-accent)] text-[var(--tp-accent-ink)] shadow-sm"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 64 64" className="size-6" fill="none" aria-hidden="true">
+                  <rect x="30" y="10" width="4" height="7" rx="1.5" fill="currentColor" opacity="0.72" />
+                  <path d="M12 16H41L36 25H16L12 16Z" fill="currentColor" />
+                  <path d="M44 16H52L48 25H39L44 16Z" fill="currentColor" />
+                  <rect x="27" y="28" width="10" height="19" rx="2.5" fill="currentColor" />
+                  <rect x="30" y="49" width="4" height="6" rx="1.5" fill="currentColor" opacity="0.72" />
+                </svg>
               </span>
-              {!collapsed && <span className="text-sm font-semibold tracking-tight">Temper</span>}
+              {!collapsed && (
+                <span className="text-[15px] font-semibold tracking-[-0.02em]">Temper</span>
+              )}
             </Link>
             <button
               type="button"

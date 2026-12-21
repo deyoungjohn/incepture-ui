@@ -34,12 +34,19 @@ import { TemperClosingCta } from "@/registry/temper-closing-cta";
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-function TemperLogoMark({ className = "size-7" }: { className?: string }) {
+function TemperLogoMark({ className = "size-8" }: { className?: string }) {
   return (
     <span
-      className={`inline-grid place-items-center rounded-lg bg-[var(--tp-accent)] text-[var(--tp-accent-ink)] ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-[10px] bg-[var(--tp-accent)] text-[var(--tp-accent-ink)] shadow-sm ${className}`}
+      aria-hidden="true"
     >
-      <ShieldCheck className="size-4" />
+      <svg viewBox="0 0 64 64" className="size-6" fill="none" aria-hidden="true">
+        <rect x="30" y="10" width="4" height="7" rx="1.5" fill="currentColor" opacity="0.72" />
+        <path d="M12 16H41L36 25H16L12 16Z" fill="currentColor" />
+        <path d="M44 16H52L48 25H39L44 16Z" fill="currentColor" />
+        <rect x="27" y="28" width="10" height="19" rx="2.5" fill="currentColor" />
+        <rect x="30" y="49" width="4" height="6" rx="1.5" fill="currentColor" opacity="0.72" />
+      </svg>
     </span>
   );
 }

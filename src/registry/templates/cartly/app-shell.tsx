@@ -1195,33 +1195,59 @@ export function CartlyAppShell({
         )}
 
         {section === "payouts" && (
-          <Card className="p-5 sm:p-6">
-            <h2 className="mb-4 text-[15px] font-semibold">Fiber payouts ledger</h2>
-            <table className="w-full text-left text-[13px]">
-              <thead className="border-b border-[var(--ct-border)] text-[12px] text-[var(--ct-muted)]">
-                <tr>
-                  <th className="py-2.5 pr-4 font-medium">ID</th>
-                  <th className="py-2.5 pr-4 font-medium">Destination</th>
-                  <th className="py-2.5 pr-4 font-medium">Status</th>
-                  <th className="py-2.5 text-right font-medium">Amount</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--ct-border)]">
-                {CARTLY_PAYOUTS.map((po) => (
-                  <tr key={po.id}>
-                    <td className="py-3 pr-4 font-mono text-xs">{po.id}</td>
-                    <td className="py-3 pr-4 font-mono text-xs text-[var(--ct-muted)]">
-                      {po.destination}
-                    </td>
-                    <td className="py-3 pr-4">
-                      <Chip tone="success">{po.status}</Chip>
-                    </td>
-                    <td className="py-3 text-right font-semibold tabular-nums">{po.amount}</td>
+          <div className="flex flex-col gap-4 sm:gap-5">
+            <div className="grid auto-rows-fr grid-cols-2 gap-4 sm:gap-5 xl:grid-cols-4">
+              <Card className="flex flex-col p-4 sm:p-5">
+                <IconBox name="wallet" tint="teal" />
+                <p className="mt-4 text-[13px] font-medium text-[var(--ct-muted)]">Available balance</p>
+                <div className="mt-auto pt-1.5 text-xl font-semibold tabular-nums">5 CUSD</div>
+              </Card>
+              <Card className="flex flex-col p-4 sm:p-5">
+                <IconBox name="payouts" tint="accent" />
+                <p className="mt-4 text-[13px] font-medium text-[var(--ct-muted)]">Completed payouts</p>
+                <div className="mt-auto pt-1.5 text-xl font-semibold tabular-nums">
+                  {CARTLY_PAYOUTS.length}
+                </div>
+              </Card>
+              <Card className="flex flex-col p-4 sm:p-5">
+                <IconBox name="activity" tint="success" />
+                <p className="mt-4 text-[13px] font-medium text-[var(--ct-muted)]">Pending queue</p>
+                <div className="mt-auto pt-1.5 text-xl font-semibold tabular-nums">0</div>
+              </Card>
+              <Card className="flex flex-col p-4 sm:p-5">
+                <IconBox name="asset" tint="teal" />
+                <p className="mt-4 text-[13px] font-medium text-[var(--ct-muted)]">Fiber relay</p>
+                <div className="mt-auto pt-1.5 text-sm font-semibold">Hosted Pudge</div>
+              </Card>
+            </div>
+            <Card className="p-5 sm:p-6">
+              <h2 className="mb-4 text-[15px] font-semibold">Fiber payouts ledger</h2>
+              <table className="w-full text-left text-[13px]">
+                <thead className="border-b border-[var(--ct-border)] text-[12px] text-[var(--ct-muted)]">
+                  <tr>
+                    <th className="py-2.5 pr-4 font-medium">ID</th>
+                    <th className="py-2.5 pr-4 font-medium">Destination</th>
+                    <th className="py-2.5 pr-4 font-medium">Status</th>
+                    <th className="py-2.5 text-right font-medium">Amount</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </Card>
+                </thead>
+                <tbody className="divide-y divide-[var(--ct-border)]">
+                  {CARTLY_PAYOUTS.map((po) => (
+                    <tr key={po.id}>
+                      <td className="py-3 pr-4 font-mono text-xs">{po.id}</td>
+                      <td className="py-3 pr-4 font-mono text-xs text-[var(--ct-muted)]">
+                        {po.destination}
+                      </td>
+                      <td className="py-3 pr-4">
+                        <Chip tone="success">{po.status}</Chip>
+                      </td>
+                      <td className="py-3 text-right font-semibold tabular-nums">{po.amount}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Card>
+          </div>
         )}
 
         {section === "settings" && (
