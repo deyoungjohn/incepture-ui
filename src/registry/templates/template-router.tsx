@@ -18,6 +18,13 @@ import {
   ObsidianDocsPage,
   ObsidianHowItWorksPage,
 } from "./obsidian-crypto/subpages";
+import { SettlementRailLanding } from "./settlement-rail/landing-page";
+import {
+  SettlementCheckoutPage,
+  SettlementPayPage,
+  SettlementReceiptPage,
+} from "./settlement-rail/external-pages";
+import { SettlementAppShell } from "./settlement-rail/app-shell";
 
 function renderTemplatePage(slug: string, subpath: string[]) {
   const basePath = `/templates/${slug}/preview`;
@@ -41,6 +48,15 @@ function renderTemplatePage(slug: string, subpath: string[]) {
     if (head === "demo") return <ObsidianDemoPage basePath={basePath} subpath={subpath} />;
     if (head === "docs") return <ObsidianDocsPage basePath={basePath} subpath={subpath} />;
     return <ObsidianCryptoLanding basePath={basePath} />;
+  }
+
+  if (slug === "settlement-rail") {
+    if (head === "") return <SettlementRailLanding basePath={basePath} />;
+    if (head === "pay") return <SettlementPayPage basePath={basePath} />;
+    if (head === "checkout") return <SettlementCheckoutPage basePath={basePath} />;
+    if (head === "receipt") return <SettlementReceiptPage basePath={basePath} />;
+    if (head === "app") return <SettlementAppShell basePath={basePath} subpath={subpath} />;
+    return <SettlementRailLanding basePath={basePath} />;
   }
 
   return (

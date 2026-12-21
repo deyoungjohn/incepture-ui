@@ -252,16 +252,16 @@ export function SkylineSaasLanding({
                 planning to launch in one calm, fast workspace.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-8 flex flex-col @xl:flex-row @xl:flex-wrap items-stretch @xl:items-center gap-3.5">
                 <Link
                   href={linkTo("app")}
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_10px_25px_rgba(9,63,173,0.18)] transition hover:bg-blue-50"
+                  className="inline-flex w-full @xl:w-auto items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_10px_25px_rgba(9,63,173,0.18)] transition hover:bg-blue-50"
                 >
                   <span>Start Free Trial</span>
                 </Link>
                 <Link
                   href={linkTo("demo")}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-[#1268f6]/75 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-[#0c56d4]"
+                  className="inline-flex w-full @xl:w-auto items-center justify-center gap-2 rounded-xl border border-white/35 bg-[#1268f6]/75 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-[#0c56d4]"
                 >
                   <span>Watch Demo</span>
                 </Link>
@@ -751,8 +751,8 @@ export function SkylineSaasLanding({
           </p>
         </div>
 
-        {/* Category Filter Pill Bar */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-[#e5edf8] dark:border-white/10 bg-[#f8faff] dark:bg-[#0b1120] p-1.5 max-w-2xl mx-auto">
+        {/* Category Filter Pill Bar (horizontally scrollable on mobile with hidden scrollbar) */}
+        <div className="mt-8 flex flex-nowrap items-center justify-start @2xl:justify-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-2xl border border-[#e5edf8] dark:border-white/10 bg-[#f8faff] dark:bg-[#0b1120] p-1.5 max-w-2xl mx-auto">
           {INTEGRATION_CATEGORIES.map((cat) => {
             const active = activeCategory === cat;
             return (
@@ -760,7 +760,7 @@ export function SkylineSaasLanding({
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`rounded-xl px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                   active
                     ? "bg-[#1870ff] text-white shadow-sm"
                     : "text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white"

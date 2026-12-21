@@ -10,8 +10,143 @@ export * from "./registry-meta";
 
 export const REGISTRY_ITEMS: RegistryItemMeta[] = [
   {
-    slug: "obsidian-crypto",
+    slug: "settlement-rail",
     index: "01",
+    title: "Settlement Rail Payment Suite",
+    categorySlug: "templates",
+    category: "Templates",
+    runtime: "client",
+    summary:
+      "Complete frontend-only payment rail & merchant dashboard template cloned 1:1 with both external pages (Landing, Hosted Invoice Pay, Hosted Checkout, Verified Receipt) and internal authenticated workspace pages (/app, Invoices, Create Invoice, Payments, Statements, Cashout, Developers, Settings) powered by a clean swappable mock-data adapter.",
+    keywords: [
+      "template",
+      "payments",
+      "invoices",
+      "checkout",
+      "dashboard",
+      "fintech",
+      "stablecoin",
+      "multi-page",
+      "saas",
+    ],
+    dependencies: ["lucide-react", "three"],
+    designSystem: {
+      aesthetic:
+        "High-clarity cobalt #3F46FE payment infrastructure design system pairing crisp #F7F8FA light / #000000 AMOLED dark grounds, structured 16px cards, tabular numerals, and reusable external + internal merchant screens.",
+      themeMode: "dual",
+      fonts: [
+        {
+          role: "Display / UI Sans",
+          family: "Inter",
+          weights: "400, 500, 600, 700, 800",
+          usage: "Tight-tracked (-0.02em) dashboard headers, sidebar nav, tables, and forms.",
+        },
+        {
+          role: "Monospace",
+          family: "Geist Mono",
+          weights: "400, 500, 600",
+          usage: "Balances, invoice references, tx hashes, API keys, and tabular amounts.",
+        },
+      ],
+      colors: [
+        { name: "Primary Cobalt", value: "#3F46FE", usage: "Primary actions, active sidebar bar, selection highlight" },
+        { name: "Cobalt Text (Dark)", value: "#8B90FF", usage: "Accessible links and chips on AMOLED black" },
+        { name: "Light Ground", value: "#F7F8FA", usage: "Light mode workspace canvas" },
+        { name: "AMOLED Ground", value: "#000000", usage: "Dark mode workspace canvas" },
+        { name: "Dark Surface", value: "#121216", usage: "Elevated cards and tables in dark mode" },
+        { name: "Mint Accent", value: "#9FFADA", usage: "Secondary highlight badge" },
+      ],
+      radii: [
+        { token: "control", value: "10px" },
+        { token: "card", value: "16px" },
+        { token: "feature", value: "24px" },
+        { token: "pill", value: "9999px" },
+      ],
+      edgeCasesHandled: [
+        "100% frontend-only with isolated mock-data.ts ($1,000.00 revenue, mock customers, invoices, checkouts) for instant backend swapping",
+        "Includes both external customer-facing pages (/pay, /checkout, /receipt) and full 7-tab internal merchant app shell (/app/*)",
+        "Collapsible sidebar with keyboard-accessible navigation and default rectangle View-Transition ThemeToggle",
+        "Template-scoped ::selection highlight uses #3F46FE instead of host registry accent",
+      ],
+    },
+    templatePages: [
+      {
+        subpath: "",
+        label: "Landing Page",
+        description: "External marketing page composing the 3D Globe Hero, 3D Ring Carousel, and Cobalt Band CTA.",
+      },
+      {
+        subpath: "app",
+        label: "Merchant Dashboard",
+        description: "Internal workspace overview ($1,000.00 settled balance, weekly chart, top clients, stream filters).",
+      },
+      {
+        subpath: "app/invoices",
+        label: "Invoices Ledger",
+        description: "KPI tiles, status tabs (All/Paid/Waiting/Overdue), mock invoice table, and Create Invoice flow (/app/invoices/new).",
+      },
+      {
+        subpath: "app/payments",
+        label: "Payments & Checkouts",
+        description: "Expandable ledger rows showing UTC timestamps, streams, networks, and tx hashes.",
+      },
+      {
+        subpath: "app/cashout",
+        label: "Cashout & Statements",
+        description: "Treasury withdrawal flow (/app/cashout), monthly CSV statements (/app/statements), Developers (/app/developers), and Settings.",
+      },
+      {
+        subpath: "pay",
+        label: "Hosted Invoice Pay",
+        description: "Customer-facing multi-chain invoice payment screen with QR, address copy, and settlement simulation.",
+      },
+      {
+        subpath: "checkout",
+        label: "Hosted Checkout",
+        description: "Customer-facing order checkout flow with instant settlement rail selection.",
+      },
+      {
+        subpath: "receipt",
+        label: "Verified Receipt",
+        description: "Printable on-chain payment receipt with reference and tx metadata.",
+      },
+    ],
+    files: [
+      {
+        srcRelativePath: "registry/templates/settlement-rail/landing-page.tsx",
+        targetPath: "components/incepture/templates/settlement-rail/landing-page.tsx",
+        label: "landing-page.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/settlement-rail/app-shell.tsx",
+        targetPath: "components/incepture/templates/settlement-rail/app-shell.tsx",
+        label: "app-shell.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/settlement-rail/external-pages.tsx",
+        targetPath: "components/incepture/templates/settlement-rail/external-pages.tsx",
+        label: "external-pages.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/settlement-rail/mock-data.ts",
+        targetPath: "components/incepture/templates/settlement-rail/mock-data.ts",
+        label: "mock-data.ts",
+        type: "registry:component",
+      },
+      {
+        srcRelativePath: "registry/templates/settlement-rail/tokens.css",
+        targetPath: "components/incepture/templates/settlement-rail/tokens.css",
+        label: "tokens.css",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
+    slug: "obsidian-crypto",
+    index: "02",
     title: "Obsidian Crypto Trading Template",
     categorySlug: "templates",
     category: "Templates",
@@ -29,7 +164,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
       "fintech",
       "multi-page",
     ],
-    dependencies: ["lucide-react"],
+    dependencies: ["lucide-react", "three"],
     designSystem: {
       aesthetic:
         "Ultra-clean AMOLED #000000 crypto trading interface with crisp #0B0B0E terminal cards, 1px hairline dividers, and vivid #FF5A1F solid accents—strictly zero muddy orange backdrop gradients.",
@@ -103,6 +238,12 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
         targetPath: "components/incepture/templates/obsidian-crypto/landing-page.tsx",
         label: "landing-page.tsx",
         type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/obsidian-crypto/btc-coin-3d.tsx",
+        targetPath: "components/incepture/templates/obsidian-crypto/btc-coin-3d.tsx",
+        label: "btc-coin-3d.tsx",
+        type: "registry:component",
       },
       {
         srcRelativePath: "registry/templates/obsidian-crypto/subpages.tsx",

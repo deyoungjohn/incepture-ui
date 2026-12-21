@@ -1,0 +1,43 @@
+/* Settlement Rail Template — Design Tokens (Light + AMOLED Dark)
+ * Matches the cobalt #3f46fe payment rail design system 1:1.
+ */
+:root {
+  --sr-bg: #f7f8fa;
+  --sr-surface: #ffffff;
+  --sr-surface-2: #f1f3f7;
+  --sr-sidebar: #ffffff;
+  --sr-border: #e4e7ee;
+  --sr-text: #0f172a;
+  --sr-text-muted: #5b6b82;
+  --sr-accent: #3f46fe;
+  --sr-accent-hover: #2e35e0;
+  --sr-accent-soft: #ecedff;
+  --sr-accent-text: #3f46fe;
+  --sr-on-accent: #ffffff;
+  --sr-mint: #9ffada;
+  --sr-success: #047857;
+  --sr-warning: #b45309;
+  --sr-danger: #b91c1c;
+  --sr-radius-control: 10px;
+  --sr-radius-card: 16px;
+  --sr-radius-feature: 24px;
+}
+
+.dark,
+[data-theme="dark"] {
+  --sr-bg: #000000;
+  --sr-surface: #121216;
+  --sr-surface-2: #1c1c22;
+  --sr-sidebar: #0d0d11;
+  --sr-border: #2b2b33;
+  --sr-text: #f2f3f7;
+  --sr-text-muted: #9aa3b2;
+  --sr-accent: #3f46fe;
+  --sr-accent-hover: #2e35e0;
+  --sr-accent-soft: #14163f;
+  --sr-accent-text: #8b90ff;
+  --sr-on-accent: #ffffff;
+  --sr-success: #34d399;
+  --sr-warning: #fbbf24;
+  --sr-danger: #f87171;
+}
