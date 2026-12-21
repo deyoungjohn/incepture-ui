@@ -31,22 +31,65 @@ import { buildDemoBars, buildDemoBasis, handleTemperApiRequest } from "./preview
 
 function buildStrategyRows() {
   return PINE_PRESETS.map((preset) => {
-    let errorCount = 0;
-    let warnCount = 0;
+    let errors = 0;
+    let warnings = 0;
+    let diagnostics: Array<{
+      ruleId: string;
+      severity: "ERROR" | "WARN";
+      line: number;
+      message: string;
+    }> = [];
     try {
       const report = lintPineScript(preset.source);
-      errorCount = report?.errorCount ?? 0;
-      warnCount = report?.warningCount ?? 0;
+      errors = report?.errorCount ?? 0;
+      warnings = report?.warningCount ?? 0;
+      diagnostics = (report?.diagnostics ?? []).map((d) => ({
+        ruleId: d.ruleId,
+        severity: d.severity === "ERROR" ? "ERROR" : "WARN",
+        line: d.line ?? 1,
+        message: d.message,
+      }));
     } catch {
       // safe fallback
     }
     return {
-      preset,
-      errorCount,
-      warnCount,
+      id: preset.id,
+      name: preset.name,
+      description: preset.description,
+      hash: `sha256:${preset.id.slice(0, 8)}9f8a7b6c`,
+      errors,
+      warnings,
+      diagnostics,
     };
   });
 }
+
+const DEMO_PASSPORTS = [
+  {
+    id: "tsla-session-v1",
+    strategyName: "TSLAx Session Guard v1",
+    ticker: "TSLAx",
+    timeframe: "1h",
+    poolAddress: "CEQnejxG1FPzMS6UiLbcxNiMKrZM3x6GTZucpJoSeByy",
+    scriptSha256: "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    gatePassed: true,
+    gateScore: "7/7",
+    memoSignature: "4wFEBE6KaMVdXU1TwH8SmdC7NGDA3q5TVEK9eP6LQqSY",
+    createdAt: "2026-12-14T16:20:00Z",
+  },
+  {
+    id: "nvda-vwap-guard-v2",
+    strategyName: "NVDAx VWAP Basis Guard v2",
+    ticker: "NVDAx",
+    timeframe: "15m",
+    poolAddress: "9X4vK8mPqR2wL5nT7bY3cH6jF1dG8sA4eW2zV9xU7mQ3",
+    scriptSha256: "4a5b6c7d8e9f0123456789abcdef0123456789abcdef0123456789abcdef0123",
+    gatePassed: true,
+    gateScore: "7/7",
+    memoSignature: "DyYzUzkD1a9QdCxai1BY7dQXDLDB63C5PwvJcy1P34M3",
+    createdAt: "2026-12-12T10:05:00Z",
+  },
+];
 
 function TemperOverview() {
   return (
@@ -57,26 +100,54 @@ function TemperOverview() {
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard label="Confirmed Onchain Txs" value="91" sublabel="Solana mainnet-beta" />
-        <KpiCard label="Guarded Swaps" value="70" sublabel="Pre-trade firewall passed" />
-        <KpiCard label="Active Policy PDAs" value="15" sublabel="Owner-signed vaults" />
-        <KpiCard label="Off-Hours Slippage Events" value="0%" sublabel="24/7 session protection" />
+        <KpiCard label="Tracked Equities" value="41" sublabel="Verified CLMM pools" />
+        <KpiCard label="Basis Cap" value="±75 bps" sublabel="Pre-trade firewall" />
+        <KpiCard label="Policy PDAs" value="15" sublabel="Owner-signed vaults" />
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         <SectionCard title="Terminal" description="Deploy guarded bots, inspect live CLMM depth, and simulate pre-trade risk rules.">
-          <a
-            href="/app/terminal"
-            className="inline-flex h-9 items-center rounded-control bg-accent px-4 text-sm font-medium text-accent-ink hover:bg-accent-hover"
-          >
-            Open Terminal
-          </a>
+          <div className="flex flex-wrap gap-2">
+            <a
+              href="/templates/temper/preview/app/terminal"
+              className="inline-flex h-9 items-center rounded-control bg-accent px-4 text-sm font-medium text-accent-ink hover:bg-accent-hover"
+            >
+              Open Terminal
+            </a>
+            <a
+              href="/templates/temper/preview/app/markets"
+              className="inline-flex h-9 items-center rounded-control border border-line bg-surface-2 px-4 text-sm font-medium text-fg hover:bg-surface"
+            >
+              Markets (41)
+            </a>
+            <a
+              href="/templates/temper/preview/app/firewall"
+              className="inline-flex h-9 items-center rounded-control border border-line bg-surface-2 px-4 text-sm font-medium text-fg hover:bg-surface"
+            >
+              Risk Firewall
+            </a>
+          </div>
         </SectionCard>
         <SectionCard title="Backtester" description="Stress-test Pine Script strategies against real tokenized equity OHLCV bars and basis.">
-          <a
-            href="/app/backtester"
-            className="inline-flex h-9 items-center rounded-control bg-accent px-4 text-sm font-medium text-accent-ink hover:bg-accent-hover"
-          >
-            Open Backtester
-          </a>
+          <div className="flex flex-wrap gap-2">
+            <a
+              href="/templates/temper/preview/app/backtester"
+              className="inline-flex h-9 items-center rounded-control bg-accent px-4 text-sm font-medium text-accent-ink hover:bg-accent-hover"
+            >
+              Open Backtester
+            </a>
+            <a
+              href="/templates/temper/preview/app/strategies"
+              className="inline-flex h-9 items-center rounded-control border border-line bg-surface-2 px-4 text-sm font-medium text-fg hover:bg-surface"
+            >
+              Strategies
+            </a>
+            <a
+              href="/templates/temper/preview/app/passports"
+              className="inline-flex h-9 items-center rounded-control border border-line bg-surface-2 px-4 text-sm font-medium text-fg hover:bg-surface"
+            >
+              Passports
+            </a>
+          </div>
         </SectionCard>
       </div>
     </div>
@@ -236,7 +307,25 @@ export function TemperRealPreview({ subpath }: { subpath: string[] }) {
     content = (
       <div className="min-h-dvh bg-bg text-fg">
         <MarketingNavbar />
-        <main className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6">
+        <main className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 space-y-8">
+          <div className="space-y-3">
+            <span className="inline-flex items-center rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-medium text-muted">
+              Zero-Setup Interactive Sandbox · No Wallet Required
+            </span>
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              Try the Temper Terminal &amp; Pine Backtester
+            </h1>
+            <p className="max-w-2xl text-sm text-muted">
+              Stress-test Pine Script strategies against tokenized equity OHLCV bars and walk through
+              onchain PolicyAccount PDA risk checks with zero wallet setup.
+            </p>
+            <a
+              href="/templates/temper/preview/app"
+              className="inline-flex h-9 items-center rounded-control bg-accent px-4 text-sm font-medium text-accent-ink hover:bg-accent-hover"
+            >
+              Open Full App Shell
+            </a>
+          </div>
           <DemoWorkspace
             backtesterSlot={
               <BacktesterWorkspace
@@ -267,33 +356,51 @@ export function TemperRealPreview({ subpath }: { subpath: string[] }) {
       inner = <TemperOverview />;
     } else if (second === "terminal") {
       inner = (
-        <TerminalWorkspace
-          initialTab="trading"
-          pools={pools}
-          defaultPool={pools[0]!}
-          validScriptSha256="demo-sha256-valid"
-          thresholdsFingerprint="demo-thresholds-fp"
-          signedGatePasses={{}}
-          signedExpiredGatePasses={{}}
-          signedEditedShaGatePasses={{}}
-        />
+        <div className="space-y-6">
+          <PageHeader
+            title="Terminal"
+            description="Deploy guarded bots, inspect live CLMM depth, and enforce pre-trade risk rules."
+          />
+          <TerminalWorkspace
+            initialTab="trading"
+            pools={pools}
+            defaultPool={pools[0]!}
+            validScriptSha256="demo-sha256-valid"
+            thresholdsFingerprint="demo-thresholds-fp"
+            signedGatePasses={{}}
+            signedExpiredGatePasses={{}}
+            signedEditedShaGatePasses={{}}
+          />
+        </div>
       );
     } else if (second === "backtester") {
       inner = (
-        <BacktesterWorkspace
-          initialTab="ide"
-          pools={pools}
-          initialPoolAddress={pools[0]?.poolAddress ?? ""}
-          initialBars={demoBars}
-          initialBasis={demoBasis}
-          verifiedPoolCount={pools.length}
-          strategyRows={strategyRows as never}
-        />
+        <div className="space-y-6">
+          <PageHeader
+            title="Backtester"
+            description="Stress-test OpenPineScript strategies against tokenized equity OHLCV bars and basis."
+          />
+          <BacktesterWorkspace
+            initialTab="ide"
+            pools={pools}
+            initialPoolAddress={pools[0]?.poolAddress ?? ""}
+            initialBars={demoBars}
+            initialBasis={demoBasis}
+            verifiedPoolCount={pools.length}
+            strategyRows={strategyRows as never}
+          />
+        </div>
       );
     } else if (second === "markets") {
       inner = (
         <div className="space-y-6">
-          <PageHeader title="Markets" description="Curated Solana tokenized equity CLMM pools." />
+          <PageHeader title="Equity Markets" description="Curated Solana tokenized equity CLMM pools." />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <KpiCard label="Verified Equities" value={String(pools.length)} sublabel="Solana CLMM pools" />
+            <KpiCard label="Aggregate Liquidity" value="$26.01M" sublabel="Across active pools" />
+            <KpiCard label="24h Volume" value="$25.17M" sublabel="Onchain swaps" />
+            <KpiCard label="Min Depth Floor" value="$250K" sublabel="Pre-trade gate rule" />
+          </div>
           <MarketsTable pools={pools} />
         </div>
       );
@@ -301,6 +408,12 @@ export function TemperRealPreview({ subpath }: { subpath: string[] }) {
       inner = (
         <div className="space-y-6">
           <PageHeader title="Risk Firewall" description="Interactive pre-trade risk gate simulator." />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <KpiCard label="Max Basis Spread" value="±75 bps" sublabel="Off-hours cap" />
+            <KpiCard label="Min Pool Depth" value="$250K" sublabel="CLMM liquidity floor" />
+            <KpiCard label="Verified Pools" value={String(pools.length)} sublabel="Allowlisted mints" />
+            <KpiCard label="Enforcement" value="Policy PDA" sublabel="Anchor onchain gate" />
+          </div>
           <FirewallWorkbench
             pools={pools}
             validScriptSha256="demo-sha256-valid"
@@ -315,6 +428,11 @@ export function TemperRealPreview({ subpath }: { subpath: string[] }) {
       inner = (
         <div className="space-y-6">
           <PageHeader title="Strategies" description="Verified OpenPineScript presets with static lint status." />
+          <div className="grid gap-4 sm:grid-cols-3">
+            <KpiCard label="Preset Strategies" value={String(strategyRows.length)} sublabel="Ready to load" />
+            <KpiCard label="Lint Clean" value={String(strategyRows.filter((r) => r.errors === 0).length)} sublabel="Zero blocking errors" />
+            <KpiCard label="Runtime" value="OpenPine v6" sublabel="Browser + Worker parity" />
+          </div>
           <StrategiesTable rows={strategyRows as never} />
         </div>
       );
@@ -322,14 +440,24 @@ export function TemperRealPreview({ subpath }: { subpath: string[] }) {
       inner = (
         <div className="space-y-6">
           <PageHeader title="Strategy Passports" description="Onchain SPL Memo v2 anchored strategy records." />
-          <PassportsTable passports={[]} />
+          <div className="grid gap-4 sm:grid-cols-3">
+            <KpiCard label="Anchored Passports" value={String(DEMO_PASSPORTS.length)} sublabel="SPL Memo v2" />
+            <KpiCard label="Gate Passed" value="7/7" sublabel="Pre-flight verified" />
+            <KpiCard label="Network" value="Mainnet" sublabel="Solana mainnet-beta" />
+          </div>
+          <PassportsTable passports={DEMO_PASSPORTS as never} />
         </div>
       );
     } else if (second === "settings") {
       inner = (
         <div className="space-y-6">
           <PageHeader title="Settings" description="Execution mode, default slippage cap, and UI preferences." />
-          <SettingsPanel />
+          <SectionCard
+            title="Preferences"
+            description="Saved locally in your browser; Risk Firewall hard caps cannot be bypassed."
+          >
+            <SettingsPanel />
+          </SectionCard>
         </div>
       );
     } else {
