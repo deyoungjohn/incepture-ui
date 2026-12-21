@@ -79,8 +79,13 @@ export function useThemeToggle({
 
   const toggle = () => {
     const next = isDark ? "light" : "dark";
-    if (reduce || !("startViewTransition" in document)) {
+    const apply = () => {
+      document.documentElement.dataset.theme = next;
+      document.documentElement.classList.toggle("dark", next === "dark");
       setTheme(next);
+    };
+    if (reduce || !("startViewTransition" in document)) {
+      apply();
       return;
     }
 
@@ -94,7 +99,7 @@ export function useThemeToggle({
       document as Document & {
         startViewTransition(cb: () => void): { finished: Promise<void> };
       }
-    ).startViewTransition(() => setTheme(next));
+    ).startViewTransition(apply);
 
     vt.finished.finally(() => {
       delete root.dataset.beuiVt;

@@ -266,7 +266,10 @@ export function TemperRealPreview({ subpath }: { subpath: string[] }) {
       const nextPath = prefixed.split("#")[0]?.split("?")[0] ?? prefixed;
       const nextSubpath = pathToSubpath(nextPath);
 
-      if (activeSubpath[0] === "app" && nextSubpath[0] === "app") {
+      if (
+        (activeSubpath[0] === "app" && nextSubpath[0] === "app") ||
+        (activeSubpath[0] === "docs" && nextSubpath[0] === "docs")
+      ) {
         e.preventDefault();
         window.history.pushState(null, "", prefixed);
         setActiveSubpath(nextSubpath);

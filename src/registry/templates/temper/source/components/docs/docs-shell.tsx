@@ -189,7 +189,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open documentation navigation"
-              className="grid size-8 place-items-center rounded-[8px] border border-line text-muted hover:bg-surface-2 hover:text-fg lg:hidden"
+              className="relative z-50 grid size-9 shrink-0 place-items-center rounded-[8px] border border-line bg-surface text-muted transition-colors hover:bg-surface-2 hover:text-fg cursor-pointer lg:hidden"
             >
               <Menu className="size-4" />
             </button>
@@ -230,7 +230,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
             <ThemeToggle variant="rectangle" start="top-right" />
             <Link
               href="/app"
-              className="hidden rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-accent-ink transition-colors hover:bg-accent-hover sm:inline-flex"
+              className="hidden h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-accent px-4 text-xs font-semibold text-accent-ink transition-colors hover:bg-accent-hover sm:inline-flex"
             >
               Open the app
             </Link>

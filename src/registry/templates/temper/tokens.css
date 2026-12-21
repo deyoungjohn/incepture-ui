@@ -45,9 +45,9 @@
   --scrollbar-track: #e4e9f2;
 }
 
-:root.dark:has(.tp-root),
+:root.dark:not([data-theme="light"]):has(.tp-root),
 :root[data-theme="dark"]:has(.tp-root),
-.dark .tp-root,
+.dark:not([data-theme="light"]) .tp-root,
 [data-theme="dark"] .tp-root,
 .tp-root[data-theme="dark"] {
   color-scheme: dark;

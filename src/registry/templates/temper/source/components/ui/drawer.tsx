@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 import { BACKDROP_MOTION, DRAWER_MOTION } from "@tp/components/ui/motion";
 import { cn } from "@tp/lib/utils";
 
-const WIDE_QUERY = "(min-width: 48rem)";
+const WIDE_QUERY = "(min-width: 64rem)";
 
 export function Drawer({
   open,
@@ -59,7 +59,7 @@ export function Drawer({
       <AnimatePresence>
         {open ? (
           <div
-            className="fixed inset-0 z-[80] flex md:hidden"
+            className="fixed inset-0 z-[80] flex lg:hidden"
             role="dialog"
             aria-modal="true"
             aria-label={label}
