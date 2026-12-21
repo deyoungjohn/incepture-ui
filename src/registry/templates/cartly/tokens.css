@@ -31,6 +31,16 @@
   --ct-crypto-bg: #eff6ff;
   --ct-success: #15803d;
   --ct-success-bg: #ecfdf3;
+  --ct-warn: #b45309;
+  --ct-warn-bg: #fef7e6;
+  --ct-danger: #b91c1c;
+  --ct-danger-bg: #fef2f2;
+  --ct-heat-0: #efeae4;
+  --ct-heat-1: #fde6bd;
+  --ct-heat-2: #fbcc7c;
+  --ct-heat-3: #f5ad3c;
+  --ct-heat-4: #e47911;
+  --ct-heat-5: #2563eb;
 }
 
 .dark,
@@ -66,6 +76,16 @@
   --ct-crypto-bg: rgba(96, 165, 250, 0.14);
   --ct-success: #4ade80;
   --ct-success-bg: rgba(74, 222, 128, 0.15);
+  --ct-warn: #fbbf24;
+  --ct-warn-bg: rgba(251, 191, 36, 0.14);
+  --ct-danger: #f87171;
+  --ct-danger-bg: rgba(248, 113, 113, 0.15);
+  --ct-heat-0: #262320;
+  --ct-heat-1: #3b2a12;
+  --ct-heat-2: #664415;
+  --ct-heat-3: #a6690c;
+  --ct-heat-4: #ff9900;
+  --ct-heat-5: #60a5fa;
 }
 
 .ct-root ::selection {
