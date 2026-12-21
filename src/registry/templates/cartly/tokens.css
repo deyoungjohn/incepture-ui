@@ -1,0 +1,39 @@
+/* Cartly Template — Design Tokens (Warm Paper Light + Espresso Dark) */
+:root {
+  --cartly-bg: #fcfbfa;
+  --cartly-surface: #ffffff;
+  --cartly-surface-2: #f5f2ee;
+  --cartly-text: #1c1917;
+  --cartly-muted: #57534e;
+  --cartly-border: #e6e1da;
+
+  --cartly-accent: #e47911;
+  --cartly-accent-hover: #c9660a;
+  --cartly-accent-ink: #ffffff;
+  --cartly-accent-soft: #fff7e6;
+
+  --cartly-rail: #2563eb;
+  --cartly-success: #15803d;
+  --cartly-warn: #b45309;
+  --cartly-danger: #b91c1c;
+}
+
+.dark,
+[data-theme="dark"] {
+  --cartly-bg: #121110;
+  --cartly-surface: #1c1917;
+  --cartly-surface-2: #262320;
+  --cartly-text: #faf8f5;
+  --cartly-muted: #b8b0a6;
+  --cartly-border: #332f2b;
+
+  --cartly-accent: #ff9900;
+  --cartly-accent-hover: #ffad33;
+  --cartly-accent-ink: #121110;
+  --cartly-accent-soft: #2c200e;
+
+  --cartly-rail: #60a5fa;
+  --cartly-success: #4ade80;
+  --cartly-warn: #fbbf24;
+  --cartly-danger: #f87171;
+}

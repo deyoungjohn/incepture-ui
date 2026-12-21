@@ -1,6 +1,8 @@
 "use client";
 
-import { SettlementRailLanding } from "@/registry/templates/settlement-rail/landing-page";
+import { SettlementRailLanding } from "@/registry/templates/openrail/landing-page";
+import { CartlyLanding } from "@/registry/templates/cartly/landing-page";
+import { TemperLanding } from "@/registry/templates/temper/landing-page";
 import { ObsidianCryptoLanding } from "@/registry/templates/obsidian-crypto/landing-page";
 import { SkylineSaasLanding } from "@/registry/templates/skyline-saas/landing-page";
 import { SupportAlwaysOnCta } from "@/registry/support-always-on-cta";
@@ -34,8 +36,12 @@ export function RegistryPreview({
   accentColor?: string;
 }) {
   switch (slug) {
-    case "settlement-rail":
+    case "openrail":
       return <SettlementRailLanding />;
+    case "cartly":
+      return <CartlyLanding />;
+    case "temper":
+      return <TemperLanding />;
     case "obsidian-crypto":
       return <ObsidianCryptoLanding />;
     case "skyline-saas":

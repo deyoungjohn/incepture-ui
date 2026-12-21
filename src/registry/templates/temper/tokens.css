@@ -1,0 +1,35 @@
+/* Temper Template — Design Tokens (Porcelain Light + Carbon Obsidian Dark) */
+:root {
+  --temper-bg: #f1f4f9;
+  --temper-surface: #ffffff;
+  --temper-surface-2: #edf1f8;
+  --temper-text: #0f172a;
+  --temper-muted: #475569;
+  --temper-border: #cbd5e1;
+
+  --temper-accent: #2563eb;
+  --temper-accent-hover: #1d4ed8;
+  --temper-accent-text: #1d4ed8;
+
+  --temper-bull: #047857;
+  --temper-bear: #dc2626;
+  --temper-warn: #b45309;
+}
+
+.dark,
+[data-theme="dark"] {
+  --temper-bg: #09090b;
+  --temper-surface: #121215;
+  --temper-surface-2: #1a1a1f;
+  --temper-text: #f5f5f7;
+  --temper-muted: #9898a0;
+  --temper-border: #222227;
+
+  --temper-accent: #1d6bff;
+  --temper-accent-hover: #1558d6;
+  --temper-accent-text: #5b9cf6;
+
+  --temper-bull: #16c784;
+  --temper-bear: #f23645;
+  --temper-warn: #f59e0b;
+}

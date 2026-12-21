@@ -18,13 +18,23 @@ import {
   ObsidianDocsPage,
   ObsidianHowItWorksPage,
 } from "./obsidian-crypto/subpages";
-import { SettlementRailLanding } from "./settlement-rail/landing-page";
+import { SettlementRailLanding } from "./openrail/landing-page";
 import {
   SettlementCheckoutPage,
   SettlementPayPage,
   SettlementReceiptPage,
-} from "./settlement-rail/external-pages";
-import { SettlementAppShell } from "./settlement-rail/app-shell";
+} from "./openrail/external-pages";
+import { SettlementAppShell } from "./openrail/app-shell";
+import { CartlyLanding } from "./cartly/landing-page";
+import {
+  CartlyDemoPage,
+  CartlyPayPage,
+  CartlyReceiptPage,
+} from "./cartly/external-pages";
+import { CartlyAppShell } from "./cartly/app-shell";
+import { TemperLanding } from "./temper/landing-page";
+import { TemperDemoPage, TemperPassportPage } from "./temper/external-pages";
+import { TemperAppShell } from "./temper/app-shell";
 
 function renderTemplatePage(slug: string, subpath: string[]) {
   const basePath = `/templates/${slug}/preview`;
@@ -50,13 +60,30 @@ function renderTemplatePage(slug: string, subpath: string[]) {
     return <ObsidianCryptoLanding basePath={basePath} />;
   }
 
-  if (slug === "settlement-rail") {
+  if (slug === "openrail") {
     if (head === "") return <SettlementRailLanding basePath={basePath} />;
     if (head === "pay") return <SettlementPayPage basePath={basePath} />;
     if (head === "checkout") return <SettlementCheckoutPage basePath={basePath} />;
     if (head === "receipt") return <SettlementReceiptPage basePath={basePath} />;
     if (head === "app") return <SettlementAppShell basePath={basePath} subpath={subpath} />;
     return <SettlementRailLanding basePath={basePath} />;
+  }
+
+  if (slug === "cartly") {
+    if (head === "") return <CartlyLanding basePath={basePath} />;
+    if (head === "pay") return <CartlyPayPage basePath={basePath} />;
+    if (head === "demo") return <CartlyDemoPage basePath={basePath} />;
+    if (head === "receipt") return <CartlyReceiptPage basePath={basePath} />;
+    if (head === "app") return <CartlyAppShell basePath={basePath} subpath={subpath} />;
+    return <CartlyLanding basePath={basePath} />;
+  }
+
+  if (slug === "temper") {
+    if (head === "") return <TemperLanding basePath={basePath} />;
+    if (head === "passport") return <TemperPassportPage basePath={basePath} />;
+    if (head === "demo") return <TemperDemoPage basePath={basePath} />;
+    if (head === "app") return <TemperAppShell basePath={basePath} subpath={subpath} />;
+    return <TemperLanding basePath={basePath} />;
   }
 
   return (

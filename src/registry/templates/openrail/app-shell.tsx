@@ -70,7 +70,7 @@ export function SettlementAppShell({ basePath, subpath }: AppShellProps) {
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#3f46fe] text-white">
                 <Layers className="h-4 w-4" />
               </span>
-              {!collapsed && <span className="text-[15px] tracking-[-0.025em]">Rail</span>}
+              {!collapsed && <span className="text-[15px] tracking-[-0.025em]">OpenRail</span>}
             </Link>
 
             <button

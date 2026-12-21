@@ -35,7 +35,7 @@ function ExternalTopBar({ basePath, label }: { basePath: string; label: string }
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#3f46fe] text-white">
               <Layers className="h-3.5 w-3.5" />
             </span>
-            <span className="text-sm">Rail</span>
+            <span className="text-sm">OpenRail</span>
           </Link>
           <span className="text-xs text-[#5b6b82] dark:text-[#9aa3b2]">/ {label}</span>
         </div>
@@ -76,7 +76,7 @@ function HostedSettlementFlow({
   const items = isCheckout
     ? [
         { desc: "Pro Workspace Annual Seat (x2)", amount: 640 },
-        { desc: "Dedicated Settlement Rail Add-on", amount: 360 },
+        { desc: "Dedicated OpenRail Add-on", amount: 360 },
       ]
     : [
         { desc: "Q4 Design System Retainer", amount: 650 },

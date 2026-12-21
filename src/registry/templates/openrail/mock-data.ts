@@ -1,5 +1,5 @@
 /**
- * Settlement Rail Template — Static / Mock Frontend Data Adapter
+ * OpenRail Template — Static / Mock Frontend Data Adapter
  * Swap these exports with your own API / server actions when connecting a backend.
  */
 
@@ -41,7 +41,7 @@ export interface MockStatement {
 
 export const MOCK_ACCOUNT = {
   businessName: "Northline Studio",
-  handle: "northline.rail",
+  handle: "northline.openrail.dev",
   settledBalanceUsd: 1000.0,
   monthlyRevenueUsd: 1000.0,
   revenueDeltaPct: "+14.2%",

@@ -12,7 +12,7 @@ export interface SettlementRailLandingProps {
 }
 
 export function SettlementRailLanding({
-  basePath = "/templates/settlement-rail/preview",
+  basePath = "/templates/openrail/preview",
 }: SettlementRailLandingProps) {
   const linkTo = (sub: string) =>
     basePath ? `${basePath}${sub ? `/${sub}` : ""}` : `/${sub}`;
@@ -32,7 +32,7 @@ export function SettlementRailLanding({
             <span className="inline-flex h-7 w-7 items-center justify-center rounded-[9px] bg-[#3f46fe] text-white">
               <Layers className="h-4 w-4" />
             </span>
-            <span className="text-[15px]">Rail</span>
+            <span className="text-[15px]">OpenRail</span>
           </Link>
 
           <nav
@@ -102,7 +102,7 @@ export function SettlementRailLanding({
               Receipt
             </Link>
           </div>
-          <p className="font-mono text-[11px]">© 2026 Rail. Frontend Kit.</p>
+          <p className="font-mono text-[11px]">© 2026 OpenRail. Frontend Kit.</p>
         </div>
       </footer>
     </div>
