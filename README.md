@@ -10,6 +10,8 @@ Import any block directly into a Next.js + Tailwind project via the shadcn CLI:
 npx shadcn@latest add https://ui.incepture.dev/r/hero-split.json
 ```
 
+Templates install complete: every page, component, style, npm dependency, and image their preview uses, plus a working route at `/<slug>`.
+
 Browse all available registry entries at [`/r/registry.json`](https://ui.incepture.dev/r/registry.json).
 
 ## Local Development
@@ -24,6 +26,8 @@ npm run dev
 - `src/registry/` — Self-contained React + Tailwind reusable components and sections.
 - `src/app/api/demo/` — Real Next.js Route Handlers backing full-stack blocks (streaming chat, waitlist API) so server-rendered blocks run live on Vercel.
 - `src/lib/registry.ts` — Single-source-of-truth catalog metadata and source reader.
+- `src/lib/registry-install.ts` — Traces each entry's imports and assets to build its complete install payload.
+- `src/app/llms.txt/route.ts` — Catalog guide for language models, generated from the registry.
 - `src/app/r/registry.json/route.ts` & `src/app/r/[slug]/route.ts` — shadcn-compatible JSON registry endpoints with CORS enabled.
 
 ## Deploy on Vercel (`ui.incepture.dev`)

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useHydratedReducedMotion } from "@/lib/use-hydrated-reduced-motion";
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -38,7 +39,7 @@ const CARDS: readonly BentoCardItem[] = [
 ];
 
 export function BentoCapabilities() {
-  const reduced = Boolean(useReducedMotion());
+  const reduced = useHydratedReducedMotion();
 
   return (
     <section

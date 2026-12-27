@@ -57,7 +57,7 @@ export const outstanding = (c: Claim): bigint =>
   c.amountDue - (c.bookedTotal - c.surplus) - c.creditTotal;
 
 /** Base units to cents. USDC has 6 decimals, USD has 2; the part below a cent is shown by callers that need it. */
-export const usdcToCents = (units: bigint): bigint => units / 10_000n;
+export const usdcToCents = (units: bigint): bigint => units / BigInt(10_000);
 
 export const isOverdue = (c: Claim, nowSec: number): boolean =>
   nowSec > c.dueDate && (c.status === "Issued" || c.status === "PartiallyPaid");

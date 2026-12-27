@@ -39,17 +39,17 @@ export function formatToken(
   mode: "nearest" | "up" = "nearest",
 ): string {
   const n = BigInt(units);
-  const negative = n < 0n;
+  const negative = n < BigInt(0);
   const abs = negative ? -n : n;
-  const step = decimals > 2 ? 10n ** BigInt(decimals - 2) : 1n;
+  const step = decimals > 2 ? BigInt(10) ** BigInt(decimals - 2) : BigInt(1);
   const hundredths =
     decimals >= 2
       ? mode === "up"
-        ? (abs + step - 1n) / step
-        : (abs + step / 2n) / step
-      : abs * 10n ** BigInt(2 - decimals);
-  const whole = (hundredths / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  const frac = (hundredths % 100n).toString().padStart(2, "0");
+        ? (abs + step - BigInt(1)) / step
+        : (abs + step / BigInt(2)) / step
+      : abs * BigInt(10) ** BigInt(2 - decimals);
+  const whole = (hundredths / BigInt(100)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const frac = (hundredths % BigInt(100)).toString().padStart(2, "0");
   return `${negative ? "-" : ""}${whole}.${frac}`;
 }
 
@@ -59,7 +59,7 @@ export function formatToken(
  */
 export function formatCoinAmount(units: string, decimals: number): string {
   const n = BigInt(units);
-  const base = 10n ** BigInt(decimals);
+  const base = BigInt(10) ** BigInt(decimals);
   const whole = (n / base).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   const frac = (n % base).toString().padStart(decimals, "0").replace(/0+$/, "").padEnd(2, "0");
   return `${whole}.${frac}`;
@@ -87,8 +87,8 @@ export function payDecimals(asset: string, decimals: number): number {
  * the quote, so rounding up never costs the payer; rounding down could fall short of the minimum.
  */
 export function payUnits(units: string, decimals: number, asset: string): string {
-  const step = 10n ** BigInt(decimals - payDecimals(asset, decimals));
-  return (((BigInt(units) + step - 1n) / step) * step).toString();
+  const step = BigInt(10) ** BigInt(decimals - payDecimals(asset, decimals));
+  return (((BigInt(units) + step - BigInt(1)) / step) * step).toString();
 }
 
 /** Price-protection margin in basis points as a percent with two decimals. */
@@ -188,7 +188,7 @@ export function remainingCents(
     (n, l) => (holdsMoney(l.stage) ? n - l.cents : n),
     unitsToCentsUp(BigInt(outstandingUnits)),
   );
-  return left < 0n ? 0n : left;
+  return left < BigInt(0) ? BigInt(0) : left;
 }
 
 /** The amount of a part in cents: whole dollars or up to two decimals, greater than zero. */
@@ -196,17 +196,17 @@ export function legCents(text: string): bigint | null {
   const v = text.trim();
   if (!/^\d+(\.\d{1,2})?$/.test(v)) return null;
   const [w = "0", f = ""] = v.split(".");
-  const cents = BigInt(w) * 100n + BigInt(f.padEnd(2, "0"));
-  return cents === 0n ? null : cents;
+  const cents = BigInt(w) * BigInt(100) + BigInt(f.padEnd(2, "0"));
+  return cents === BigInt(0) ? null : cents;
 }
 
 /** An API amount (`5.00`) from cents. */
 export const centsToApi = (cents: bigint): string =>
-  `${cents / 100n}.${(cents % 100n).toString().padStart(2, "0")}`;
+  `${cents / BigInt(100)}.${(cents % BigInt(100)).toString().padStart(2, "0")}`;
 
 /** A plain-words problem with the amount of a part, or null. */
 export function legAmountProblem(text: string, remaining: bigint): string | null {
-  if (remaining <= 0n) return copy.pay.mixNothingLeft;
+  if (remaining <= BigInt(0)) return copy.pay.mixNothingLeft;
   const cents = legCents(text);
   if (cents === null) return copy.pay.mixBadAmount;
   if (cents > remaining) return copy.pay.mixTooMuch(formatUsd(remaining));

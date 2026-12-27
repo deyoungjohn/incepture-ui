@@ -16,9 +16,10 @@
 
 /**
  * Cartly exact design tokens (from src/app/globals.css @ f45d063).
- * Scoped to :root:has(.ct-root) so portaled modals/popovers inherit Cartly's tokens too.
+ * Scoped to :root:has(.ct-root:not([data-embedded])) so portaled modals/popovers inherit Cartly's tokens
+ * on standalone preview routes without colliding with host or sibling cards on catalog pages.
  */
-:root:has(.ct-root),
+:root:has(.ct-root:not([data-embedded])),
 .ct-root {
   --font-dm-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-figtree: "Figtree", ui-sans-serif, system-ui, sans-serif;
@@ -28,6 +29,7 @@
   --surface-2: #f5f2ee;
   --text: #1c1917;
   --muted: #57534e;
+  --text-muted: var(--muted);
   --muted-soft: #8a8179;
   --border: #e6e1da;
 
@@ -76,11 +78,18 @@
   --pop-drop: rgb(15 23 42 / 0.22);
 
   color-scheme: light;
+
+  /* Standard theme names, so projects that already map them get this template's colors. */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --muted-foreground: var(--text-muted);
+  --card: var(--surface);
+  --ring: var(--accent);
 }
 
-:root.dark:has(.ct-root),
-:root[data-theme="dark"]:has(.ct-root),
-.dark .ct-root,
+:root.dark:not([data-theme="light"]):has(.ct-root:not([data-embedded])),
+:root[data-theme="dark"]:has(.ct-root:not([data-embedded])),
+.dark:not([data-theme="light"]) .ct-root,
 [data-theme="dark"] .ct-root,
 .ct-root[data-theme="dark"] {
   --bg: #121110;
@@ -88,6 +97,7 @@
   --surface-2: #262320;
   --text: #faf8f5;
   --muted: #b8b0a6;
+  --text-muted: var(--muted);
   --muted-soft: #877f76;
   --border: #332f2b;
 
@@ -142,19 +152,32 @@
   min-height: 100dvh;
 }
 
+/* isolation keeps the template's sticky nav below the host page's header. */
+.ct-root[data-embedded="true"] {
+  min-height: 0;
+  isolation: isolate;
+}
+
 .ct-root h1,
 .ct-root h2,
 .ct-root h3,
-.ct-root h4 {
+.ct-root h4,
+:where(:root:has(.ct-root:not([data-embedded]))) h1,
+:where(:root:has(.ct-root:not([data-embedded]))) h2,
+:where(:root:has(.ct-root:not([data-embedded]))) h3,
+:where(:root:has(.ct-root:not([data-embedded]))) h4 {
   font-family: var(--font-dm-sans);
 }
 
-.ct-root ::selection {
+/* Rules also listed under :where(:root:has(...)) reach dialogs and menus rendered at the end of <body>. */
+.ct-root ::selection,
+:where(:root:has(.ct-root:not([data-embedded]))) ::selection {
   background: var(--accent);
   color: var(--accent-ink);
 }
 
-.ct-root .glass {
+.ct-root .glass,
+:where(:root:has(.ct-root:not([data-embedded]))) .glass {
   position: relative;
   border-radius: var(--radius-card);
   border: 1px solid var(--edge);
@@ -170,24 +193,29 @@
   50% { opacity: 1; transform: scale(1); }
 }
 
-.ct-root .beui-dot-matrix-cell {
+.ct-root .beui-dot-matrix-cell,
+:where(:root:has(.ct-root:not([data-embedded]))) .beui-dot-matrix-cell {
   animation-name: beui-dot-matrix-wave;
   animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
   animation-iteration-count: infinite;
   will-change: transform, opacity;
 }
 
-.ct-root .cartly-desktop-sidebar {
+.ct-root .cartly-desktop-sidebar,
+:where(:root:has(.ct-root:not([data-embedded]))) .cartly-desktop-sidebar {
   display: none;
 }
-.ct-root .cartly-mobile-nav {
+.ct-root .cartly-mobile-nav,
+:where(:root:has(.ct-root:not([data-embedded]))) .cartly-mobile-nav {
   display: block;
 }
 @media (min-width: 1024px) {
-  .ct-root .cartly-desktop-sidebar {
+  .ct-root .cartly-desktop-sidebar,
+  :where(:root:has(.ct-root:not([data-embedded]))) .cartly-desktop-sidebar {
     display: block !important;
   }
-  .ct-root .cartly-mobile-nav {
+  .ct-root .cartly-mobile-nav,
+  :where(:root:has(.ct-root:not([data-embedded]))) .cartly-mobile-nav {
     display: none !important;
   }
 }

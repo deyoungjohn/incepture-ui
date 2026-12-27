@@ -22,6 +22,8 @@ export function LiveOnchainStats() {
   const [summary, setSummary] = useState<ProofSummary>(INITIAL_SUMMARY);
 
   useEffect(() => {
+    // Embedded previews have no mock API behind them, so keep the snapshot.
+    if (document.querySelector(".tp-root[data-embedded]")) return;
     let active = true;
     fetch("/api/stats")
       .then((res) => (res.ok ? res.json() : null))

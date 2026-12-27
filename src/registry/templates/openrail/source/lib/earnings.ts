@@ -76,7 +76,7 @@ export function chainOfReceipt(
 }
 
 /** USDC base units (6 decimals) to whole cents, the sub-cent part dropped. */
-export const unitsToCents = (units: bigint): bigint => units / 10_000n;
+export const unitsToCents = (units: bigint): bigint => units / BigInt(10_000);
 
 export function earningsFrom(
   invoices: readonly InvoiceLike[],
@@ -128,8 +128,8 @@ export function revenueSummary(earnings: readonly Earning[], nowMs: number): Rev
   const now = new Date(nowMs);
   const cur = monthKey(nowMs);
   const prev = monthKey(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
-  let currentCents = 0n;
-  let previousCents = 0n;
+  let currentCents = BigInt(0);
+  let previousCents = BigInt(0);
   const series = Array.from({ length: 8 }, () => 0);
   for (const e of earnings) {
     const m = monthKey(e.time);
@@ -140,9 +140,9 @@ export function revenueSummary(earnings: readonly Earning[], nowMs: number): Rev
       series[7 - weeksAgo] = (series[7 - weeksAgo] ?? 0) + Number(e.cents) / 100;
   }
   const deltaPct =
-    previousCents === 0n
+    previousCents === BigInt(0)
       ? null
-      : Number(((currentCents - previousCents) * 1000n) / previousCents) / 10;
+      : Number(((currentCents - previousCents) * BigInt(1000)) / previousCents) / 10;
   return { currentCents, previousCents, deltaPct, series };
 }
 
@@ -154,7 +154,7 @@ export function lastSevenDays(
   const startOfToday = Math.floor(nowMs / DAY_MS) * DAY_MS;
   const days = Array.from({ length: 7 }, (_, i) => {
     const at = startOfToday - (6 - i) * DAY_MS;
-    return { at, label: "SMTWTFS"[new Date(at).getUTCDay()] ?? "", count: 0, cents: 0n };
+    return { at, label: "SMTWTFS"[new Date(at).getUTCDay()] ?? "", count: 0, cents: BigInt(0) };
   });
   for (const e of earnings) {
     const d = days.find((x) => e.time >= x.at && e.time < x.at + DAY_MS);
@@ -176,19 +176,19 @@ export interface OverviewRow {
 /** Last 30 days against the 30 days before: number of payments, average payment, money received. */
 export function overview(earnings: readonly Earning[], nowMs: number): OverviewRow[] {
   const split = (from: number, to: number) => {
-    let n = 0n;
-    let sum = 0n;
+    let n = BigInt(0);
+    let sum = BigInt(0);
     for (const e of earnings)
       if (e.time > from && e.time <= to) {
-        n += 1n;
+        n += BigInt(1);
         sum += e.cents;
       }
-    return { n, sum, avg: n === 0n ? 0n : sum / n };
+    return { n, sum, avg: n === BigInt(0) ? BigInt(0) : sum / n };
   };
   const now = split(nowMs - 30 * DAY_MS, nowMs);
   const before = split(nowMs - 60 * DAY_MS, nowMs - 30 * DAY_MS);
   const pct = (a: bigint, b: bigint): number | null =>
-    b === 0n ? null : Number(((a - b) * 1000n) / b) / 10;
+    b === BigInt(0) ? null : Number(((a - b) * BigInt(1000)) / b) / 10;
   return [
     { key: "payments", value: now.n, deltaPct: pct(now.n, before.n) },
     { key: "average", value: now.avg, deltaPct: pct(now.avg, before.avg) },
@@ -201,7 +201,7 @@ export function topPayers(
   limit = 3,
 ): { name: string; cents: bigint }[] {
   const m = new Map<string, bigint>();
-  for (const e of earnings) m.set(e.payer, (m.get(e.payer) ?? 0n) + e.cents);
+  for (const e of earnings) m.set(e.payer, (m.get(e.payer) ?? BigInt(0)) + e.cents);
   return [...m]
     .map(([name, cents]) => ({ name, cents }))
     .sort((a, b) =>
@@ -212,15 +212,15 @@ export function topPayers(
 
 export function byStream(earnings: readonly Earning[]): { stream: Stream; cents: bigint }[] {
   const m = new Map<Stream, bigint>();
-  for (const e of earnings) m.set(e.stream, (m.get(e.stream) ?? 0n) + e.cents);
-  return STREAMS.map((stream) => ({ stream, cents: m.get(stream) ?? 0n }));
+  for (const e of earnings) m.set(e.stream, (m.get(e.stream) ?? BigInt(0)) + e.cents);
+  return STREAMS.map((stream) => ({ stream, cents: m.get(stream) ?? BigInt(0) }));
 }
 
 export function byMonth(earnings: readonly Earning[]): { month: string; cents: bigint }[] {
   const m = new Map<string, bigint>();
   for (const e of earnings) {
     if (e.time === 0) continue;
-    m.set(monthKey(e.time), (m.get(monthKey(e.time)) ?? 0n) + e.cents);
+    m.set(monthKey(e.time), (m.get(monthKey(e.time)) ?? BigInt(0)) + e.cents);
   }
   return [...m]
     .map(([month, cents]) => ({ month, cents }))
@@ -232,7 +232,7 @@ export function byChain(
 ): { chain: string; cents: bigint; count: number }[] {
   const m = new Map<string, { cents: bigint; count: number }>();
   for (const e of earnings) {
-    const cur = m.get(e.chain) ?? { cents: 0n, count: 0 };
+    const cur = m.get(e.chain) ?? { cents: BigInt(0), count: 0 };
     m.set(e.chain, { cents: cur.cents + e.cents, count: cur.count + 1 });
   }
   return [...m]

@@ -41,7 +41,7 @@ export function withdrawalRows(list: readonly WithdrawalJson[]): TrailRow[] {
     key: `w:${w.deposit_address}`,
     tokenId: "",
     index: 0,
-    amount: /^\d+$/.test(w.amount) ? BigInt(w.amount) : 0n,
+    amount: /^\d+$/.test(w.amount) ? BigInt(w.amount) : BigInt(0),
     stage: "withdrawn" as const,
     time: Date.parse(w.updated_at ?? w.created_at) || Date.parse(w.created_at) || 0,
     tx: null,
@@ -92,7 +92,7 @@ export function buildTrail(events: readonly TrailEvent[]): TrailRow[] {
     const amount =
       typeof amountText === "string" && /^\d+$/.test(amountText)
         ? BigInt(amountText)
-        : (prev?.amount ?? 0n);
+        : (prev?.amount ?? BigInt(0));
     if (prev !== undefined && rank < prev.rank) continue;
     const stage: TrailStage =
       e.type === "settle_held"
@@ -111,7 +111,7 @@ export function buildTrail(events: readonly TrailEvent[]): TrailRow[] {
       tokenId,
       index,
       amount:
-        prev !== undefined && e.type !== "settle_held" && amount === 0n ? prev.amount : amount,
+        prev !== undefined && e.type !== "settle_held" && amount === BigInt(0) ? prev.amount : amount,
       stage,
       time: e.created * 1000,
       tx,
@@ -141,7 +141,7 @@ export interface TrailTotals {
 }
 
 export function trailTotals(rows: readonly TrailRow[]): TrailTotals {
-  const t: TrailTotals = { held: 0n, sending: 0n, private: 0n, returned: 0n, withdrawn: 0n };
+  const t: TrailTotals = { held: BigInt(0), sending: BigInt(0), private: BigInt(0), returned: BigInt(0), withdrawn: BigInt(0) };
   for (const r of rows) {
     if (r.stage === "withdrawn" && r.withdrawal?.status !== "SUCCESS") continue;
     t[r.stage] += r.amount;

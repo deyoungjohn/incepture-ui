@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocalStorageState } from "@tp/lib/use-local-state";
-import { useTheme } from "next-themes";
+import { useTemplateTheme } from "@/lib/use-template-theme";
 import { FastForward, Pause, Play, RotateCcw } from "lucide-react";
 import {
   CandlestickSeries,
@@ -167,7 +167,7 @@ export function TemperChart({
   replayTrigger = 0,
   onReplayProgress,
 }: TemperChartProps) {
-  const { resolvedTheme } = useTheme();
+  const { resolvedTheme } = useTemplateTheme();
   const isDark = resolvedTheme !== "light";
 
   // Persisted locally so chart overlay switches survive tab switches and reloads

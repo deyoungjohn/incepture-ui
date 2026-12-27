@@ -15,8 +15,8 @@ const PRICE = /^\d+(\.\d{1,2})?$/;
 export function priceCents(s: string): bigint | null {
   if (!PRICE.test(s)) return null;
   const [w = "0", f = ""] = s.split(".");
-  const cents = BigInt(w) * 100n + BigInt(f.padEnd(2, "0"));
-  return cents === 0n ? null : cents;
+  const cents = BigInt(w) * BigInt(100) + BigInt(f.padEnd(2, "0"));
+  return cents === BigInt(0) ? null : cents;
 }
 
 /** The two-decimal form the API takes: `10` becomes `10.00`. Empty when the price is not valid. */
@@ -39,10 +39,10 @@ export function lineCents(quantity: string, unit: string): bigint | null {
   const unitCents = priceCents(unit);
   if (unitCents === null) return null;
   const [w = "0", f = ""] = quantity.split(".");
-  const hundredths = BigInt(w) * 100n + BigInt(f.padEnd(2, "0"));
-  if (hundredths === 0n) return null;
+  const hundredths = BigInt(w) * BigInt(100) + BigInt(f.padEnd(2, "0"));
+  if (hundredths === BigInt(0)) return null;
   const product = unitCents * hundredths;
-  return product % 100n === 0n ? product / 100n : null;
+  return product % BigInt(100) === BigInt(0) ? product / BigInt(100) : null;
 }
 
 export interface LineForm {
@@ -52,7 +52,7 @@ export interface LineForm {
 }
 
 export function invoiceTotalCents(lines: readonly LineForm[]): bigint | null {
-  let total = 0n;
+  let total = BigInt(0);
   for (const l of lines) {
     const c = lineCents(l.quantity, l.unit);
     if (c === null) return null;
@@ -203,15 +203,15 @@ export function summarize(
 ): Summary {
   const s: Summary = {
     counts: { all: list.length, paid: 0, waiting: 0, overdue: 0 },
-    paidCents: 0n,
-    outstandingCents: 0n,
-    overdueCents: 0n,
+    paidCents: BigInt(0),
+    outstandingCents: BigInt(0),
+    overdueCents: BigInt(0),
     topClients: [],
   };
   const clients = new Map<string, bigint>();
   for (const i of list) {
     if (i.status === "Cancelled") continue;
-    const cents = parseCents(i.amount_usd) ?? 0n;
+    const cents = parseCents(i.amount_usd) ?? BigInt(0);
     // What is still owed, and what came in. Both from the API when it says, else from the amount.
     const owed = i.outstanding !== undefined ? unitsToCentsUp(BigInt(i.outstanding)) : cents;
     const paidIn =
@@ -219,8 +219,8 @@ export function summarize(
         ? unitsToCentsUp(BigInt(i.paid_total))
         : i.status === "Paid"
           ? cents
-          : 0n;
-    clients.set(i.debtor_legal_name, (clients.get(i.debtor_legal_name) ?? 0n) + cents);
+          : BigInt(0);
+    clients.set(i.debtor_legal_name, (clients.get(i.debtor_legal_name) ?? BigInt(0)) + cents);
     s.paidCents += paidIn;
     if (i.status === "Paid") {
       s.counts.paid += 1;
@@ -245,7 +245,7 @@ export function summarize(
 }
 
 /** USDC base units (6 decimals) to cents, a sub-cent remainder rounded up. */
-export const unitsToCentsUp = (units: bigint): bigint => (units + 9_999n) / 10_000n;
+export const unitsToCentsUp = (units: bigint): bigint => (units + BigInt(9_999)) / BigInt(10_000);
 
 interface PaymentLike {
   amount: string;
@@ -259,7 +259,7 @@ export function paymentsByChain(list: readonly PaymentLike[]): { chain: string; 
   const m = new Map<string, bigint>();
   for (const p of list)
     if (p.status === "success")
-      m.set(p.origin_chain, (m.get(p.origin_chain) ?? 0n) + BigInt(p.amount));
+      m.set(p.origin_chain, (m.get(p.origin_chain) ?? BigInt(0)) + BigInt(p.amount));
   return [...m]
     .map(([chain, units]) => ({ chain, units }))
     .sort((a, b) =>
@@ -273,7 +273,7 @@ export function paymentsByMonth(list: readonly PaymentLike[]): { month: string; 
   for (const p of list)
     if (p.status === "success") {
       const month = p.booked_at.slice(0, 7);
-      m.set(month, (m.get(month) ?? 0n) + BigInt(p.amount));
+      m.set(month, (m.get(month) ?? BigInt(0)) + BigInt(p.amount));
     }
   return [...m]
     .map(([month, units]) => ({ month, units }))

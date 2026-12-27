@@ -1,9 +1,9 @@
 // yoctoNEAR, exact. 1 NEAR = 10^24 yoctoNEAR.
 
-const NEAR = 10n ** 24n;
+const NEAR = BigInt(10) ** BigInt(24);
 
 /** About 0.02 NEAR of storage per invoice (blueprint 2.2: 1 NEAR is about 50 invoices). */
-export const STORAGE_PER_INVOICE_YOCTO = NEAR / 50n;
+export const STORAGE_PER_INVOICE_YOCTO = NEAR / BigInt(50);
 
 /** yoctoNEAR as NEAR with every digit, trailing zeros trimmed: `0.02`, `5`, `1,234.5`. */
 export function formatNear(yocto: bigint): string {

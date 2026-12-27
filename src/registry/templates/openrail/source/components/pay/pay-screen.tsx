@@ -625,7 +625,7 @@ function PayFlow({ tokenId, source }: { tokenId: string; source: PayScreenSource
           const open = Date.parse(sess.deadline) > now || sess.status === "success";
           // A price for more than what is still owed is out of date (part of the invoice was paid since).
           const owed = BigInt(claim?.outstanding ?? "0");
-          const current = cents !== null && (owed === 0n || cents * 10_000n <= owed);
+          const current = cents !== null && (owed === BigInt(0) || cents * BigInt(10_000) <= owed);
           if (r && cents !== null && open && current) {
             back.push({
               session: sess,
@@ -742,7 +742,7 @@ function PayFlow({ tokenId, source }: { tokenId: string; source: PayScreenSource
     setSplit(true);
     // The first part starts with what is still to pay already filled in.
     const left = remainingCents(outstanding, []);
-    setAmountText(left > 0n ? centsToApi(left) : "");
+    setAmountText(left > BigInt(0) ? centsToApi(left) : "");
     setAmountShown(false);
   };
 
@@ -779,7 +779,7 @@ function PayFlow({ tokenId, source }: { tokenId: string; source: PayScreenSource
         if (partial && !replace) {
           // The next part starts with what is still to pay already filled in.
           const left = remainingCents(outstanding, [...legs, leg]);
-          setAmountText(left > 0n ? centsToApi(left) : "");
+          setAmountText(left > BigInt(0) ? centsToApi(left) : "");
           setAmountShown(false);
         }
       } catch (e) {
@@ -830,7 +830,7 @@ function PayFlow({ tokenId, source }: { tokenId: string; source: PayScreenSource
     legs.find((l) => l.stage === "processing")?.stage ??
     legs[legs.length - 1]?.stage ??
     null;
-  const covered = split && legs.length > 0 && remaining === 0n;
+  const covered = split && legs.length > 0 && remaining === BigInt(0);
   const allPaid =
     covered &&
     legs.every(
@@ -847,7 +847,7 @@ function PayFlow({ tokenId, source }: { tokenId: string; source: PayScreenSource
     if (!route || refundProblem !== null || amountProblem !== null) return;
     // A forgotten refund address falls back to the connected wallet (the address the money comes from).
     const refundTo = refund.trim() === "" ? (wallet.address ?? "") : refund;
-    const cents = split ? (legCents(amountText) ?? 0n) : remainingCents(outstanding, []);
+    const cents = split ? (legCents(amountText) ?? BigInt(0)) : remainingCents(outstanding, []);
     void start(route, refundTo, cents, split);
   };
 

@@ -25,6 +25,8 @@ import { DevelopersScreen } from "@or/components/setup/developers-screen";
 import { SettingsScreen } from "@or/components/setup/settings-screen";
 import { OnboardingScreen } from "@or/components/setup/onboarding-screen";
 import LandingPage from "@or/pages/page";
+import { LandingNav } from "@or/components/landing/nav";
+import { Hero } from "@or/components/landing/sections";
 import FeaturesPage from "@or/pages/features/page";
 import UseCasesPage from "@or/pages/use-cases/page";
 import DevelopersPage from "@or/pages/developers/page";
@@ -176,6 +178,45 @@ export function OpenRailRealPreview({ subpath }: { subpath: string[] }) {
   return (
     <div className="or-root" onClickCapture={handleClickCapture}>
       <Providers>{renderRoute(activeSubpath)}</Providers>
+    </div>
+  );
+}
+
+/**
+ * Embedded landing preview for catalog/workbench cards without mounting next-themes
+ * or mutating :root tokens, window.history, or wallet providers.
+ */
+export function OpenRailEmbeddedPreview({ heroOnly = false }: { heroOnly?: boolean }) {
+  const router = useRouter();
+  const handleClickCapture = useCallback(
+    (e: MouseEvent<HTMLDivElement>) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
+      const rawHref = anchor.getAttribute("href");
+      if (!rawHref || !rawHref.startsWith("/")) return;
+      const prefixed = prefixOpenrailHref(rawHref);
+      if (prefixed !== rawHref) {
+        e.preventDefault();
+        router.push(prefixed);
+      }
+    },
+    [router],
+  );
+
+  return (
+    <div className="or-root" data-embedded="true" onClickCapture={handleClickCapture}>
+      {heroOnly ? (
+        <div className="bg-bg text-text pb-14">
+          <LandingNav />
+          <Hero />
+        </div>
+      ) : (
+        <LandingPage />
+      )}
     </div>
   );
 }

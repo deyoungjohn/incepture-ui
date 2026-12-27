@@ -3,9 +3,10 @@
 @import "@fontsource/jetbrains-mono/500.css";
 
 /* OpenRail exact design tokens (from origin/main services/web/src/app/globals.css)
- * Also scoped to :root:has(.or-root) so portaled popovers, selects, calendars, and modals
- * mounted on document.body inherit OpenRail's Cobalt palette instead of host registry tokens. */
-:root:has(.or-root),
+ * Scoped to :root:has(.or-root:not([data-embedded])) on standalone preview routes so portaled popovers,
+ * selects, calendars, and modals mounted on document.body inherit OpenRail's Cobalt palette without
+ * colliding with sibling embedded cards or host registry tokens on catalog pages. */
+:root:has(.or-root:not([data-embedded])),
 .or-root {
   color-scheme: light;
   --bg: #e9ebef;
@@ -16,6 +17,7 @@
   --text: #0f172a;
   --text-muted: #5b6b82;
   --accent: #3f46fe;
+  --ring: var(--accent);
   --accent-hover: #2e35e0;
   --accent-soft: #ecedff;
   --accent-text: #3f46fe;
@@ -52,6 +54,13 @@
   --radius-control: 10px;
   --radius-card: 16px;
   --radius-feature: 24px;
+
+  /* Standard theme names, so projects that already map them get this template's colors. */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --muted: var(--text-muted);
+  --muted-foreground: var(--text-muted);
+  --card: var(--surface);
 }
 
 .or-root {
@@ -70,7 +79,15 @@
     color var(--dur) var(--ease);
 }
 
-[data-theme="dark"]:has(.or-root),
+/* isolation keeps the template's sticky nav below the host page's header. */
+.or-root[data-embedded="true"] {
+  min-height: 0;
+  isolation: isolate;
+}
+
+:root.dark:not([data-theme="light"]):has(.or-root:not([data-embedded])),
+:root[data-theme="dark"]:has(.or-root:not([data-embedded])),
+.dark:not([data-theme="light"]) .or-root,
 [data-theme="dark"] .or-root,
 .or-root[data-theme="dark"] {
   color-scheme: dark;
@@ -108,40 +125,50 @@
   --row: rgb(255 255 255 / 0.07);
 }
 
-.or-root ::selection {
+/* Rules also listed under :where(:root:has(...)) reach dialogs and menus rendered at the end of <body>. */
+.or-root ::selection,
+:where(:root:has(.or-root:not([data-embedded]))) ::selection {
   background: var(--accent);
   color: var(--on-accent);
 }
 
 .or-root h1,
 .or-root h2,
-.or-root h3 {
+.or-root h3,
+:where(:root:has(.or-root:not([data-embedded]))) h1,
+:where(:root:has(.or-root:not([data-embedded]))) h2,
+:where(:root:has(.or-root:not([data-embedded]))) h3 {
   letter-spacing: -0.02em;
   font-family: var(--font-sans);
 }
 
-.or-root :focus-visible {
+.or-root :focus-visible,
+:where(:root:has(.or-root:not([data-embedded]))) :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.or-root .tabular {
+.or-root .tabular,
+:where(:root:has(.or-root:not([data-embedded]))) .tabular {
   font-variant-numeric: tabular-nums;
 }
 
-.or-root .caption {
+.or-root .caption,
+:where(:root:has(.or-root:not([data-embedded]))) .caption {
   font-size: 12px;
   line-height: 18px;
   font-weight: 300;
   color: var(--text-muted);
 }
 
+.dark:not([data-theme="light"]) .or-root .caption,
 [data-theme="dark"] .or-root .caption,
 .or-root[data-theme="dark"] .caption {
   font-size: 13px;
 }
 
-.or-root .surface-card {
+.or-root .surface-card,
+:where(:root:has(.or-root:not([data-embedded]))) .surface-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
@@ -150,7 +177,8 @@
     border-color var(--dur) var(--ease);
 }
 
-.or-root .glass {
+.or-root .glass,
+:where(:root:has(.or-root:not([data-embedded]))) .glass {
   position: relative;
   border-radius: var(--radius-card);
   border: 1px solid var(--edge);
@@ -162,7 +190,8 @@
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .or-root .glass {
+  .or-root .glass,
+  :where(:root:has(.or-root:not([data-embedded]))) .glass {
     background: var(--pop-bg-fallback);
   }
 }
@@ -199,7 +228,8 @@
     opacity: 1;
   }
 }
-.or-root .skeleton {
+.or-root .skeleton,
+:where(:root:has(.or-root:not([data-embedded]))) .skeleton {
   background: var(--surface-2);
   border-radius: 8px;
   animation: skeleton 1.4s var(--ease) infinite;
@@ -215,7 +245,8 @@
     transform: none;
   }
 }
-.or-root .route-rise {
+.or-root .route-rise,
+:where(:root:has(.or-root:not([data-embedded]))) .route-rise {
   animation: rise var(--dur-slow) var(--ease) both;
 }
 
@@ -225,15 +256,18 @@
     translate: var(--reveal-x, 0px) var(--reveal-y, 24px);
   }
 }
-.or-root .reveal {
+.or-root .reveal,
+:where(:root:has(.or-root:not([data-embedded]))) .reveal {
   animation: reveal-in 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
 }
-.or-root .reveal[data-reveal="wait"] {
+.or-root .reveal[data-reveal="wait"],
+:where(:root:has(.or-root:not([data-embedded]))) .reveal[data-reveal="wait"] {
   opacity: 0;
   animation: none;
 }
 
-.or-root dialog.overlay {
+.or-root dialog.overlay,
+:where(:root:has(.or-root:not([data-embedded]))) dialog.overlay {
   padding: 0;
   border: 0;
   background: transparent;
@@ -243,7 +277,8 @@
   height: 100%;
   color: inherit;
 }
-.or-root dialog.overlay::backdrop {
+.or-root dialog.overlay::backdrop,
+:where(:root:has(.or-root:not([data-embedded]))) dialog.overlay::backdrop {
   background: var(--scrim);
   backdrop-filter: var(--scrim-blur);
 }
@@ -258,11 +293,13 @@
     opacity: 0.4;
   }
 }
-.or-root .loader-spin {
+.or-root .loader-spin,
+:where(:root:has(.or-root:not([data-embedded]))) .loader-spin {
   animation: loader-spin 1s linear infinite;
   will-change: transform;
 }
-.or-root .loader-pulse {
+.or-root .loader-pulse,
+:where(:root:has(.or-root:not([data-embedded]))) .loader-pulse {
   animation: loader-pulse 1.4s ease-in-out infinite;
 }
 
@@ -288,7 +325,8 @@
   }
 }
 
-.or-root .globe-chip {
+.or-root .globe-chip,
+:where(:root:has(.or-root:not([data-embedded]))) .globe-chip {
   position: absolute;
   z-index: 3;
   pointer-events: none;
@@ -307,20 +345,24 @@
   white-space: nowrap;
   animation: globe-chip 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-.or-root .globe-chip i {
+.or-root .globe-chip i,
+:where(:root:has(.or-root:not([data-embedded]))) .globe-chip i {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
 }
-.or-root .globe-chip b {
+.or-root .globe-chip b,
+:where(:root:has(.or-root:not([data-embedded]))) .globe-chip b {
   color: var(--accent-text);
   font-weight: 500;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .or-root .reveal,
-  .or-root .reveal[data-reveal="wait"] {
+  .or-root .reveal[data-reveal="wait"],
+  :where(:root:has(.or-root:not([data-embedded]))) .reveal,
+  :where(:root:has(.or-root:not([data-embedded]))) .reveal[data-reveal="wait"] {
     opacity: 1;
     animation: none;
   }
@@ -345,7 +387,9 @@
     line-height: 1.35;
   }
   .or-root .reveal,
-  .or-root .reveal[data-reveal="wait"] {
+  .or-root .reveal[data-reveal="wait"],
+  :where(:root:has(.or-root:not([data-embedded]))) .reveal,
+  :where(:root:has(.or-root:not([data-embedded]))) .reveal[data-reveal="wait"] {
     opacity: 1;
     animation: none;
   }

@@ -120,7 +120,7 @@ export function canQuoteCheckout(checkout: PublicCheckout, nowMs: number): boole
     checkout.status !== "checking"
   )
     return false;
-  if (BigInt(checkout.outstanding || "0") <= 0n) return false;
+  if (BigInt(checkout.outstanding || "0") <= BigInt(0)) return false;
   const expiryMs = Date.parse(checkout.expires_at);
   if (!Number.isFinite(expiryMs) || nowMs >= expiryMs) return false;
   return true;

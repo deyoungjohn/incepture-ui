@@ -3,6 +3,7 @@
 import "./tokens.css";
 import { useCallback, useEffect, useMemo, useState, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
+import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import { CURATED_EQUITY_POOLS, DEFAULT_TEMPER_FIREWALL_PROGRAM_ID } from "@temper/core";
 import { StatsTablesTabs } from "@tp/components/marketing/stats-tables-tabs";
 import type { OnchainPolicyPdaProof, OnchainTxProof } from "@tp/lib/onchain-proof";
@@ -597,4 +598,44 @@ function pathToSubpath(pathname: string): string[] {
     ? pathname.slice(TEMPER_PREVIEW_BASE.length)
     : pathname;
   return rel.split("/").filter(Boolean);
+}
+
+/**
+ * Embedded landing preview for catalog/workbench cards without mounting next-themes,
+ * global fetch overrides, wallet providers, or dataset.theme writes.
+ */
+export function TemperEmbeddedPreview({ heroOnly = false }: { heroOnly?: boolean }) {
+  const router = useRouter();
+  const handleClickCapture = useCallback(
+    (e: MouseEvent<HTMLDivElement>) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
+      const rawHref = anchor.getAttribute("href");
+      if (!rawHref || !rawHref.startsWith("/")) return;
+      const prefixed = prefixTemperHref(rawHref);
+      if (prefixed !== rawHref) {
+        e.preventDefault();
+        router.push(prefixed);
+      }
+    },
+    [router],
+  );
+
+  return (
+    <div className="tp-root" data-embedded="true" onClickCapture={handleClickCapture}>
+      <LazyMotion features={domAnimation}>
+        <MotionConfig reducedMotion="user">
+          <div className={heroOnly ? "bg-bg text-fg" : "min-h-dvh bg-bg text-fg"}>
+            <MarketingNavbar />
+            <TemperLandingPage />
+            {!heroOnly && <MarketingFooter />}
+          </div>
+        </MotionConfig>
+      </LazyMotion>
+    </div>
+  );
 }

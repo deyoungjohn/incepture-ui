@@ -4,47 +4,20 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ChevronUp, Layers } from "lucide-react";
 import type { TemplatePageSpec } from "@/lib/registry-meta";
-import { SkylineSaasLanding } from "./skyline-saas/landing-page";
-import {
-  SkylineAppShell,
-  SkylineDemoPage,
-  SkylineDocsPage,
-  SkylineHowItWorksPage,
-} from "./skyline-saas/subpages";
-import { ObsidianCryptoLanding } from "./obsidian-crypto/landing-page";
-import {
-  ObsidianAppShell,
-  ObsidianDemoPage,
-  ObsidianDocsPage,
-  ObsidianHowItWorksPage,
-} from "./obsidian-crypto/subpages";
+import { SkylinePreview } from "./skyline-saas/skyline-preview";
+import { ObsidianPreview } from "./obsidian-crypto/obsidian-preview";
 import { OpenRailRealPreview } from "./openrail/openrail-preview";
 import { CartlyRealPreview } from "./cartly/cartly-preview";
 import { TemperRealPreview } from "./temper/temper-preview";
 import { SignalStudioLanding } from "./signal-studio/landing-page";
 
 function renderTemplatePage(slug: string, subpath: string[]) {
-  const basePath = `/templates/${slug}/preview`;
-  const head = subpath[0] ?? "";
-
   if (slug === "skyline-saas") {
-    if (head === "") return <SkylineSaasLanding basePath={basePath} />;
-    if (head === "app") return <SkylineAppShell basePath={basePath} subpath={subpath} />;
-    if (head === "how-it-works")
-      return <SkylineHowItWorksPage basePath={basePath} subpath={subpath} />;
-    if (head === "demo") return <SkylineDemoPage basePath={basePath} subpath={subpath} />;
-    if (head === "docs") return <SkylineDocsPage basePath={basePath} subpath={subpath} />;
-    return <SkylineSaasLanding basePath={basePath} />;
+    return <SkylinePreview subpath={subpath} />;
   }
 
   if (slug === "obsidian-crypto") {
-    if (head === "") return <ObsidianCryptoLanding basePath={basePath} />;
-    if (head === "app") return <ObsidianAppShell basePath={basePath} subpath={subpath} />;
-    if (head === "how-it-works")
-      return <ObsidianHowItWorksPage basePath={basePath} subpath={subpath} />;
-    if (head === "demo") return <ObsidianDemoPage basePath={basePath} subpath={subpath} />;
-    if (head === "docs") return <ObsidianDocsPage basePath={basePath} subpath={subpath} />;
-    return <ObsidianCryptoLanding basePath={basePath} />;
+    return <ObsidianPreview subpath={subpath} />;
   }
 
   if (slug === "openrail") {

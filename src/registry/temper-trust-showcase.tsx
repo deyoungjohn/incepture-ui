@@ -13,6 +13,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import "./temper-trust-showcase.css";
 
 const ADVANCE_MS = 6000;
 

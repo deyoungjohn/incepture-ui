@@ -1,3 +1,11 @@
+import type {
+  PaySession,
+  PaySessionRequest,
+  PaySessionStatus,
+  PublicClaim,
+  Route,
+} from "./api-client/generated";
+
 // In-memory mock API responder matching Openrail's exact OpenAPI response shapes
 // so every preview page (landing, pay, checkout, receipt, app dashboard, invoices,
 // payments, statements, payout, developers, settings) renders live-looking data with zero network calls.
@@ -21,6 +29,50 @@ const DEMO_BUSINESS = {
   fee_mode: "absorb",
   settlement_chain: "near",
   settlement_asset: "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1",
+};
+
+const DEMO_DUE_DATE = new Date((NOW + 86400 * 14) * 1000).toISOString().slice(0, 10);
+const DEMO_TERMS_HASH = "0x82c0dd15895dbb114c0d7d0e04b1123d62ec5ddacfeec9d067df71555b03edea";
+
+/** The open invoice shown on the public pay page. */
+const DEMO_PAY_CLAIM: Omit<PublicClaim, "routes"> = {
+  token_id: "c-1",
+  invoice_number: "INV-2026-1042",
+  claim_account: "c-1.openrail.near",
+  issuer_legal_name: "Belmonte Apparels",
+  debtor_legal_name: "Northwind Studio",
+  amount_due: "420000000",
+  amount_usd: "420.00",
+  outstanding: "420000000",
+  status: "Issued",
+  due_date: DEMO_DUE_DATE,
+  terms_hash: DEMO_TERMS_HASH,
+  pay_link: "/pay/c-1",
+  terms: {
+    schema: "openrail.terms.v1",
+    invoice_number: "INV-2026-1042",
+    issuer_legal_name: "Belmonte Apparels",
+    issuer_account: "belmonte-demo.near",
+    debtor_legal_name: "Northwind Studio",
+    debtor_key: "0x53C5D39A5828BaDf817E40f22d75d96D731f8239",
+    amount_usd: "420.00",
+    due_date: DEMO_DUE_DATE,
+    line_items_sha256: DEMO_TERMS_HASH,
+    claim_account: "c-1.openrail.near",
+    pay_link: "/pay/c-1",
+    clauses: [
+      "The full amount is due by the due date.",
+      "The invoice is paid once its payment is booked to the invoice account.",
+    ],
+  },
+  line_items: [
+    {
+      description: "Q4 Design System Retainer",
+      quantity: 1,
+      unit_amount_usd: "420.00",
+      amount_usd: "420.00",
+    },
+  ],
 };
 
 const DEMO_INVOICES = [
@@ -148,14 +200,94 @@ const DEMO_PAYMENTS = [
   },
 ];
 
-const DEMO_ROUTES = [
-  { id: "near-usdc", origin_chain: "near", origin_asset: "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1", payer_asset: "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1", destination_chain: "near", destination_asset: "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1", symbol: "USDC", origin_symbol: "USDC", decimals: 6, origin_decimals: 6, enabled: true },
-  { id: "base-usdc", origin_chain: "base", origin_asset: "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near", payer_asset: "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", destination_chain: "near", destination_asset: "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1", symbol: "USDC", origin_symbol: "USDC", decimals: 6, origin_decimals: 6, enabled: true },
-  { id: "arb-usdc", origin_chain: "arbitrum", origin_asset: "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near", payer_asset: "0xaf88d065e77c8cc2239327c5edb3a432268e5831", destination_chain: "near", destination_asset: "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1", symbol: "USDC", origin_symbol: "USDC", decimals: 6, origin_decimals: 6, enabled: true },
-  { id: "sol-usdc", origin_chain: "solana", origin_asset: "nep141:sol-5ce3bf3a31af18be40ba30f721101b4341690186.omft.near", payer_asset: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", destination_chain: "near", destination_asset: "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1", symbol: "USDC", origin_symbol: "USDC", decimals: 6, origin_decimals: 6, enabled: true },
-  { id: "eth-usdc", origin_chain: "eth", origin_asset: "nep141:eth-0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.omft.near", payer_asset: "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", destination_chain: "near", destination_asset: "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1", symbol: "USDC", origin_symbol: "USDC", decimals: 6, origin_decimals: 6, enabled: true },
-  { id: "pol-usdc", origin_chain: "pol", origin_asset: "nep141:pol-0x3c499c542cef5e3811e1192ce70d8cc03d5c3359.omft.near", payer_asset: "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359", destination_chain: "near", destination_asset: "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1", symbol: "USDC", origin_symbol: "USDC", decimals: 6, origin_decimals: 6, enabled: true },
+const usdcRoute = (
+  id: string,
+  origin_chain: string,
+  origin_contract: string,
+  origin_asset_id: string,
+  evm_chain_id: number | null,
+): Route => ({
+  id,
+  origin_chain,
+  origin_contract,
+  origin_asset_id,
+  evm_chain_id,
+  payer_asset: "USDC",
+  origin_decimals: 6,
+  swap_type: "EXACT_OUTPUT",
+  destination_asset_id: "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1",
+  rpc_var: null,
+  part_b: false,
+});
+
+const DEMO_ROUTES: Route[] = [
+  usdcRoute(
+    "near-usdc",
+    "near",
+    "17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1",
+    "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1",
+    null,
+  ),
+  usdcRoute(
+    "base-usdc",
+    "base",
+    "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
+    8453,
+  ),
+  usdcRoute(
+    "arb-usdc",
+    "arbitrum",
+    "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+    "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+    42161,
+  ),
+  usdcRoute(
+    "sol-usdc",
+    "solana",
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "nep141:sol-5ce3bf3a31af18be40ba30f721101b4341690186.omft.near",
+    null,
+  ),
+  usdcRoute(
+    "eth-usdc",
+    "ethereum",
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "nep141:eth-0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.omft.near",
+    1,
+  ),
+  usdcRoute(
+    "pol-usdc",
+    "polygon",
+    "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+    "nep141:pol-0x3c499c542cef5e3811e1192ce70d8cc03d5c3359.omft.near",
+    137,
+  ),
 ];
+
+/** A price for the demo invoice, shaped like the API's own answer. */
+function demoPaySession(body: BodyInit | null | undefined): PaySession {
+  const request = (typeof body === "string" ? JSON.parse(body) : {}) as Partial<PaySessionRequest>;
+  const usd = request.amount_usd ?? DEMO_PAY_CLAIM.amount_usd;
+  const units = String(Math.round(Number(usd) * 1_000_000));
+  return {
+    id: `ps_demo_${Date.now()}`,
+    token_id: DEMO_PAY_CLAIM.token_id,
+    route_id: request.route_id ?? "near-usdc",
+    quote_id: "quote_demo",
+    deposit_address: "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
+    deadline: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+    amount_in: units,
+    amount_out: units,
+    amount_usd: usd,
+    spread_bps: 0,
+    claim_account: DEMO_PAY_CLAIM.claim_account,
+    terms_hash: DEMO_TERMS_HASH,
+    status: "pending_deposit",
+    created_at: new Date().toISOString(),
+    deadline_requested: 1800,
+  };
+}
 
 export function mockOpenrailFetch(input: string, init?: RequestInit): Promise<Response> {
   const method = (init?.method ?? "GET").toUpperCase();
@@ -316,47 +448,17 @@ export function mockOpenrailFetch(input: string, init?: RequestInit): Promise<Re
   }
   if (path.startsWith("/v1/pay/")) {
     if (path.includes("/claims/")) {
-      return Promise.resolve(
-        json(200, {
-          token_id: "c-1",
-          invoice_number: "INV-2026-1042",
-          claim_account: "c-1.openrail.near",
-          issuer_name: "Belmonte Apparels",
-          debtor_name: "Northwind Studio",
-          amount_due: "420000000",
-          booked_total: "0",
-          outstanding: "420000000",
-          credit_total: "0",
-          surplus: "0",
-          status: "Issued",
-          due_date: NOW + 86400 * 14,
-          terms_hash: "0x82c0dd15895dbb114c0d7d0e04b1123d62ec5ddacfeec9d067df71555b03edea",
-          terms: {
-            issuer_account: "belmonte-demo.near",
-            debtor_account: "0x53C5D39A5828BaDf817E40f22d75d96D731f8239",
-            claim_number: "INV-2026-1042",
-            amount_due: "420000000",
-            due_date: NOW + 86400 * 14,
-            asset: "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1",
-          },
-          line_items: [
-            {
-              description: "Q4 Design System Retainer",
-              quantity: 1,
-              unit_amount_usd: "420.00",
-              amount_usd: "420.00",
-            },
-          ],
-        }),
-      );
+      if (path.endsWith("/sessions")) return Promise.resolve(json(200, { data: [] }));
+      return Promise.resolve(json(200, { ...DEMO_PAY_CLAIM, routes: DEMO_ROUTES }));
     }
-    return Promise.resolve(
-      json(200, {
-        deposit_address: "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
-        amount_in: "420000000",
-        expires_at: NOW + 1800,
-      }),
-    );
+    if (path === "/v1/pay/sessions") return Promise.resolve(json(201, demoPaySession(init?.body)));
+    const session: PaySessionStatus = {
+      id: decodeURIComponent(path.split("/")[4] ?? ""),
+      status: "pending_deposit",
+      swap_details: { status: "PENDING_DEPOSIT" },
+      updated_at: new Date().toISOString(),
+    };
+    return Promise.resolve(json(200, session));
   }
   if (path === "/v1/api_keys") {
     return Promise.resolve(

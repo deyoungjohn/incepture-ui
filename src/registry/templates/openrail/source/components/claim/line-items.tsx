@@ -10,7 +10,7 @@ export interface ShownLineItem {
 /** Cents of one line: quantity times the unit price, to the cent (the API refuses a fraction of a cent). */
 function lineCents(item: ShownLineItem): bigint {
   const [whole = "0", frac = ""] = item.unit_amount_usd.split(".");
-  const unit = BigInt(whole) * 100n + BigInt((frac + "00").slice(0, 2));
+  const unit = BigInt(whole) * BigInt(100) + BigInt((frac + "00").slice(0, 2));
   return BigInt(Math.round(Number(unit) * item.quantity));
 }
 

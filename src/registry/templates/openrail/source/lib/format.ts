@@ -1,9 +1,9 @@
 /** Splits a USD amount in cents into display parts. Never rounds money. */
 export function usdParts(cents: bigint): { whole: string; cents: string } {
-  const negative = cents < 0n;
+  const negative = cents < BigInt(0);
   const abs = negative ? -cents : cents;
-  const whole = (abs / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  const frac = (abs % 100n).toString().padStart(2, "0");
+  const whole = (abs / BigInt(100)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const frac = (abs % BigInt(100)).toString().padStart(2, "0");
   return { whole: `${negative ? "-" : ""}$${whole}`, cents: frac };
 }
 
@@ -20,17 +20,17 @@ export function middleTruncate(value: string, head = 6, tail = 4): string {
 
 /** USDC base units (6 decimals) as dollars and cents, rounded half up (two decimals everywhere: the human's hard rule). For what a person signs and for claim counters. */
 export function formatUsdcExact(units: bigint): string {
-  const negative = units < 0n;
+  const negative = units < BigInt(0);
   const abs = negative ? -units : units;
-  const cents = (abs + 5_000n) / 10_000n;
+  const cents = (abs + BigInt(5_000)) / BigInt(10_000);
   return negative ? `-${formatUsd(cents)}` : formatUsd(cents);
 }
 
 /** USDC base units as dollars and cents, a sub-cent amount rounded up to the next cent. For summaries. */
 export function formatUsdc(units: bigint): string {
-  const negative = units < 0n;
+  const negative = units < BigInt(0);
   const abs = negative ? -units : units;
-  const cents = (abs + 9_999n) / 10_000n;
+  const cents = (abs + BigInt(9_999)) / BigInt(10_000);
   return negative ? `-${formatUsd(cents)}` : formatUsd(cents);
 }
 

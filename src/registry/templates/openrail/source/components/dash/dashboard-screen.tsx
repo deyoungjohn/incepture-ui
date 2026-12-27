@@ -307,7 +307,7 @@ function sliceTip(total: bigint, nameOf: (key: string) => string) {
     payload?: { payload?: { key?: string; value?: number } }[];
   }) {
     const item = payload?.[0]?.payload;
-    if (!active || item?.key === undefined || item.key === "none" || total === 0n) return null;
+    if (!active || item?.key === undefined || item.key === "none" || total === BigInt(0)) return null;
     const pct = ((item.value ?? 0) / Number(total)) * 100;
     return (
       <div className="rounded-lg border border-border bg-surface px-2.5 py-1.5 text-[12px]">
@@ -327,7 +327,7 @@ function Streams({
 }) {
   const d = copy.dash;
   const data = byStream(earnings);
-  const total = data.reduce((n, s) => n + s.cents, 0n);
+  const total = data.reduce((n, s) => n + s.cents, BigInt(0));
   const label = data.map((s) => `${d.streamLabels[s.stream]}: ${formatUsd(s.cents)}`).join(", ");
   const TIP = sliceTip(total, (k) => d.streamLabels[k as Stream] ?? k);
   return (
@@ -336,7 +336,7 @@ function Streams({
         <PieChart width={120} height={120} role="img" aria-label={label}>
           <Pie
             data={
-              total === 0n
+              total === BigInt(0)
                 ? [{ key: "none", stream: "none", value: 1, color: "var(--surface-2)" }]
                 : data.map((s) => ({
                     key: s.stream,
@@ -351,7 +351,7 @@ function Streams({
             stroke="none"
             isAnimationActive={false}
           >
-            {(total === 0n
+            {(total === BigInt(0)
               ? [{ color: "var(--surface-2)" }]
               : data.map((s) => ({ color: STREAM_COLOR[s.stream] }))
             ).map((m, i) => (
@@ -397,7 +397,7 @@ const CHAIN_COLOR: Record<string, string> = {
 function PaidFrom({ earnings }: { earnings: readonly Earning[] }) {
   const d = copy.dash;
   const data = byChain(earnings);
-  const total = data.reduce((n, s) => n + s.cents, 0n);
+  const total = data.reduce((n, s) => n + s.cents, BigInt(0));
   const name = (chain: string) => CHAINS[chain as keyof typeof CHAINS] ?? chain;
   const colour = (chain: string) => CHAIN_COLOR[chain] ?? "var(--text-muted)";
   const label = data.map((s) => `${name(s.chain)}: ${formatUsd(s.cents)}`).join(", ");
@@ -408,7 +408,7 @@ function PaidFrom({ earnings }: { earnings: readonly Earning[] }) {
         <PieChart width={120} height={120} role="img" aria-label={label}>
           <Pie
             data={
-              total === 0n
+              total === BigInt(0)
                 ? [{ key: "none", chain: "none", value: 1 }]
                 : data.map((s) => ({ key: s.chain, chain: s.chain, value: Number(s.cents) }))
             }
@@ -418,13 +418,13 @@ function PaidFrom({ earnings }: { earnings: readonly Earning[] }) {
             stroke="none"
             isAnimationActive={false}
           >
-            {(total === 0n ? [{ chain: "none" }] : data).map((s, i) => (
+            {(total === BigInt(0) ? [{ chain: "none" }] : data).map((s, i) => (
               <Cell key={i} fill={s.chain === "none" ? "var(--surface-2)" : colour(s.chain)} />
             ))}
           </Pie>
           <ChartTooltip content={TIP as never} isAnimationActive={false} />
         </PieChart>
-        {total === 0n ? <p className="caption">{d.noPayments}</p> : null}
+        {total === BigInt(0) ? <p className="caption">{d.noPayments}</p> : null}
         <ul className="min-w-0 flex-1 space-y-1.5 text-[14px]">
           {data.map((s) => (
             <li key={s.chain} className="flex items-center gap-2">

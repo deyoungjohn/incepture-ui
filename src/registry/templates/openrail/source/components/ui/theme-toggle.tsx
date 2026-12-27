@@ -1,7 +1,7 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
+import { useTemplateTheme } from "@/lib/use-template-theme";
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { copy } from "@or/copy";
@@ -13,7 +13,7 @@ import { Tooltip } from "./tooltip";
  * browser without them, or a person who asked for less motion, gets an instant switch.
  */
 export function ThemeToggle({ className }: { className?: string }) {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTemplateTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const dark = mounted && resolvedTheme === "dark";

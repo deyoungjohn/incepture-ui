@@ -5,7 +5,7 @@ import { MOCK_MODE } from "../lib/api";
 import { useNear } from "./near";
 
 const INTENTS_CONTRACT = process.env.NEXT_PUBLIC_INTENTS_CONTRACT ?? "intents.near";
-const TGAS = (n: number) => (BigInt(n) * 10n ** 12n).toString();
+const TGAS = (n: number) => (BigInt(n) * BigInt(10) ** BigInt(12)).toString();
 
 export interface Actions {
   acknowledgeNear(rootContract: string, tokenId: string): Promise<void>;

@@ -10,6 +10,15 @@ import {
   getRegistryItemsByCategory,
   REGISTRY_ITEMS,
 } from "@/lib/registry";
+import { buildInstall } from "@/lib/registry-install";
+
+async function getInstallSummary(slug: string) {
+  "use cache";
+  const item = getRegistryItem(slug);
+  if (!item) return { fileCount: 0, dependencies: [] };
+  const { files, dependencies } = buildInstall(item);
+  return { fileCount: files.length, dependencies };
+}
 
 export function generateStaticParams() {
   return REGISTRY_ITEMS.map((item) => ({
@@ -45,6 +54,9 @@ export default async function SectionDetailPage({
   if (category !== item.categorySlug || slug !== item.slug) {
     permanentRedirect(getBlockHref(item));
   }
+
+  const install = await getInstallSummary(item.slug);
+  const moreFiles = install.fileCount - item.sources.length;
 
   const categoryMeta = getCategoryMeta(item.categorySlug);
   const siblings = getRegistryItemsByCategory(item.categorySlug).filter(
@@ -107,6 +119,12 @@ export default async function SectionDetailPage({
                   </li>
                 ))}
               </ul>
+              {moreFiles > 0 && (
+                <p className="mt-4 text-xs text-[var(--ink-secondary)]">
+                  Plus {moreFiles} supporting {moreFiles === 1 ? "file" : "files"} (components, styles, and
+                  assets), all included in the install command.
+                </p>
+              )}
             </div>
 
             <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-elevated)] p-6">
@@ -114,13 +132,13 @@ export default async function SectionDetailPage({
                 <Package className="h-4 w-4 text-[var(--accent)]" />
                 <h2>Dependencies</h2>
               </div>
-              {item.dependencies.length === 0 ? (
+              {install.dependencies.length === 0 ? (
                 <p className="mt-4 text-sm text-[var(--ink-secondary)]">
                   Zero external npm dependencies required — pure React + Tailwind CSS.
                 </p>
               ) : (
                 <ul className="mt-4 flex flex-wrap gap-2">
-                  {item.dependencies.map((dep) => (
+                  {install.dependencies.map((dep) => (
                     <li
                       key={dep}
                       className="rounded-md border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs"

@@ -35,7 +35,7 @@ export function useEarnings(): [Async<EarningsData>, () => void] {
     const paying = invoices
       .filter(
         (i) =>
-          BigInt(i.paid_total ?? "0") > 0n || i.status === "Paid" || i.status === "PartiallyPaid",
+          BigInt(i.paid_total ?? "0") > BigInt(0) || i.status === "Paid" || i.status === "PartiallyPaid",
       )
       .slice(0, 60);
     const results = await Promise.allSettled(paying.map((i) => dashClient.receipts.list(i.id)));

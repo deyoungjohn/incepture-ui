@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import "@/registry/openrail-globe/globe-chip.css";
 
 interface Scene {
   dispose(): void;

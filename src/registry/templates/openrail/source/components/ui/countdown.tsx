@@ -21,7 +21,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { motionTokens } from "@or/lib/motion-tokens";
-import styles from "./countdown.module.css";
+import "./countdown.css";
 
 export type CountdownUnit = "days" | "hours" | "minutes" | "seconds";
 
@@ -166,7 +166,7 @@ function Glyph({
       : `blur(${(Math.abs(current) * motionTokens.blur.subtle).toFixed(2)}px)`,
   );
   return (
-    <motion.span className={styles.glyph} style={{ y, opacity, filter, visibility }}>
+    <motion.span className="or-countdown-glyph" style={{ y, opacity, filter, visibility }}>
       {digit}
     </motion.span>
   );
@@ -204,13 +204,13 @@ function Wheel({
   }, [base, delay, digit, position, reduced]);
   return (
     <motion.span
-      className={styles.wheel}
+      className="or-countdown-wheel"
       initial={{ width: 0, opacity: 0 }}
       animate={{ width: "auto", opacity: 1 }}
       exit={{ width: 0, opacity: 0 }}
       transition={reduced ? { duration: 0 } : spring.morph}
     >
-      <span className={styles.sizer}>0</span>
+      <span className="or-countdown-sizer">0</span>
       {Array.from({ length: base }, (_, value) => (
         <Glyph key={value} position={position} digit={value} base={base} />
       ))}
@@ -364,31 +364,31 @@ export function Countdown({
   return (
     <div
       ref={root}
-      className={[styles.countdown, className].filter(Boolean).join(" ")}
+      className={["or-countdown", className].filter(Boolean).join(" ")}
       data-variant={variant}
       data-complete={complete || undefined}
       data-pending={pending || undefined}
       role="timer"
       aria-label={label}
     >
-      <motion.div className={styles.shell} style={{ width, height }}>
-        <div ref={content} className={styles.content} aria-hidden="true">
+      <motion.div className="or-countdown-shell" style={{ width, height }}>
+        <div ref={content} className="or-countdown-content" aria-hidden="true">
           <AnimatePresence mode="popLayout" initial={false}>
             {complete ? (
-              <motion.span key="done" className={styles.done} {...swap}>
-                <span className={styles.pulse} />
+              <motion.span key="done" className="or-countdown-done" {...swap}>
+                <span className="or-countdown-pulse" />
                 {completeLabel}
               </motion.span>
             ) : (
-              <motion.span key="running" className={styles.units} {...swap}>
+              <motion.span key="running" className="or-countdown-units" {...swap}>
                 {parts.map((part, group) => {
                   const text = String(part.value).padStart(2, "0");
                   const bases = basesFor(part.unit, group === 0, text.length);
                   return (
-                    <span key={part.unit} className={styles.unit}>
-                      {!compact && group > 0 && <span className={styles.colon}>:</span>}
-                      <span className={styles.group}>
-                        <span className={styles.number}>
+                    <span key={part.unit} className="or-countdown-unit">
+                      {!compact && group > 0 && <span className="or-countdown-colon">:</span>}
+                      <span className="or-countdown-group">
+                        <span className="or-countdown-number">
                           <AnimatePresence initial={false}>
                             {[...text].map((char, index) => (
                               <Wheel
@@ -401,7 +401,7 @@ export function Countdown({
                             ))}
                           </AnimatePresence>
                         </span>
-                        <span className={styles.name}>{NAMES[part.unit][compact ? 1 : 0]}</span>
+                        <span className="or-countdown-name">{NAMES[part.unit][compact ? 1 : 0]}</span>
                       </span>
                     </span>
                   );
@@ -411,7 +411,7 @@ export function Countdown({
           </AnimatePresence>
         </div>
       </motion.div>
-      <span className={styles.srOnly}>{spoken}</span>
+      <span className="or-countdown-sr-only">{spoken}</span>
     </div>
   );
 }

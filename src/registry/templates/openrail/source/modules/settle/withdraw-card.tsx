@@ -57,7 +57,7 @@ interface Quoted {
 
 const usd = (units: string): string => {
   const n = BigInt(units);
-  return `$${n / 1_000_000n}.${(n % 1_000_000n).toString().padStart(6, "0").slice(0, 2)}`;
+  return `$${n / BigInt(1_000_000)}.${(n % BigInt(1_000_000)).toString().padStart(6, "0").slice(0, 2)}`;
 };
 
 function problemText(code: string | undefined): string {
@@ -107,16 +107,16 @@ export function WithdrawCard() {
   const addressBad = address.trim().length < 8;
   // The slider is the share of the picked token's balance; typing an amount moves it.
   const percent =
-    source !== null && source.units > 0n && units !== null
-      ? Math.min(100, Number((units * 100n) / source.units))
+    source !== null && source.units > BigInt(0) && units !== null
+      ? Math.min(100, Number((units * BigInt(100)) / source.units))
       : 0;
   const setPercent = (p: number) => {
     if (source === null) return;
     // 100 % is all of it, to the last unit, so nothing is left behind; below that, whole cents.
     const u =
-      p >= 100 ? source.units : ((source.units * BigInt(Math.round(p))) / 100n / 10_000n) * 10_000n;
-    const frac = (u % 1_000_000n).toString().padStart(6, "0").replace(/0+$/, "");
-    setAmount(`${u / 1_000_000n}.${frac.length < 2 ? frac.padEnd(2, "0") : frac}`);
+      p >= 100 ? source.units : ((source.units * BigInt(Math.round(p))) / BigInt(100) / BigInt(10_000)) * BigInt(10_000);
+    const frac = (u % BigInt(1_000_000)).toString().padStart(6, "0").replace(/0+$/, "");
+    setAmount(`${u / BigInt(1_000_000)}.${frac.length < 2 ? frac.padEnd(2, "0") : frac}`);
   };
 
   const getQuote = async () => {

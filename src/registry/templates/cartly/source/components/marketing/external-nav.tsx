@@ -4,6 +4,7 @@ import Link from "@ct/lib/preview-next-link";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@ct/components/ui/icons";
 import { CartlyLogo } from "@ct/components/ui/primitives";
+import { usePageTheme } from "@/lib/page-theme";
 import { applyThemeWithRectangleTransition } from "@ct/lib/theme-transition";
 
 interface NavMenuItem {
@@ -51,18 +52,11 @@ const MENUS: NavMenuGroup[] = [
 ];
 
 function NavThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
-
-  useEffect(() => {
-    const current = document.documentElement.getAttribute("data-theme");
-    if (current === "light" || current === "dark") {
-      setTheme(current);
-    }
-  }, []);
+  const theme = usePageTheme();
 
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
-    applyThemeWithRectangleTransition(next, setTheme);
+    applyThemeWithRectangleTransition(next);
   };
 
   return (

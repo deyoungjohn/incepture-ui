@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useHydratedReducedMotion } from "@/lib/use-hydrated-reduced-motion";
 import { EASE_OUT } from "@tp/components/ui/motion";
 import { cn } from "@tp/lib/utils";
 
@@ -18,7 +19,7 @@ export function ScrollReveal({
   delay = 0,
   y = 24,
 }: ScrollRevealProps) {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useHydratedReducedMotion();
 
   if (prefersReduced) {
     return <div className={className}>{children}</div>;

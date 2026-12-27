@@ -1,3 +1,5 @@
+import { applyPageTheme } from "@/lib/page-theme";
+
 export type ThemeMode = "light" | "dark";
 
 interface ViewTransitionLike {
@@ -18,6 +20,12 @@ export function applyThemeWithRectangleTransition(
   onApplied?: (theme: ThemeMode) => void,
 ): void {
   const commit = () => {
+    // Embedded previews share the host page's theme, so its own toggle stays in sync.
+    if (document.querySelector(".ct-root[data-embedded]")) {
+      applyPageTheme(next);
+      onApplied?.(next);
+      return;
+    }
     document.documentElement.setAttribute("data-theme", next);
     try {
       localStorage.setItem("cartly-theme", next);

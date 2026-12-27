@@ -94,27 +94,21 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
     ],
     files: [
       {
-        srcRelativePath: "registry/templates/openrail/landing-page.tsx",
-        targetPath: "components/incepture/templates/openrail/landing-page.tsx",
-        label: "landing-page.tsx",
+        srcRelativePath: "registry/templates/openrail/install-page.tsx",
+        targetPath: "app/openrail/[[...path]]/page.tsx",
+        label: "install-page.tsx",
         type: "registry:page",
       },
       {
-        srcRelativePath: "registry/templates/openrail/app-shell.tsx",
-        targetPath: "components/incepture/templates/openrail/app-shell.tsx",
-        label: "app-shell.tsx",
-        type: "registry:page",
+        srcRelativePath: "registry/templates/openrail/openrail-preview.tsx",
+        targetPath: "components/incepture/templates/openrail/openrail-preview.tsx",
+        label: "openrail-preview.tsx",
+        type: "registry:component",
       },
       {
-        srcRelativePath: "registry/templates/openrail/external-pages.tsx",
-        targetPath: "components/incepture/templates/openrail/external-pages.tsx",
-        label: "external-pages.tsx",
-        type: "registry:page",
-      },
-      {
-        srcRelativePath: "registry/templates/openrail/mock-data.ts",
-        targetPath: "components/incepture/templates/openrail/mock-data.ts",
-        label: "mock-data.ts",
+        srcRelativePath: "registry/templates/openrail/source/pages/page.tsx",
+        targetPath: "components/incepture/templates/openrail/source/pages/page.tsx",
+        label: "page.tsx",
         type: "registry:component",
       },
       {
@@ -178,11 +172,24 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
       { subpath: "app/settings", label: "Settings", description: "Store profile, E2EE Key Vault, notifications, Fiber node status, and email delivery log." },
     ],
     files: [
-      { srcRelativePath: "registry/templates/cartly/landing-page.tsx", targetPath: "components/incepture/templates/cartly/landing-page.tsx", label: "landing-page.tsx", type: "registry:page" },
-      { srcRelativePath: "registry/templates/cartly/app-shell.tsx", targetPath: "components/incepture/templates/cartly/app-shell.tsx", label: "app-shell.tsx", type: "registry:page" },
-      { srcRelativePath: "registry/templates/cartly/external-pages.tsx", targetPath: "components/incepture/templates/cartly/external-pages.tsx", label: "external-pages.tsx", type: "registry:page" },
-      { srcRelativePath: "registry/templates/cartly/mock-data.ts", targetPath: "components/incepture/templates/cartly/mock-data.ts", label: "mock-data.ts", type: "registry:component" },
-      { srcRelativePath: "registry/templates/cartly/tokens.css", targetPath: "components/incepture/templates/cartly/tokens.css", label: "tokens.css", type: "registry:component" },
+      {
+        srcRelativePath: "registry/templates/cartly/install-page.tsx",
+        targetPath: "app/cartly/[[...path]]/page.tsx",
+        label: "install-page.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/cartly/cartly-preview.tsx",
+        targetPath: "components/incepture/templates/cartly/cartly-preview.tsx",
+        label: "cartly-preview.tsx",
+        type: "registry:component",
+      },
+      {
+        srcRelativePath: "registry/templates/cartly/tokens.css",
+        targetPath: "components/incepture/templates/cartly/tokens.css",
+        label: "tokens.css",
+        type: "registry:component",
+      },
     ],
   },
   {
@@ -238,11 +245,24 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
       { subpath: "app/settings", label: "Settings", description: "Execution mode, default slippage cap, and UI preferences." },
     ],
     files: [
-      { srcRelativePath: "registry/templates/temper/landing-page.tsx", targetPath: "components/incepture/templates/temper/landing-page.tsx", label: "landing-page.tsx", type: "registry:page" },
-      { srcRelativePath: "registry/templates/temper/app-shell.tsx", targetPath: "components/incepture/templates/temper/app-shell.tsx", label: "app-shell.tsx", type: "registry:page" },
-      { srcRelativePath: "registry/templates/temper/external-pages.tsx", targetPath: "components/incepture/templates/temper/external-pages.tsx", label: "external-pages.tsx", type: "registry:page" },
-      { srcRelativePath: "registry/templates/temper/mock-data.ts", targetPath: "components/incepture/templates/temper/mock-data.ts", label: "mock-data.ts", type: "registry:component" },
-      { srcRelativePath: "registry/templates/temper/tokens.css", targetPath: "components/incepture/templates/temper/tokens.css", label: "tokens.css", type: "registry:component" },
+      {
+        srcRelativePath: "registry/templates/temper/install-page.tsx",
+        targetPath: "app/temper/[[...path]]/page.tsx",
+        label: "install-page.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/temper/temper-preview.tsx",
+        targetPath: "components/incepture/templates/temper/temper-preview.tsx",
+        label: "temper-preview.tsx",
+        type: "registry:component",
+      },
+      {
+        srcRelativePath: "registry/templates/temper/tokens.css",
+        targetPath: "components/incepture/templates/temper/tokens.css",
+        label: "tokens.css",
+        type: "registry:component",
+      },
     ],
   },
   {
@@ -335,6 +355,18 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
     ],
     files: [
       {
+        srcRelativePath: "registry/templates/obsidian-crypto/install-page.tsx",
+        targetPath: "app/obsidian-crypto/[[...path]]/page.tsx",
+        label: "install-page.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/obsidian-crypto/obsidian-preview.tsx",
+        targetPath: "components/incepture/templates/obsidian-crypto/obsidian-preview.tsx",
+        label: "obsidian-preview.tsx",
+        type: "registry:component",
+      },
+      {
         srcRelativePath: "registry/templates/obsidian-crypto/landing-page.tsx",
         targetPath: "components/incepture/templates/obsidian-crypto/landing-page.tsx",
         label: "landing-page.tsx",
@@ -374,7 +406,7 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
     category: "Templates",
     runtime: "client",
     summary:
-      "Editorial-meets-enterprise responsive landing template alternating between warm ivory #F4F3EB light and matte obsidian #141516 dark grounds with electric cobalt #2246FF accents, 4-stage circuit hero, messy-vs-clean state diagrams, 3-layer stack, 5-stage workflow, live decisioning stream, metric proof carousel, enterprise trust, and dot-matrix oversized wordmark footer.",
+      "Editorial AI decisioning landing page on warm ivory #EFEFE3 (light) or matte obsidian #141516 (dark) with electric cobalt #2F4FFF. A stepped circuit line joins four hero stages, node graphs contrast tangled and clean journeys, an isometric three-layer stack introduces the product, and a scroll-drawn line runs through five workflow scenes. Closes with a live decision stream, customer stories, security, and a full-width wordmark footer.",
     keywords: [
       "template",
       "ai",
@@ -390,14 +422,14 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
     dependencies: ["lucide-react"],
     designSystem: {
       aesthetic:
-        "Rhythmic alternation between warm ivory #F4F3EB (light) / matte obsidian #141516 (dark), charcoal #1E1F20 contrast bands, and electric cobalt #2246FF accent bands with crisp 1px circuit connector lines and dot-matrix footer texture.",
+        "Warm ivory #EFEFE3 (light) or matte obsidian #141516 (dark) alternating with charcoal #232323 and electric cobalt #2F4FFF bands, joined by 2px circuit lines that draw on scroll, with a dot-matrix footer.",
       themeMode: "dual",
       fonts: [
         {
           role: "Display / UI Sans",
-          family: "Inter",
+          family: "Inter Tight",
           weights: "400, 500, 600",
-          usage: "Tight-tracked (-0.035em) editorial headlines, two-tone contrast headings, and body copy.",
+          usage: "Tight-tracked (-0.032em) headlines up to 112px, two-tone contrast headings, and body copy.",
         },
         {
           role: "Monospace",
@@ -407,23 +439,23 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
         },
       ],
       colors: [
-        { name: "Electric Cobalt", value: "#2246FF", usage: "Announcement bar, circuit lines, clean pipeline band, CTA, footer" },
-        { name: "Warm Ivory (Light)", value: "#F4F3EB", usage: "Primary light canvas" },
-        { name: "Matte Obsidian (Dark)", value: "#141516", usage: "Primary dark canvas & decision stream band" },
-        { name: "Charcoal Band", value: "#1E1F20", usage: "Problem/solution, trust band, and Core Studio card" },
-        { name: "Coral Alert", value: "#E54835", usage: "Failed node markers and funnel drop-off indicator" },
-        { name: "Emerald Success", value: "#22C55E", usage: "Completed tracks, approvals, and converted badges" },
+        { name: "Electric Cobalt", value: "#2F4FFF", usage: "Announcement bar, circuit lines, clean pipeline band, CTA, footer" },
+        { name: "Warm Ivory (Light)", value: "#EFEFE3", usage: "Primary light canvas" },
+        { name: "Matte Obsidian (Dark)", value: "#141516", usage: "Primary dark canvas" },
+        { name: "Charcoal Band", value: "#232323", usage: "Problem/solution, trust band, and Core Studio card" },
+        { name: "Coral Alert", value: "#F4633A", usage: "Failed node markers and funnel drop-off indicator" },
+        { name: "Emerald Success", value: "#5BE878", usage: "Completed tracks, approvals, and converted badges" },
       ],
       radii: [
-        { token: "control", value: "7px" },
-        { token: "card", value: "16px" },
+        { token: "control", value: "12px" },
+        { token: "card", value: "24px" },
         { token: "pill", value: "9999px" },
       ],
       edgeCasesHandled: [
         "Full dual-mode light (warm ivory) and dark (matte obsidian) theme toggle via rectangle View Transition",
-        "Responsive desktop-to-mobile adaptation including horizontal snap-scroll story carousel and mobile drawer",
-        "Interactive prompt input, dismissible announcement bar, and live Approve / Request changes workflow state",
-        "Zero external brand names or proprietary copy",
+        "Sized by container queries, so embedded previews and narrow columns lay out like small screens",
+        "Replayable hero run, dismissible announcement bar, and live Approve / Request changes state",
+        "Pause control for all moving rows; reduced motion shows every section still and complete",
       ],
     },
     templatePages: [
@@ -431,10 +463,16 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
         subpath: "",
         label: "Landing Page",
         description:
-          "Complete 11-section responsive editorial AI decisioning landing page in Light & Dark Mode.",
+          "Complete 9-section responsive editorial AI decisioning landing page in Light & Dark Mode.",
       },
     ],
     files: [
+      {
+        srcRelativePath: "registry/templates/signal-studio/install-page.tsx",
+        targetPath: "app/signal-studio/page.tsx",
+        label: "install-page.tsx",
+        type: "registry:page",
+      },
       {
         srcRelativePath: "registry/templates/signal-studio/landing-page.tsx",
         targetPath: "components/incepture/templates/signal-studio/landing-page.tsx",
@@ -547,6 +585,18 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
       },
     ],
     files: [
+      {
+        srcRelativePath: "registry/templates/skyline-saas/install-page.tsx",
+        targetPath: "app/skyline-saas/[[...path]]/page.tsx",
+        label: "install-page.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/skyline-saas/skyline-preview.tsx",
+        targetPath: "components/incepture/templates/skyline-saas/skyline-preview.tsx",
+        label: "skyline-preview.tsx",
+        type: "registry:component",
+      },
       {
         srcRelativePath: "registry/templates/skyline-saas/landing-page.tsx",
         targetPath: "components/incepture/templates/skyline-saas/landing-page.tsx",

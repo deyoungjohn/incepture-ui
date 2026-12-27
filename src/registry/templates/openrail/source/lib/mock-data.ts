@@ -11,13 +11,13 @@ const base: Omit<Claim, "tokenId" | "invoiceNumber" | "claimAccount" | "debtor" 
   debtorName: "Northwind Studio",
   issuerName: "Acme Ltd",
   termsHash: "0x82c0dd15895dbb114c0d7d0e04b1123d62ec5ddacfeec9d067df71555b03edea",
-  amountDue: 1_250_000_000n,
+  amountDue: BigInt(1_250_000_000),
   dueDate: 1_800_086_400,
   status: "Issued",
   lock: { kind: "None" },
-  bookedTotal: 0n,
-  surplus: 0n,
-  creditTotal: 0n,
+  bookedTotal: BigInt(0),
+  surplus: BigInt(0),
+  creditTotal: BigInt(0),
 };
 
 export const mockClaims: Record<string, Claim> = {
@@ -66,7 +66,7 @@ export const mockClaims: Record<string, Claim> = {
     debtor: { kind: "near", account: "northwind.near" },
     ack: null,
     status: "Paid",
-    bookedTotal: 1_250_000_000n,
+    bookedTotal: BigInt(1_250_000_000),
   },
 };
 

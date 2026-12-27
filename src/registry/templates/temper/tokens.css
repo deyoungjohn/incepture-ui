@@ -1,8 +1,9 @@
 @import "@fontsource-variable/inter";
 
 /* Temper exact design tokens (from apps/web/src/app/globals.css @ 7ff340c)
- * Scoped to :root:has(.tp-root) so portaled dialogs/popovers inherit Temper tokens too. */
-:root:has(.tp-root),
+ * Scoped to :root:has(.tp-root:not([data-embedded])) so portaled dialogs/popovers inherit Temper tokens
+ * on standalone preview routes without colliding with host or sibling cards on catalog pages. */
+:root:has(.tp-root:not([data-embedded])),
 .tp-root {
   color-scheme: light;
   --bg: #f1f4f9;
@@ -13,6 +14,7 @@
   --surface-dark-elevated: #1e222d;
   --text: #0f172a;
   --muted: #475569;
+  --text-muted: var(--muted);
   --muted-soft: #64748b;
   --border: #cbd5e1;
   --border-soft: #dce3ee;
@@ -43,10 +45,17 @@
   --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.06);
   --scrollbar-thumb: #94a3b8;
   --scrollbar-track: #e4e9f2;
+
+  /* Standard theme names, so projects that already map them get this template's colors. */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --muted-foreground: var(--text-muted);
+  --card: var(--surface);
+  --ring: var(--accent);
 }
 
-:root.dark:not([data-theme="light"]):has(.tp-root),
-:root[data-theme="dark"]:has(.tp-root),
+:root.dark:not([data-theme="light"]):has(.tp-root:not([data-embedded])),
+:root[data-theme="dark"]:has(.tp-root:not([data-embedded])),
 .dark:not([data-theme="light"]) .tp-root,
 [data-theme="dark"] .tp-root,
 .tp-root[data-theme="dark"] {
@@ -59,6 +68,7 @@
   --surface-dark-elevated: #121215;
   --text: #f5f5f7;
   --muted: #9898a0;
+  --text-muted: var(--muted);
   --muted-soft: #82828a;
   --border: #222227;
   --border-soft: #1a1a1f;
@@ -99,15 +109,28 @@
   overflow-x: clip;
 }
 
+/* isolation keeps the template's sticky nav below the host page's header. */
+.tp-root[data-embedded="true"] {
+  min-height: 0;
+  isolation: isolate;
+}
+
 .tp-root code,
 .tp-root pre,
 .tp-root kbd,
 .tp-root samp,
-.tp-root tt {
+.tp-root tt,
+:where(:root:has(.tp-root:not([data-embedded]))) code,
+:where(:root:has(.tp-root:not([data-embedded]))) pre,
+:where(:root:has(.tp-root:not([data-embedded]))) kbd,
+:where(:root:has(.tp-root:not([data-embedded]))) samp,
+:where(:root:has(.tp-root:not([data-embedded]))) tt {
   font-family: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
-.tp-root ::selection {
+/* Rules also listed under :where(:root:has(...)) reach dialogs and menus rendered at the end of <body>. */
+.tp-root ::selection,
+:where(:root:has(.tp-root:not([data-embedded]))) ::selection {
   background: var(--accent);
   color: var(--accent-ink);
 }
@@ -120,20 +143,25 @@
   0% { transform: translate3d(-50%, 0, 0); }
   100% { transform: translate3d(0, 0, 0); }
 }
-.tp-root .temper-marquee-mask {
+.tp-root .temper-marquee-mask,
+:where(:root:has(.tp-root:not([data-embedded]))) .temper-marquee-mask {
   mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
 }
-.tp-root .temper-marquee-left {
+.tp-root .temper-marquee-left,
+:where(:root:has(.tp-root:not([data-embedded]))) .temper-marquee-left {
   animation: temper-marquee-left 48s linear infinite;
   will-change: transform;
 }
-.tp-root .temper-marquee-right {
+.tp-root .temper-marquee-right,
+:where(:root:has(.tp-root:not([data-embedded]))) .temper-marquee-right {
   animation: temper-marquee-right 52s linear infinite;
   will-change: transform;
 }
 .tp-root .temper-marquee-mask:hover .temper-marquee-left,
-.tp-root .temper-marquee-mask:hover .temper-marquee-right {
+.tp-root .temper-marquee-mask:hover .temper-marquee-right,
+:where(:root:has(.tp-root:not([data-embedded]))) .temper-marquee-mask:hover .temper-marquee-left,
+:where(:root:has(.tp-root:not([data-embedded]))) .temper-marquee-mask:hover .temper-marquee-right {
   animation-play-state: paused;
 }
 
@@ -143,7 +171,8 @@
   70% { opacity: 0.22; }
   100% { opacity: 0; transform: translate3d(-72px, 108px, 0) rotate(-32deg); }
 }
-.tp-root .temper-meteor-streak {
+.tp-root .temper-meteor-streak,
+:where(:root:has(.tp-root:not([data-embedded]))) .temper-meteor-streak {
   position: absolute;
   width: 1px;
   height: 54px;
@@ -162,7 +191,10 @@
 @media (prefers-reduced-motion: reduce) {
   .tp-root .temper-marquee-left,
   .tp-root .temper-marquee-right,
-  .tp-root .temper-meteor-streak {
+  .tp-root .temper-meteor-streak,
+  :where(:root:has(.tp-root:not([data-embedded]))) .temper-marquee-left,
+  :where(:root:has(.tp-root:not([data-embedded]))) .temper-marquee-right,
+  :where(:root:has(.tp-root:not([data-embedded]))) .temper-meteor-streak {
     animation: none !important;
   }
 }
@@ -170,7 +202,8 @@
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-.tp-root .temper-progress-fill {
+.tp-root .temper-progress-fill,
+:where(:root:has(.tp-root:not([data-embedded]))) .temper-progress-fill {
   transform-origin: left center;
   animation: temper-progress-fill var(--progress-duration, 6000ms) linear forwards;
 }
@@ -178,6 +211,7 @@
   from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.98); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
-.tp-root .temper-rise {
+.tp-root .temper-rise,
+:where(:root:has(.tp-root:not([data-embedded]))) .temper-rise {
   animation: temper-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

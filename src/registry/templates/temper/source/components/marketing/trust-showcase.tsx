@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { useState } from "react";
+import "@/registry/temper-trust-showcase.css";
 import {
   AlertTriangle,
   Check,
@@ -12,7 +13,8 @@ import {
   UserX,
   Wallet,
 } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useHydratedReducedMotion } from "@/lib/use-hydrated-reduced-motion";
 import { TemperLogoMark } from "@tp/components/brand/logo";
 import { playSelectTick } from "@tp/lib/sound";
 import { cn } from "@tp/lib/utils";
@@ -152,7 +154,7 @@ function FeeBreakdownCard() {
 
 export function TrustShowcase() {
   const [active, setActive] = useState(0);
-  const still = Boolean(useReducedMotion());
+  const still = useHydratedReducedMotion();
 
   const points: readonly TrustPoint[] = [
     {

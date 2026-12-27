@@ -63,9 +63,9 @@ export async function readBalance(): Promise<Balance> {
   for (const { token_id: tokenId, amount } of balances) {
     const network = usdcNetwork(tokenId);
     const units = BigInt(amount);
-    if (units === 0n) continue;
+    if (units === BigInt(0)) continue;
     if (network) lines.push({ tokenId, network, units });
     else otherTokens.push(tokenId);
   }
-  return { total: lines.reduce((n, l) => n + l.units, 0n), lines, otherTokens };
+  return { total: lines.reduce((n, l) => n + l.units, BigInt(0)), lines, otherTokens };
 }

@@ -49,14 +49,14 @@ const DESTINATIONS: readonly Destination[] = [
 ];
 
 /** A route that costs this share of the cash-out or more is called out. */
-const HIGH_COST_TENTHS = 50n;
+const HIGH_COST_TENTHS = BigInt(50);
 
 type Phase = "form" | "asking" | "quoted" | "signing" | "sent";
 
 function highCost(share: string | null): boolean {
   if (!share) return false;
   const [w = "0", f = "0"] = share.replace("%", "").split(".");
-  return BigInt(w) * 10n + BigInt(f) >= HIGH_COST_TENTHS;
+  return BigInt(w) * BigInt(10) + BigInt(f) >= HIGH_COST_TENTHS;
 }
 
 const payoutSections = collectPayoutSections(enabledModules);
@@ -88,7 +88,7 @@ export function CashoutScreen() {
   // the Base USDC token, and moving a token that is not held is refused by the chain). What can be cashed out now is
   // that balance, in whole cents (cut, never rounded up).
   // Only what can be cashed out: a token with nothing in it is not offered.
-  const lines = balance.state === "ready" ? balance.data.lines.filter((l) => l.units > 0n) : [];
+  const lines = balance.state === "ready" ? balance.data.lines.filter((l) => l.units > BigInt(0)) : [];
   const largest = lines.reduce<(typeof lines)[number] | null>(
     (best, l) => (best === null || l.units > best.units ? l : best),
     null,
@@ -97,16 +97,16 @@ export function CashoutScreen() {
   // cash-out takes from one of them, so the person picks which (the largest is chosen first).
   const [sourceId, setSourceId] = useState<string | null>(null);
   const held = lines.find((l) => l.tokenId === sourceId) ?? largest;
-  const availableCents = held ? held.units / 10_000n : null;
+  const availableCents = held ? held.units / BigInt(10_000) : null;
   const units = parseUsdcInput(amountText);
   const percent =
-    availableCents !== null && availableCents > 0n && units !== null
-      ? Math.min(100, Number(((units / 10_000n) * 100n) / availableCents))
+    availableCents !== null && availableCents > BigInt(0) && units !== null
+      ? Math.min(100, Number(((units / BigInt(10_000)) * BigInt(100)) / availableCents))
       : 0;
   const setPercent = (p: number) => {
     if (availableCents === null) return;
-    const cents = p >= 100 ? availableCents : (availableCents * BigInt(Math.round(p))) / 100n;
-    setAmountText(`${cents / 100n}.${(cents % 100n).toString().padStart(2, "0")}`);
+    const cents = p >= 100 ? availableCents : (availableCents * BigInt(Math.round(p))) / BigInt(100);
+    setAmountText(`${cents / BigInt(100)}.${(cents % BigInt(100)).toString().padStart(2, "0")}`);
     setPhase("form");
     setQuote(null);
   };
@@ -262,7 +262,7 @@ export function CashoutScreen() {
                         >
                           {lines.map((l) => (
                             <option key={l.tokenId} value={l.tokenId}>
-                              {`${tokenLabel(l.tokenId)} · ${formatUsd(l.units / 10_000n)}`}
+                              {`${tokenLabel(l.tokenId)} · ${formatUsd(l.units / BigInt(10_000))}`}
                             </option>
                           ))}
                         </Select>
@@ -289,7 +289,7 @@ export function CashoutScreen() {
                         error={shown && units === null ? t.badAmount : undefined}
                         disabled={busy}
                       />
-                      {availableCents !== null && availableCents > 0n ? (
+                      {availableCents !== null && availableCents > BigInt(0) ? (
                         <RangeSlider
                           aria-label={t.slider}
                           value={percent}

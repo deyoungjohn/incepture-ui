@@ -3,7 +3,7 @@
 // Adapted from beui.dev/components/motion/theme-toggle
 import { Moon, Sun } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useTheme } from "next-themes";
+import { useTemplateTheme } from "@/lib/use-template-theme";
 import { type ComponentPropsWithoutRef, useEffect, useState } from "react";
 import { cn } from "@tp/lib/utils";
 
@@ -61,7 +61,7 @@ export function useThemeToggle({
   variant?: ThemeVariant;
   start?: RectStart;
 } = {}) {
-  const { setTheme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTemplateTheme();
   const reduce = useReducedMotion() ?? false;
   const [mounted, setMounted] = useState(false);
 

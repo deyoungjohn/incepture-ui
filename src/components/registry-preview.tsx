@@ -1,8 +1,9 @@
 "use client";
 
-import { SettlementRailLanding } from "@/registry/templates/openrail/landing-page";
-import { CartlyLanding } from "@/registry/templates/cartly/landing-page";
-import { TemperLanding } from "@/registry/templates/temper/landing-page";
+import { OpenRailEmbeddedPreview } from "@/registry/templates/openrail/openrail-preview";
+import { CartlyEmbeddedPreview } from "@/registry/templates/cartly/cartly-preview";
+import { TemperEmbeddedPreview } from "@/registry/templates/temper/temper-preview";
+import { SignalStudioLanding } from "@/registry/templates/signal-studio/landing-page";
 import { ObsidianCryptoLanding } from "@/registry/templates/obsidian-crypto/landing-page";
 import { SkylineSaasLanding } from "@/registry/templates/skyline-saas/landing-page";
 import { SupportAlwaysOnCta } from "@/registry/support-always-on-cta";
@@ -39,11 +40,13 @@ export function RegistryPreview({
 }) {
   switch (slug) {
     case "openrail":
-      return <SettlementRailLanding heroOnly={heroOnly} />;
+      return <OpenRailEmbeddedPreview heroOnly={heroOnly} />;
     case "cartly":
-      return <CartlyLanding heroOnly={heroOnly} />;
+      return <CartlyEmbeddedPreview />;
     case "temper":
-      return <TemperLanding heroOnly={heroOnly} />;
+      return <TemperEmbeddedPreview heroOnly={heroOnly} />;
+    case "signal-studio":
+      return <SignalStudioLanding embedded />;
     case "obsidian-crypto":
       return <ObsidianCryptoLanding />;
     case "skyline-saas":

@@ -34,8 +34,8 @@ export function parseUsdcInput(value: string): bigint | null {
   const v = value.trim().replaceAll(",", "");
   if (!/^\d+(\.\d{1,6})?$/.test(v)) return null;
   const [w = "0", f = ""] = v.split(".");
-  const units = BigInt(w) * 1_000_000n + BigInt(f.padEnd(6, "0"));
-  return units === 0n ? null : units;
+  const units = BigInt(w) * BigInt(1_000_000) + BigInt(f.padEnd(6, "0"));
+  return units === BigInt(0) ? null : units;
 }
 
 /**
@@ -43,10 +43,10 @@ export function parseUsdcInput(value: string): bigint | null {
  * never understated. `costUsd` is an API amount like `0.30`; `amountUnits` is USDC base units.
  */
 export function costShare(costUsd: string, amountUnits: bigint): string | null {
-  if (amountUnits <= 0n || !/^\d+\.\d{2}$/.test(costUsd)) return null;
-  const costUnits = BigInt(costUsd.replace(".", "")) * 10_000n; // cents to USDC base units
-  const tenths = (costUnits * 1000n + amountUnits - 1n) / amountUnits; // tenths of a percent
-  return `${tenths / 10n}.${tenths % 10n}%`;
+  if (amountUnits <= BigInt(0) || !/^\d+\.\d{2}$/.test(costUsd)) return null;
+  const costUnits = BigInt(costUsd.replace(".", "")) * BigInt(10_000); // cents to USDC base units
+  const tenths = (costUnits * BigInt(1000) + amountUnits - BigInt(1)) / amountUnits; // tenths of a percent
+  return `${tenths / BigInt(10)}.${tenths % BigInt(10)}%`;
 }
 
 /** Splits CSV text into a header and rows. Handles quotes, commas in quotes and CRLF. */

@@ -104,11 +104,11 @@ export function usePrivateBalance(): [PrivateBalance, () => void] {
       const tokens = b.balances
         .map((e) => ({
           tokenId: e.token_id,
-          units: /^\d+$/.test(e.available) ? BigInt(e.available) : 0n,
+          units: /^\d+$/.test(e.available) ? BigInt(e.available) : BigInt(0),
         }))
-        .filter((t) => t.units > 0n)
+        .filter((t) => t.units > BigInt(0))
         .sort((a, b) => (b.units > a.units ? 1 : b.units < a.units ? -1 : 0));
-      const units = tokens.reduce((sum, t) => sum + t.units, 0n);
+      const units = tokens.reduce((sum, t) => sum + t.units, BigInt(0));
       setValue({ state: "ready", units, tokens });
       return true;
     } catch (e) {

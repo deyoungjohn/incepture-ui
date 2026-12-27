@@ -3,11 +3,11 @@
 import { useRef } from "react";
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue,
 } from "motion/react";
+import { useHydratedReducedMotion } from "@/lib/use-hydrated-reduced-motion";
 
 const STATEMENT =
   "Most Pine strategies look profitable on 24/7 charts. Tokenized equities on Solana trade through weekend liquidity cliffs, wide off-hours spreads, and silent repainting. Temper is the gate between them.";
@@ -38,7 +38,7 @@ function RevealWord({
 
 export function ScrollEditorialStatement() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useHydratedReducedMotion();
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start 0.84", "end 0.44"],

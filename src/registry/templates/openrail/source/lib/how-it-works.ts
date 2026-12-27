@@ -97,7 +97,7 @@ export const LINKS: [string, string][] = [
     "https://github.com/deyoungjohn/openrail/blob/main/services/api/openapi.json",
   ],
   ["Limitations", "/docs/limitations"],
-  ["llms.txt", "/llms.txt"],
+  ["llms.txt", "/openrail/llms.txt"],
 ];
 
 /** The same content as Markdown, for agents. */

@@ -25,7 +25,7 @@ export function BalanceButton() {
         ? t.loading
         : balance.state === "error"
           ? t.unreadableShort
-          : `${t.label} ${formatUsd(balance.data.total / 10_000n)}`;
+          : `${t.label} ${formatUsd(balance.data.total / BigInt(10_000))}`;
   return (
     <Link href="/app/payout" aria-label={t.openCashOut}>
       <Button icon={<Landmark size={18} strokeWidth={1.5} aria-hidden />}>

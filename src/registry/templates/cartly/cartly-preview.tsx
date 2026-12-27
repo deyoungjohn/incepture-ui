@@ -392,3 +392,35 @@ export function CartlyRealPreview({ subpath }: { subpath: string[] }) {
     </div>
   );
 }
+
+/**
+ * Embedded landing preview for catalog/workbench cards without global fetch overrides,
+ * dataset.theme writes, or history mutations.
+ */
+export function CartlyEmbeddedPreview() {
+  const router = useRouter();
+  const handleClickCapture = useCallback(
+    (e: MouseEvent<HTMLDivElement>) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
+      const rawHref = anchor.getAttribute("href");
+      if (!rawHref || !rawHref.startsWith("/")) return;
+      const prefixed = prefixCartlyHref(rawHref);
+      if (prefixed !== rawHref) {
+        e.preventDefault();
+        router.push(prefixed);
+      }
+    },
+    [router],
+  );
+
+  return (
+    <div className="ct-root" data-embedded="true" onClickCapture={handleClickCapture}>
+      <LandingPage />
+    </div>
+  );
+}

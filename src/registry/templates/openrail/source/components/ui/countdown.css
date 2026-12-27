@@ -1,5 +1,5 @@
 /* Countdown (uiarc) sized for the pay page: one line of tabular digits that matches the surrounding text. */
-.countdown {
+.or-countdown {
   display: inline-flex;
   align-items: center;
   color: var(--text);
@@ -7,70 +7,70 @@
   font-size: 14px;
   line-height: 1;
 }
-.countdown[data-complete] {
+.or-countdown[data-complete] {
   color: var(--warning-text, var(--text));
 }
-.shell {
+.or-countdown-shell {
   display: inline-flex;
   overflow: hidden;
 }
-.content {
+.or-countdown-content {
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
 }
-.units {
+.or-countdown-units {
   display: inline-flex;
   align-items: baseline;
   gap: 0.35em;
 }
-.unit {
+.or-countdown-unit {
   display: inline-flex;
   align-items: baseline;
 }
-.group {
+.or-countdown-group {
   display: inline-flex;
   align-items: baseline;
   gap: 0.15em;
 }
-.number {
+.or-countdown-number {
   display: inline-flex;
   font-variant-numeric: tabular-nums;
 }
-.name {
+.or-countdown-name {
   color: var(--text-muted, currentColor);
   font-size: 0.85em;
 }
-.colon {
+.or-countdown-colon {
   margin: 0 0.1em;
 }
-.wheel {
+.or-countdown-wheel {
   position: relative;
   display: inline-block;
   height: 1em;
   overflow: hidden;
 }
-.sizer {
+.or-countdown-sizer {
   visibility: hidden;
 }
-.glyph {
+.or-countdown-glyph {
   position: absolute;
   inset: 0 auto auto 0;
   width: 100%;
   text-align: center;
 }
-.done {
+.or-countdown-done {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
 }
-.pulse {
+.or-countdown-pulse {
   width: 0.5em;
   height: 0.5em;
   border-radius: 999px;
   background: currentColor;
 }
-.srOnly {
+.or-countdown-sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -82,7 +82,7 @@
   border: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .pulse {
+  .or-countdown-pulse {
     animation: none;
   }
 }

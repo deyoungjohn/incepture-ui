@@ -142,7 +142,7 @@ function CheckoutCard({
             />
           </div>
         ) : null}
-        {BigInt(c.surplus || "0") > 0n ? (
+        {BigInt(c.surplus || "0") > BigInt(0) ? (
           <p className="caption mt-1">
             {checkoutCopy.overpaidNote(`$${formatToken(c.surplus, 6)}`)}
           </p>

@@ -3,6 +3,7 @@
 import { ArrowUpRight, LayoutDashboard } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import "./openrail-globe/globe-chip.css";
 
 interface Scene {
   dispose(): void;

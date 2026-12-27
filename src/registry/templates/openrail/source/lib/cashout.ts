@@ -22,7 +22,7 @@ export interface CashoutRow {
 }
 
 /** USDC base units to whole cents, cut. */
-export const unitsToCents = (units: string | bigint): bigint => BigInt(units) / 10_000n;
+export const unitsToCents = (units: string | bigint): bigint => BigInt(units) / BigInt(10_000);
 
 const NETWORK_WORD: Record<string, string> = {
   base: "BASE",
@@ -120,14 +120,14 @@ export function figures(
   cashouts: readonly CashoutRow[],
   w: Window,
 ): CashoutFigures {
-  let revenueCents = 0n;
-  for (const e of earnings) if (inWindow(e.time, w)) revenueCents += e.cents > 0n ? e.cents : 0n;
-  let cashedOutCents = 0n;
+  let revenueCents = BigInt(0);
+  for (const e of earnings) if (inWindow(e.time, w)) revenueCents += e.cents > BigInt(0) ? e.cents : BigInt(0);
+  let cashedOutCents = BigInt(0);
   for (const c of cashouts)
     if (isCashedOut(c) && inWindow(Date.parse(c.created_at), w))
       cashedOutCents += unitsToCents(c.amount);
   const kept = revenueCents - cashedOutCents;
-  return { revenueCents, cashedOutCents, keptCents: kept > 0n ? kept : 0n };
+  return { revenueCents, cashedOutCents, keptCents: kept > BigInt(0) ? kept : BigInt(0) };
 }
 
 export interface MonthBar {
@@ -162,7 +162,7 @@ export function monthBars(
   const at = (ms: number) => bars.find((b) => b.month === new Date(ms).toISOString().slice(0, 7));
   for (const e of earnings) {
     const bar = at(e.time);
-    if (bar && e.cents > 0n) bar.revenue += Number(e.cents) / 100;
+    if (bar && e.cents > BigInt(0)) bar.revenue += Number(e.cents) / 100;
   }
   for (const c of cashouts) {
     const bar = at(Date.parse(c.created_at));

@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
-
-const STORAGE_KEY = "incepture-ui-theme";
-const THEME_EVENT = "incepture-theme-change";
+import { applyPageTheme, THEME_EVENT, THEME_STORAGE_KEY } from "@/lib/page-theme";
+import "./theme-toggle.css";
 
 export type ThemeRectStart =
   | "bottom-up"
@@ -40,7 +39,7 @@ export function ThemeToggle({
     const syncFromDom = () => {
       const stored = (() => {
         try {
-          return localStorage.getItem(STORAGE_KEY);
+          return localStorage.getItem(THEME_STORAGE_KEY);
         } catch {
           return null;
         }
@@ -60,16 +59,8 @@ export function ThemeToggle({
   }, []);
 
   function applyTheme(nextDark: boolean) {
-    const nextValue = nextDark ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", nextValue);
-    document.documentElement.classList.toggle("dark", nextDark);
-    try {
-      localStorage.setItem(STORAGE_KEY, nextValue);
-    } catch {
-      // ignore storage errors
-    }
+    applyPageTheme(nextDark ? "dark" : "light");
     setDark(nextDark);
-    window.dispatchEvent(new Event(THEME_EVENT));
   }
 
   function toggleTheme() {

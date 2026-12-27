@@ -78,7 +78,7 @@ export const MENUS: {
       },
       { label: "Documentation", href: DOCS_URL, note: "How it is built, part by part" },
       { label: "GitHub", href: REPO, note: "Open source", external: true },
-      { label: "llms.txt", href: "/llms.txt", note: "Openrail for language models" },
+      { label: "llms.txt", href: "/openrail/llms.txt", note: "Openrail for language models" },
     ],
   },
 ];

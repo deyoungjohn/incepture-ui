@@ -10,7 +10,7 @@ const RAW_PUBLIC_PREFIXES = [
   "/icons/",
   "/landing/",
   "/images/",
-  "/llms.txt",
+  "/openrail/llms.txt",
   "/proof.json",
   "/how-it-works.md",
 ];
