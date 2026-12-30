@@ -10,6 +10,7 @@ import { OpenRailRealPreview } from "./openrail/openrail-preview";
 import { CartlyRealPreview } from "./cartly/cartly-preview";
 import { TemperRealPreview } from "./temper/temper-preview";
 import { SignalStudioLanding } from "./signal-studio/landing-page";
+import { CulvertLanding } from "./culvert-devtool/landing-page";
 
 function renderTemplatePage(slug: string, subpath: string[]) {
   if (slug === "skyline-saas") {
@@ -34,6 +35,10 @@ function renderTemplatePage(slug: string, subpath: string[]) {
 
   if (slug === "signal-studio") {
     return <SignalStudioLanding />;
+  }
+
+  if (slug === "culvert-devtool") {
+    return <CulvertLanding />;
   }
 
   return (

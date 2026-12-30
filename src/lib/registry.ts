@@ -488,6 +488,96 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
     ],
   },
   {
+    slug: "culvert-devtool",
+    index: "06",
+    title: "Culvert Developer Tunnel Template",
+    categorySlug: "templates",
+    category: "Templates",
+    runtime: "client",
+    summary:
+      "Developer tool landing page on near-black #0C0A0A (dark) or warm stone #E7E5E4 (light) with deep forest green panels, laid out as one ruled column. An animated icon grid opens the page, three desktop app demos play with a cursor and a progress ring, an agent session types itself into a terminal, and a team dashboard, region map, itemised invoices and dithered pixel hills fill the rest.",
+    keywords: [
+      "template",
+      "developer-tools",
+      "devtool",
+      "tunnel",
+      "localhost",
+      "webhooks",
+      "terminal",
+      "saas",
+      "light",
+      "dark",
+      "responsive",
+    ],
+    dependencies: ["lucide-react"],
+    designSystem: {
+      aesthetic:
+        "A single 1248px column drawn with 1px rules on near-black #0C0A0A or warm stone #E7E5E4. Rounded panels sit 8px inside the rules, in forest green #0B1C09, charcoal and stone, with mint pixel art and monospace display type.",
+      themeMode: "dual",
+      fonts: [
+        {
+          role: "Display Mono",
+          family: "Cascadia Mono",
+          weights: "350, 600",
+          usage: "Hero headline at 50px, section numerals, terminal session, tags, and invoices.",
+        },
+        {
+          role: "UI Sans",
+          family: "Inter",
+          weights: "400, 500, 600",
+          usage: "Tight-tracked (-0.05em) section headings up to 52px, body copy, and product screens.",
+        },
+      ],
+      colors: [
+        { name: "Forest Green", value: "#0B1C09", usage: "Hero, quote, and closing panels in both themes" },
+        { name: "Near Black (Dark)", value: "#0C0A0A", usage: "Primary dark canvas" },
+        { name: "Warm Stone (Light)", value: "#E7E5E4", usage: "Primary light canvas" },
+        { name: "Pixel Mint", value: "#ADEDA5", usage: "Dithered hills and hero icons" },
+        { name: "Action Green", value: "#A7E68F", usage: "Closing call to action and terminal highlights" },
+        { name: "Tile Yellow", value: "#F1ED94", usage: "Mosaic tiles over the hero portrait" },
+        { name: "Selection Blue", value: "#2C62D6", usage: "Selected rows in the app demos" },
+      ],
+      radii: [
+        { token: "control", value: "8px" },
+        { token: "card", value: "12px" },
+        { token: "window", value: "16px" },
+      ],
+      edgeCasesHandled: [
+        "Full dual-mode light (warm stone) and dark (near-black) theme toggle via rectangle View Transition",
+        "Sized by container queries, and product screens scale to fit any width",
+        "Every moving section has a pause control and stops when scrolled away; reduced motion shows finished stills",
+        "S and D keys follow the main links, and never fire while typing",
+      ],
+    },
+    templatePages: [
+      {
+        subpath: "",
+        label: "Landing Page",
+        description: "Complete 15-section responsive developer tool landing page in Light & Dark Mode.",
+      },
+    ],
+    files: [
+      {
+        srcRelativePath: "registry/templates/culvert-devtool/install-page.tsx",
+        targetPath: "app/culvert-devtool/page.tsx",
+        label: "install-page.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/culvert-devtool/landing-page.tsx",
+        targetPath: "components/incepture/templates/culvert-devtool/landing-page.tsx",
+        label: "landing-page.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/culvert-devtool/tokens.css",
+        targetPath: "components/incepture/templates/culvert-devtool/tokens.css",
+        label: "tokens.css",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
     slug: "skyline-saas",
     index: "01",
     title: "Skyline Cloud SaaS Template",

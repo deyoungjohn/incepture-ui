@@ -4,6 +4,7 @@ import { OpenRailEmbeddedPreview } from "@/registry/templates/openrail/openrail-
 import { CartlyEmbeddedPreview } from "@/registry/templates/cartly/cartly-preview";
 import { TemperEmbeddedPreview } from "@/registry/templates/temper/temper-preview";
 import { SignalStudioLanding } from "@/registry/templates/signal-studio/landing-page";
+import { CulvertLanding } from "@/registry/templates/culvert-devtool/landing-page";
 import { ObsidianCryptoLanding } from "@/registry/templates/obsidian-crypto/landing-page";
 import { SkylineSaasLanding } from "@/registry/templates/skyline-saas/landing-page";
 import { SupportAlwaysOnCta } from "@/registry/support-always-on-cta";
@@ -47,6 +48,8 @@ export function RegistryPreview({
       return <TemperEmbeddedPreview heroOnly={heroOnly} />;
     case "signal-studio":
       return <SignalStudioLanding embedded />;
+    case "culvert-devtool":
+      return <CulvertLanding embedded />;
     case "obsidian-crypto":
       return <ObsidianCryptoLanding />;
     case "skyline-saas":

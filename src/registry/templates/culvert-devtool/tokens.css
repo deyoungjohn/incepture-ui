@@ -1,0 +1,243 @@
+/* Culvert: warm stone (light) and near-black (dark) with a deep forest green. */
+:root:has(.cv-root:not([data-embedded])),
+.cv-root {
+  --cv-canvas: #e7e5e4;
+  --cv-line: #d3d0cd;
+  --cv-panel: #d6d3d1;
+  --cv-stage: #d2cfcc;
+  --cv-quote-card: #e7e5e4;
+  --cv-ink: #1c1917;
+  --cv-muted: #57534e;
+  --cv-faint: #79716b;
+  --cv-button: #1c1917;
+  --cv-button-ink: #ffffff;
+  --cv-mention: #bfe3c4;
+  --cv-mention-ink: #14632b;
+  --cv-paid: #15803d;
+  --cv-due: #c02626;
+  --cv-paper: #f3f1ef;
+  --cv-paper-2: #dedad7;
+  --cv-logo: #57534e;
+  --cv-map: #a8a29e;
+  --cv-dot: #57534e;
+  --cv-teal: #0f9488;
+  --cv-violet: #8b6fd6;
+  --cv-leaf: #2f9e4f;
+  --cv-tag: #1c1917;
+  --cv-win: #e3e1e0;
+  --cv-win-line: #ffffff;
+  --cv-win-panel: #f3f2f1;
+  --cv-win-card: #ffffff;
+  --cv-win-control: #ebe9e8;
+  --cv-win-rule: #e5e3e2;
+  --cv-win-ink: #1f1d1c;
+  --cv-win-muted: #6f6a66;
+  --cv-win-code: #ffffff;
+  --cv-win-shadow: 0 24px 60px -12px rgb(40 34 28 / 0.34), 0 0 0 1px rgb(40 34 28 / 0.16);
+  --cv-code-key: #1d4ed8;
+  --cv-code-string: #15803d;
+}
+
+:root.dark:not([data-theme="light"]):has(.cv-root:not([data-embedded])),
+:root[data-theme="dark"]:has(.cv-root:not([data-embedded])),
+.dark:not([data-theme="light"]) .cv-root,
+[data-theme="dark"] .cv-root,
+.cv-root[data-theme="dark"] {
+  --cv-canvas: #0c0a0a;
+  --cv-line: #292728;
+  --cv-panel: #1c1a18;
+  --cv-stage: #2a2625;
+  --cv-quote-card: #292623;
+  --cv-ink: #fafaf9;
+  --cv-muted: #a8a29e;
+  --cv-faint: #79716b;
+  --cv-button: #e7e5e4;
+  --cv-button-ink: #1c1917;
+  --cv-mention: #15341f;
+  --cv-mention-ink: #4ade80;
+  --cv-paid: #4ade80;
+  --cv-due: #f0605c;
+  --cv-paper: #2a2622;
+  --cv-paper-2: #241f1f;
+  --cv-logo: #d6d3d1;
+  --cv-map: #57534e;
+  --cv-dot: #d6d3d1;
+  --cv-teal: #2dbda8;
+  --cv-violet: #a685e2;
+  --cv-leaf: #4fb963;
+  --cv-tag: #000000;
+  --cv-win: #2a2827;
+  --cv-win-line: #6b6765;
+  --cv-win-panel: #1c1c1c;
+  --cv-win-card: #282828;
+  --cv-win-control: #343434;
+  --cv-win-rule: #343434;
+  --cv-win-ink: #f0efee;
+  --cv-win-muted: #928e8b;
+  --cv-win-code: #121212;
+  --cv-win-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(0 0 0 / 0.5);
+  --cv-code-key: #93b4ff;
+  --cv-code-string: #7ed491;
+}
+
+.cv-root {
+  background-color: var(--cv-canvas);
+  color: var(--cv-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+/* isolation keeps the template's sticky nav below the host page's header. */
+.cv-root[data-embedded="true"] {
+  min-height: 0;
+  isolation: isolate;
+}
+
+.cv-mono {
+  font-family: var(--font-cascadia-mono), var(--font-geist-mono), ui-monospace, monospace;
+}
+
+.cv-root :is(a, button, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Product screens are drawn at one size, then scaled to the width they are given. */
+.cv-fit {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+}
+
+.cv-fit > .cv-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cv-w);
+  transform-origin: 0 0;
+  transform: scale(max(var(--cv-min, 0), tan(atan2(100cqw, var(--cv-w)))));
+}
+
+.cv-receipt {
+  padding-bottom: 24px;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 4px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom left / 8px 4px repeat-x;
+}
+
+.cv-agents {
+  background: linear-gradient(90deg, #8fb1ff, #d9a2f5, #ffb3c7, #f5ee94, #9be9c0, #8fb1ff) 0 0 / 300% 100%;
+  background-clip: text;
+  color: transparent;
+}
+
+.cv-faq > summary {
+  list-style: none;
+}
+
+.cv-faq > summary::-webkit-details-marker {
+  display: none;
+}
+
+.cv-faq[open] > summary svg {
+  rotate: 180deg;
+}
+
+.cv-fade-x {
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-root * {
+    transition: none !important;
+  }
+
+  .cv-marquee-track {
+    transform: translateX(-180px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cv-agents {
+    animation: cv-hue 9s linear infinite;
+  }
+
+  .cv-marquee-track {
+    animation: cv-marquee 70s linear infinite;
+  }
+
+  .cv-link-pulse {
+    animation: cv-pulse 6s ease-in-out infinite;
+  }
+
+  .cv-in {
+    animation: cv-in 0.35s ease-out;
+  }
+
+  .cv-pop {
+    animation: cv-pop 0.3s steps(4) both;
+  }
+
+  [data-paused="true"] :is(.cv-agents, .cv-marquee-track, .cv-link-pulse) {
+    animation-play-state: paused;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .cv-art-drift {
+      animation: cv-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes cv-hue {
+  to {
+    background-position: -300% 0;
+  }
+}
+
+@keyframes cv-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes cv-pulse {
+  0%,
+  12%,
+  88%,
+  100% {
+    opacity: 0;
+  }
+
+  24%,
+  74% {
+    opacity: 1;
+  }
+}
+
+@keyframes cv-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes cv-pop {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+@keyframes cv-drift {
+  from {
+    transform: translateY(-14px);
+  }
+
+  to {
+    transform: translateY(14px);
+  }
+}

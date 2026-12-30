@@ -112,10 +112,10 @@ export default async function SectionDetailPage({
                 {item.sources.map((src) => (
                   <li
                     key={src.targetPath}
-                    className="flex items-center justify-between border-b border-[var(--line)] pb-2 last:border-b-0 last:pb-0 font-mono text-xs"
+                    className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 border-b border-[var(--line)] pb-2 last:border-b-0 last:pb-0 font-mono text-xs"
                   >
-                    <span className="text-[var(--ink)]">{src.targetPath}</span>
-                    <span className="text-[var(--ink-muted)]">{src.type}</span>
+                    <span className="min-w-0 break-words text-[var(--ink)]">{src.targetPath}</span>
+                    <span className="shrink-0 text-[var(--ink-muted)]">{src.type}</span>
                   </li>
                 ))}
               </ul>

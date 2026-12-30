@@ -105,13 +105,13 @@ export function Journeys() {
           </div>
         </div>
 
-        <div className="mt-12 overflow-hidden rounded-3xl border border-[#44443f] @5xl:mt-[52px]">
+        <div className="mt-12 rounded-3xl border border-[#44443f] pb-6 @5xl:mt-[52px] @5xl:pb-0">
           <h3 className="px-5 pt-6 text-xl tracking-[-0.03em] text-[#8f8f86] @5xl:px-10 @5xl:pt-10 @5xl:text-2xl">
             Your journeys are a <span className="text-[var(--ss-coral)]">tangle</span>
           </h3>
           <svg
             viewBox="0 80 1200 405"
-            className="block w-[1100px] max-w-none @5xl:w-full"
+            className="block w-full"
             role="img"
             aria-label="Customer paths crossing each other and ending in failed steps"
           >

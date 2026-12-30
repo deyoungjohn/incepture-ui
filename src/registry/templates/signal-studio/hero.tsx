@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUp, Check, LoaderCircle, User } from "lucide-react";
 import { useHydratedReducedMotion } from "@/lib/use-hydrated-reduced-motion";
 import { ActionLink, StagePill } from "./shared";
@@ -59,9 +59,11 @@ function Landscape({ sky, land }: { sky: string; land: string[] }) {
   );
 }
 
-function PromptCard({ onRun }: { onRun: () => void }) {
+function PromptCard({ onRun, className = "h-[165px]" }: { onRun: () => void; className?: string }) {
   return (
-    <div className="flex h-[165px] flex-col justify-between rounded-xl border border-[var(--ss-line)] bg-[var(--ss-surface)] p-4 pt-2.5 shadow-[var(--ss-shadow)]">
+    <div
+      className={`flex flex-col justify-between rounded-xl border border-[var(--ss-line)] bg-[var(--ss-surface)] p-4 pt-2.5 shadow-[var(--ss-shadow)] ${className}`}
+    >
       <p className="text-base leading-[20.7px] tracking-[-0.01em]">
         Find where repeat buyers drop off and launch campaigns that win them back
       </p>
@@ -133,7 +135,7 @@ function PersonaList({ active }: { active: number }) {
 function VariantCard({ active }: { active: number }) {
   const persona = PERSONAS[active];
   return (
-    <div className="relative h-[294px] rounded-xl shadow-[0_34px_10px_-6px_rgb(0_0_0_/_0.75),0_90px_60px_-20px_rgb(35_35_20_/_0.4)]">
+    <div className="relative h-[294px] rounded-xl shadow-[var(--ss-shadow)] @5xl:shadow-[0_34px_10px_-6px_rgb(0_0_0_/_0.75),0_90px_60px_-20px_rgb(35_35_20_/_0.4)]">
       <div className="absolute inset-0 overflow-hidden rounded-xl text-[#efefe3]">
         <Landscape sky={persona.sky} land={persona.land} />
         <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/35 to-transparent" />
@@ -144,6 +146,69 @@ function VariantCard({ active }: { active: number }) {
             {persona.action}
           </span>
         </div>
+      </div>
+    </div>
+  );
+}
+
+const STAGES = ["Ask agent", "Agent workflow", "Decisioning", "Personal variant"];
+const STAGE_CARD =
+  "flex h-full items-center justify-center rounded-xl border border-[var(--ss-line)] bg-[var(--ss-surface)] p-5 shadow-[var(--ss-shadow)]";
+
+/** Narrow layouts show the stages one at a time, in a row that scrolls and snaps. */
+function StageCarousel({ children }: { children: ReactNode[] }) {
+  const trackRef = useRef<HTMLUListElement>(null);
+  const [current, setCurrent] = useState(0);
+
+  const track = () => {
+    const element = trackRef.current;
+    if (!element) return;
+    const distance = element.scrollWidth - element.clientWidth;
+    if (distance > 0) setCurrent(Math.round((element.scrollLeft / distance) * (STAGES.length - 1)));
+  };
+  const show = (index: number) => {
+    const element = trackRef.current;
+    element?.scrollTo({ left: ((element.scrollWidth - element.clientWidth) * index) / (STAGES.length - 1) });
+  };
+
+  return (
+    <div className="pb-10 @5xl:hidden" role="region" aria-roledescription="carousel" aria-label="How it works">
+      <ul
+        ref={trackRef}
+        onScroll={track}
+        tabIndex={0}
+        aria-label="Stages"
+        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-20 [scrollbar-width:none] motion-safe:scroll-smooth"
+      >
+        {STAGES.map((stage, index) => (
+          <li
+            key={stage}
+            aria-label={`${index + 1} of ${STAGES.length}`}
+            className="relative w-full shrink-0 snap-start snap-always px-5 @3xl:w-1/2"
+          >
+            <span className="absolute inset-x-0 top-[13px] border-t-2 border-[var(--ss-cobalt)]" />
+            <StagePill className="relative">{stage}</StagePill>
+            <div className="mt-5 h-[294px]">{children[index]}</div>
+          </li>
+        ))}
+      </ul>
+      <div className="-mt-6 flex justify-center gap-1 @3xl:hidden">
+        {STAGES.map((stage, index) => (
+          <button
+            key={stage}
+            type="button"
+            onClick={() => show(index)}
+            aria-label={`Show ${stage}`}
+            aria-current={index === current ? "true" : undefined}
+            className="flex h-8 min-w-8 cursor-pointer items-center justify-center"
+          >
+            <span
+              className={`h-2 rounded-full transition-[width,background-color] ${
+                index === current ? "w-6 bg-[var(--ss-link)]" : "w-2 bg-[#8f8f86]"
+              }`}
+            />
+          </button>
+        ))}
       </div>
     </div>
   );
@@ -202,38 +267,7 @@ export function Hero({ paused }: { paused: boolean }) {
         </div>
       </div>
 
-      {/* Narrow layout: the same four stages in a swipeable row. */}
-      <div className="overflow-x-auto [scrollbar-width:none] @5xl:hidden" role="region" aria-label="How it works" tabIndex={0}>
-        <div className="relative flex w-max gap-8 px-5 pt-3 pb-24">
-          <span className="absolute inset-x-0 top-[25px] border-t-2 border-[var(--ss-cobalt)]" />
-          <div className="relative w-60">
-            <StagePill>Ask agent</StagePill>
-            <div className="mt-5">
-              <PromptCard onRun={run} />
-            </div>
-          </div>
-          <div className="relative">
-            <StagePill>Agent workflow</StagePill>
-            <div className="mt-5">
-              <TaskList done={stage.done} />
-            </div>
-          </div>
-          <div className="relative">
-            <StagePill>Decisioning</StagePill>
-            <div className="mt-5">
-              <PersonaList active={stage.persona} />
-            </div>
-          </div>
-          <div className="relative w-[230px]">
-            <StagePill>Personal variant</StagePill>
-            <div className="mt-5">
-              <VariantCard active={stage.persona} />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="ss-wrap relative pb-12 @5xl:pb-[58px]">
+      <div className="ss-wrap relative pt-10 pb-10 @5xl:pt-0 @5xl:pb-[58px]">
         <h1 className="ss-display">
           Every signal,
           <br />
@@ -252,6 +286,17 @@ export function Hero({ paused }: { paused: boolean }) {
           </ActionLink>
         </div>
       </div>
+
+      <StageCarousel>
+        <PromptCard onRun={run} className="h-full" />
+        <div className={STAGE_CARD}>
+          <TaskList done={stage.done} />
+        </div>
+        <div className={STAGE_CARD}>
+          <PersonaList active={stage.persona} />
+        </div>
+        <VariantCard active={stage.persona} />
+      </StageCarousel>
     </section>
   );
 }

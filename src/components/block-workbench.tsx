@@ -293,7 +293,7 @@ export function BlockWorkbench({ item }: { item: RegistryItemWithCode }) {
                     </span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--ink-muted)] transition group-hover:text-[var(--ink)]" />
                   </div>
-                  <p className="mt-1 font-mono text-[11px] text-[var(--accent)]">
+                  <p className="mt-1 break-words font-mono text-[11px] text-[var(--accent)]">
                     /{pg.subpath}
                   </p>
                   <p className="mt-1.5 text-xs text-[var(--ink-secondary)]">
