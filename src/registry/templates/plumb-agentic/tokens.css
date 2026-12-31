@@ -1,0 +1,186 @@
+/* Plumb: graphite (dark) and limestone (light), ruled with vertical lines and one blue. */
+:root:has(.pl-root:not([data-embedded])),
+.pl-root {
+  --pl-canvas: #efece6;
+  --pl-band: #e4e0d8;
+  --pl-deep: #dad5cb;
+  --pl-card: #d3cec3;
+  --pl-ink: #1f1f1e;
+  --pl-body: #4a4843;
+  --pl-muted: #69665f;
+  --pl-ghost: #8d897f;
+  --pl-line: #8f8b82;
+  --pl-line-soft: #c4bfb4;
+  --pl-rail: #cdc8bd;
+  --pl-link: #2558cc;
+  --pl-art: #37352f;
+  --pl-win: #faf8f4;
+  --pl-win-side: #efece5;
+  --pl-win-card: #ebe7df;
+  --pl-win-paper: #c9c4b9;
+  --pl-win-folder: #ddd8ce;
+  --pl-win-line: #cbc6bb;
+  --pl-red: #c4302c;
+  --pl-green: #1d7f43;
+  --pl-amber: #94660a;
+}
+
+/* Dark unless the page asks for light. A production build merges the light rule above into :is(), which outranks a single
+ * attribute, so the last two selectors repeat theirs to stay ahead of it. */
+:root:not([data-theme="light"]):has(.pl-root:not([data-embedded])),
+:root:not([data-theme="light"]) .pl-root,
+.dark:not([data-theme="light"]) .pl-root,
+[data-theme="dark"][data-theme] .pl-root,
+.pl-root.pl-root[data-theme="dark"] {
+  --pl-canvas: #282828;
+  --pl-band: #303030;
+  --pl-deep: #1f1f1f;
+  --pl-card: #3f3f3f;
+  --pl-ink: #fbfaf6;
+  --pl-body: #d6d2c8;
+  --pl-muted: #a09e99;
+  --pl-ghost: #7b7a76;
+  --pl-line: #797979;
+  --pl-line-soft: #474747;
+  --pl-rail: #3d3d3d;
+  --pl-link: #5a8cf0;
+  --pl-art: #dcd6ca;
+  --pl-win: #1d1d1d;
+  --pl-win-side: #252525;
+  --pl-win-card: #2f2f2f;
+  --pl-win-paper: #616161;
+  --pl-win-folder: #302f31;
+  --pl-win-line: #454545;
+  --pl-red: #f0524f;
+  --pl-green: #38a862;
+  --pl-amber: #d9a03a;
+}
+
+.pl-root {
+  --pl-blue: #3f77e8;
+  background-color: var(--pl-canvas);
+  color: var(--pl-ink);
+  font-family: var(--font-instrument-sans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+/* isolation keeps the template's sticky nav below the host page's header. */
+.pl-root[data-embedded="true"] {
+  min-height: 0;
+  isolation: isolate;
+}
+
+.pl-root :is(h1, h2, h3) {
+  word-spacing: 0.05em;
+}
+
+.pl-mono {
+  font-family: var(--font-kode-mono), var(--font-geist-mono), ui-monospace, monospace;
+  text-transform: uppercase;
+}
+
+.pl-root :is(a, button):focus-visible {
+  outline: 2px solid var(--pl-link);
+  outline-offset: 3px;
+}
+
+/* Vertical rules at an even pitch. */
+.pl-rails {
+  background: repeating-linear-gradient(90deg, var(--pl-rail) 0 1px, transparent 1px var(--pl-pitch, 10.7px));
+}
+
+/* Large readouts are cut by thin scan lines. */
+.pl-scan {
+  background: repeating-linear-gradient(180deg, var(--pl-scan) 0 2.6px, transparent 2.6px 4.2px);
+  background-clip: text;
+  color: transparent;
+}
+
+/* The product screens are drawn at one size, then scaled to the width they are given. */
+.pl-fit {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+}
+
+.pl-fit > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pl-w);
+  height: var(--pl-h);
+  transform-origin: 0 0;
+  transform: scale(tan(atan2(100cqw, var(--pl-w))));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-root * {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pl-slide {
+    animation: pl-slide var(--pl-time, 9s) cubic-bezier(0.6, 0, 0.3, 1) var(--pl-delay, 0s) infinite alternate;
+  }
+
+  .pl-marquee {
+    animation: pl-marquee 32s linear infinite;
+  }
+
+  .pl-root[data-paused="true"] :is(.pl-slide, .pl-marquee) {
+    animation-play-state: paused;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .pl-draw {
+      stroke-dasharray: 1;
+      animation: pl-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 45%;
+    }
+
+    .pl-grow {
+      transform-origin: left;
+      animation: pl-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+  }
+}
+
+@keyframes pl-slide {
+  0%,
+  12% {
+    transform: translateY(0);
+  }
+
+  88%,
+  100% {
+    transform: translateY(var(--pl-travel, 200px));
+  }
+}
+
+@keyframes pl-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pl-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pl-grow {
+  from {
+    transform: scaleX(0);
+  }
+}

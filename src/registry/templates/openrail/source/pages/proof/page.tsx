@@ -3,6 +3,7 @@ import { CountUp } from "@or/components/landing/count-up";
 import { LandingNav } from "@or/components/landing/nav";
 import { ProofTable } from "@or/components/landing/proof-table";
 import { LandingFooter } from "@or/components/landing/sections";
+import { publicFileProps } from "@or/lib/public-files";
 import { nearAccountUrl, PROOF_CONTRACT, PROOF_ROWS } from "@or/lib/proof-data";
 
 // Read again from the API at most once a minute: new transactions appear without a deploy.
@@ -43,7 +44,7 @@ export default function ProofPage() {
           , on NEAR mainnet: invoices and checkouts issued, payments booked, late payments refunded.
           Each row links to the explorer, so anyone can check it. Confidential-balance deposits and
           withdrawals are not listed. The same list is at{" "}
-          <a href="/proof.json" className="font-mono text-accent-text hover:underline">
+          <a {...publicFileProps("/proof.json")} className="font-mono text-accent-text hover:underline">
             /proof.json
           </a>{" "}
           for programs and AI agents.

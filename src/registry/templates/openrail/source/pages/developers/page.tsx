@@ -328,12 +328,12 @@ export default function DevelopersPage() {
                   Your First Paid Checkout
                 </h2>
               </div>
-              <a
+              <Link
                 href={QUICKSTART_URL}
                 className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-accent-text hover:underline"
               >
                 Full quickstart <ArrowUpRight aria-hidden size={16} />
-              </a>
+              </Link>
             </div>
           </Reveal>
           <ol className="mt-10 space-y-5">
@@ -447,7 +447,7 @@ export default function DevelopersPage() {
               const external = d.href.startsWith("http");
               return (
                 <Reveal key={d.title} delay={(i % 3) * 70}>
-                  <a
+                  <Link
                     href={d.href}
                     {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
                     className="group flex h-full flex-col rounded-[22px] border border-border bg-surface p-5 transition-colors hover:border-accent"
@@ -464,13 +464,13 @@ export default function DevelopersPage() {
                       />
                     </span>
                     <span className="mt-1.5 text-[14.5px] leading-6 text-muted">{d.body}</span>
-                  </a>
+                  </Link>
                 </Reveal>
               );
             })}
           </div>
           <Reveal className="mt-10 flex justify-center">
-            <a
+            <Link
               href={DOCS_URL}
               className="group inline-flex h-14 items-center gap-3 rounded-full bg-accent py-2 pr-2 pl-6 text-[15px] font-medium text-on-accent hover:bg-accent-hover"
             >
@@ -478,7 +478,7 @@ export default function DevelopersPage() {
               <span className="grid size-10 place-items-center rounded-full bg-on-accent text-accent transition-transform group-hover:rotate-45">
                 <ArrowUpRight aria-hidden size={18} />
               </span>
-            </a>
+            </Link>
           </Reveal>
         </section>
       </main>

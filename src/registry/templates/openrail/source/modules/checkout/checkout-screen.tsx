@@ -1,5 +1,6 @@
 "use client";
 
+import { mockOpenrailFetch } from "@or/lib/preview-mock-api";
 import { ApiError, type PaySession, type Route } from "@or/lib/api-client";
 import { AlertTriangle, ArrowLeft, CheckCircle2, Clock } from "lucide-react";
 import { HistoryCard } from "@or/components/pay/history-card";
@@ -38,7 +39,7 @@ export interface PublicCheckoutPayload extends PublicCheckout {
 }
 
 async function fetchCheckout(id: string): Promise<PublicCheckoutPayload> {
-  const response = await fetch(`${API_URL}/v1/public/checkouts/${encodeURIComponent(id)}`, {
+  const response = await mockOpenrailFetch(`${API_URL}/v1/public/checkouts/${encodeURIComponent(id)}`, {
     headers: { accept: "application/json" },
   });
   if (response.status === 404) throw new ApiError(404, { error: { code: "checkout_not_found" } });
@@ -247,7 +248,7 @@ const checkoutSource = (id: string): PayScreenSource => ({
       if (e instanceof ApiError && e.status === 404) {
         // An older invoice link: `/c/<id>` of an invoice goes to its own page.
         try {
-          const res = await fetch(`${API_URL}/v1/pay/claims/${encodeURIComponent(id)}`, {
+          const res = await mockOpenrailFetch(`${API_URL}/v1/pay/claims/${encodeURIComponent(id)}`, {
             headers: { accept: "application/json" },
           });
           if (res.ok) {

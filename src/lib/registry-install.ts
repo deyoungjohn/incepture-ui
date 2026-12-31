@@ -37,10 +37,26 @@ const ALIASES: [prefix: string, dir: string][] = [
   ["@/", "src/"],
 ];
 
+/** Tailwind's own corner sizes. A project set up for this install redefines the names, which would change the design. */
+const RADII: Record<string, string> = {
+  xs: "0.125rem",
+  sm: "0.25rem",
+  md: "0.375rem",
+  lg: "0.5rem",
+  xl: "0.75rem",
+  "2xl": "1rem",
+  "3xl": "1.5rem",
+  "4xl": "2rem",
+};
+const ROUNDED = /(?<![\w-])(rounded(?:-(?:[trblse]|tl|tr|bl|br|ss|se|es|ee))?)-(xs|sm|md|lg|xl|2xl|3xl|4xl)(?![\w-])/g;
+
 const IMPORT =
   /(^[ \t]*(?:import|export)\s+(?:[\w*{][^"'`;]*?\sfrom\s+)?|^[ \t]*\}\s*from\s+|\bimport\(\s*)(["'])([^"'\n]+)\2/gm;
 const CSS_IMPORT = /(@import\s+)(["'])([^"'\n]+)\2/g;
 const ASSET = /["'`(](\/[\w@.\-/${}]+\.(?:png|jpe?g|webp|avif|gif|ico|svg|woff2?|mp4|glb|txt))(?=["'`)?#])/g;
+
+/** A folder handed to code that adds the file name itself, such as `iconBase: "/icons/"`. */
+const ASSET_FOLDER = /\w+Base:\s*["'`](\/(?:[\w@.-]+\/)+)["'`]/g;
 
 /** Every path here is in src/ or public/, which next.config.ts includes in the endpoint's output. */
 const abs = (file: string) => path.join(/*turbopackIgnore: true*/ ROOT, file);
@@ -98,16 +114,23 @@ function findAssets(source: string): string[] {
       if (name.endsWith(extension)) found.add(`${dir}/${name}`);
     }
   }
+  for (const [, dir] of source.matchAll(ASSET_FOLDER)) {
+    if (!existsSync(abs(`public${dir}`))) continue;
+    for (const name of readdirSync(abs(`public${dir}`))) {
+      if (isFile(`public${dir}${name}`)) found.add(`${dir}${name}`);
+    }
+  }
   return [...found];
 }
 
 /**
  * The install format carries text only. SVG and text files go straight into public/; binary files are stored as
- * base64 on the server and served by a route at their original URL.
+ * base64 on the server and served by a route at their original URL. Each binary has its own data file and the route is
+ * the same in every install, so two items that use one folder can share a project.
  */
 function assetFiles(urls: string[]): InstallFile[] {
   const files: InstallFile[] = [];
-  const binaries = new Map<string, Record<string, string>>();
+  const folders = new Set<string>();
   for (const url of urls.sort()) {
     if (/\.(svg|txt)$/.test(url)) {
       files.push({
@@ -119,24 +142,19 @@ function assetFiles(urls: string[]): InstallFile[] {
       continue;
     }
     const dir = path.posix.dirname(url).slice(1);
-    const group = binaries.get(dir) ?? {};
-    group[path.posix.basename(url)] = readFileSync(abs(`public${url}`)).toString("base64");
-    binaries.set(dir, group);
+    const data = `components/incepture/assets/${dir}/${path.posix.basename(url)}.json`;
+    const base64 = readFileSync(abs(`public${url}`)).toString("base64");
+    files.push({ path: data, target: data, type: "registry:file", content: `${JSON.stringify({ base64 })}\n` });
+    folders.add(dir);
   }
-  for (const [dir, group] of binaries) {
-    const data = `components/incepture/assets/${dir.replaceAll("/", "-")}.data.json`;
-    files.push({ path: data, target: data, type: "registry:file", content: JSON.stringify(group, null, 1) });
+  for (const dir of folders) {
     const route = `app/${dir}/[file]/route.ts`;
     files.push({
       path: route,
       target: route,
       type: "registry:page",
-      content: `import data from "@/${data}";
-
-// Serves the template's bundled files at /${dir}/*. To serve them statically instead, put the
-// originals in public/${dir}/ and delete this route.
-const files: Record<string, string> = data;
-
+      content: `// Serves the bundled files in components/incepture/assets/${dir}/ at /${dir}/*. To serve them statically
+// instead, put the originals in public/${dir}/ and delete this route.
 const TYPES: Record<string, string> = {
   avif: "image/avif",
   gif: "image/gif",
@@ -151,14 +169,11 @@ const TYPES: Record<string, string> = {
   woff2: "font/woff2",
 };
 
-export function generateStaticParams() {
-  return Object.keys(files).map((file) => ({ file }));
-}
-
 export async function GET(_request: Request, { params }: { params: Promise<{ file: string }> }) {
   const { file } = await params;
-  if (!Object.hasOwn(files, file)) return new Response("Not found", { status: 404 });
-  return new Response(Buffer.from(files[file], "base64"), {
+  const data = await import(\`@/components/incepture/assets/${dir}/\${file}.json\`).catch(() => null);
+  if (!data) return new Response("Not found", { status: 404 });
+  return new Response(Buffer.from(data.default.base64, "base64"), {
     headers: {
       "Content-Type": TYPES[file.split(".").pop() ?? ""] ?? "application/octet-stream",
       "Cache-Control": "public, max-age=86400",
@@ -183,7 +198,14 @@ function themeFor(source: string): Record<string, string> {
         ? "rounded(?:-[a-z]{1,2})?"
         : "shadow";
     if (!new RegExp(`(?<![\\w-])${prefix}-${utility}(?![\\w-])`).test(source)) continue;
-    theme[name] = CONSUMER_COLORS.has(utility) ? `var(--${utility})` : value;
+    theme[name] = name.startsWith("color") && CONSUMER_COLORS.has(utility) ? `var(--${utility})` : value;
+  }
+  // A name only this site defines would leave the installed classes with no value, and nothing would report it.
+  for (const [name, value] of Object.entries(theme)) {
+    const [, variable] = value.match(/^var\((--[\w-]+)\)$/) ?? [];
+    if (variable && !source.includes(`${variable}:`)) {
+      throw new Error(`Registry: --${name} needs ${variable}, which the installed files never define`);
+    }
   }
   return theme;
 }
@@ -218,7 +240,10 @@ export function buildInstall(item: RegistryItemMeta): InstallPayload {
         return `${lead}${quote}${importPath(from, targetOf(resolved), keepExtension)}${quote}`;
       });
     }
-    if (isTemplate) content = content.replaceAll(`/templates/${item.slug}/preview`, `/${item.slug}`);
+    if (isTemplate) {
+      content = content.replaceAll(`/templates/${item.slug}/preview`, `/${item.slug}`);
+      if (file.endsWith(".tsx")) content = content.replace(ROUNDED, (_, corner, size) => `${corner}-[${RADII[size]}]`);
+    }
     findAssets(content).forEach((url) => assets.add(url));
     files.push({
       path: from,

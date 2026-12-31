@@ -238,12 +238,12 @@ export default function UseCasesPage() {
                           </li>
                         ))}
                       </ul>
-                      <a
+                      <Link
                         href={s.docs}
                         className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-accent-text hover:underline"
                       >
                         Read the {s.name} docs <ArrowUpRight aria-hidden size={15} />
-                      </a>
+                      </Link>
                     </div>
                   </Reveal>
                 </div>

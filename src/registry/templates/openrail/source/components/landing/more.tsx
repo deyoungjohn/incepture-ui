@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "@or/lib/preview-next-link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -145,7 +146,7 @@ export function Features() {
           const Icon = ICONS[f.id] as typeof BarChart3;
           return (
             <Reveal key={f.id} delay={(i % 3) * 100}>
-              <a
+              <Link
                 href={featureHref(f.id)}
                 className="group block h-full rounded-[22px] border border-border bg-surface p-6 transition-colors hover:border-accent"
               >
@@ -162,13 +163,13 @@ export function Features() {
                     className="transition-transform group-hover:translate-x-0.5"
                   />
                 </span>
-              </a>
+              </Link>
             </Reveal>
           );
         })}
       </div>
       <Reveal className="mt-8 flex justify-center">
-        <a
+        <Link
           href="/features"
           className="group inline-flex h-14 items-center gap-3 rounded-full bg-accent py-2 pr-2 pl-6 text-[15px] font-medium text-on-accent hover:bg-accent-hover"
         >
@@ -176,7 +177,7 @@ export function Features() {
           <span className="grid size-10 place-items-center rounded-full bg-on-accent text-accent transition-transform group-hover:rotate-45">
             <ArrowUpRight aria-hidden size={18} />
           </span>
-        </a>
+        </Link>
       </Reveal>
     </section>
   );

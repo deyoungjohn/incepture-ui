@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState, type MouseEvent } from "reac
 import { useRouter } from "next/navigation";
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import { CURATED_EQUITY_POOLS, DEFAULT_TEMPER_FIREWALL_PROGRAM_ID } from "@temper/core";
+import { FirstPaintTheme } from "@tp/components/first-paint-theme";
 import { StatsTablesTabs } from "@tp/components/marketing/stats-tables-tabs";
 import type { OnchainPolicyPdaProof, OnchainTxProof } from "@tp/lib/onchain-proof";
 import { PINE_PRESETS } from "@temper/core/pine";
@@ -340,12 +341,16 @@ export function TemperRealPreview({ subpath }: { subpath: string[] }) {
     };
   }
   useEffect(() => {
-    const w = window as unknown as { __tpOrigFetch?: typeof window.fetch };
+    const w = window as unknown as { __tpOrigFetch?: typeof window.fetch; __tpMounts?: number };
+    w.__tpMounts = (w.__tpMounts ?? 0) + 1;
     return () => {
-      if (w.__tpOrigFetch) {
+      w.__tpMounts = (w.__tpMounts ?? 1) - 1;
+      // In development React unmounts and remounts at once, so wait to see whether the page is really gone.
+      setTimeout(() => {
+        if (w.__tpMounts || !w.__tpOrigFetch) return;
         window.fetch = w.__tpOrigFetch;
         delete w.__tpOrigFetch;
-      }
+      });
     };
   }, []);
 
@@ -587,7 +592,8 @@ export function TemperRealPreview({ subpath }: { subpath: string[] }) {
   }
 
   return (
-    <div className="tp-root" onClickCapture={handleClickCapture}>
+    <div className="tp-root" onClickCapture={handleClickCapture} suppressHydrationWarning>
+      <FirstPaintTheme />
       <Providers>{content}</Providers>
     </div>
   );

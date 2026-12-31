@@ -3,6 +3,7 @@
 import "./tokens.css";
 import { useCallback, useEffect, useState, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
+import { FirstPaintTheme } from "@or/components/first-paint-theme";
 import { OPENRAIL_PREVIEW_BASE, prefixOpenrailHref } from "@or/lib/preview-next-link";
 import { Providers } from "@or/components/providers";
 import { AuthProvider } from "@or/components/auth/auth-provider";
@@ -176,7 +177,8 @@ export function OpenRailRealPreview({ subpath }: { subpath: string[] }) {
   );
 
   return (
-    <div className="or-root" onClickCapture={handleClickCapture}>
+    <div className="or-root" onClickCapture={handleClickCapture} suppressHydrationWarning>
+      <FirstPaintTheme />
       <Providers>{renderRoute(activeSubpath)}</Providers>
     </div>
   );

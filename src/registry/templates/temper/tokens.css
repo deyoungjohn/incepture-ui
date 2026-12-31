@@ -6,6 +6,8 @@
 :root:has(.tp-root:not([data-embedded])),
 .tp-root {
   color-scheme: light;
+  --line: rgb(22 21 19 / 0.11);
+  --line-strong: rgb(22 21 19 / 0.22);
   --bg: #f1f4f9;
   --bg-soft: #e4e9f2;
   --surface: #ffffff;
@@ -54,12 +56,16 @@
   --ring: var(--accent);
 }
 
-:root.dark:not([data-theme="light"]):has(.tp-root:not([data-embedded])),
-:root[data-theme="dark"]:has(.tp-root:not([data-embedded])),
-.dark:not([data-theme="light"]) .tp-root,
-[data-theme="dark"] .tp-root,
-.tp-root[data-theme="dark"] {
+/* Dark unless the page asks for light. A production build merges the light rule above into :is(), which outranks a single
+ * attribute, so the last two selectors repeat theirs to stay ahead of it. */
+:root:not([data-theme="light"]):has(.tp-root:not([data-embedded], [data-first="light"])),
+:root:not([data-theme="light"]) .tp-root:not([data-first="light"]),
+.dark:not([data-theme="light"]) .tp-root:not([data-first="light"]),
+[data-theme="dark"][data-theme] .tp-root,
+.tp-root.tp-root[data-theme="dark"] {
   color-scheme: dark;
+  --line: rgb(255 255 255 / 0.11);
+  --line-strong: rgb(255 255 255 / 0.24);
   --bg: #09090b;
   --bg-soft: #0e0e11;
   --surface: #121215;

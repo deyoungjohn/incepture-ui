@@ -27,6 +27,7 @@ export function applyThemeWithRectangleTransition(
       return;
     }
     document.documentElement.setAttribute("data-theme", next);
+    document.documentElement.classList.toggle("dark", next === "dark");
     try {
       localStorage.setItem("cartly-theme", next);
     } catch {

@@ -85,11 +85,13 @@
   isolation: isolate;
 }
 
-:root.dark:not([data-theme="light"]):has(.or-root:not([data-embedded])),
-:root[data-theme="dark"]:has(.or-root:not([data-embedded])),
-.dark:not([data-theme="light"]) .or-root,
-[data-theme="dark"] .or-root,
-.or-root[data-theme="dark"] {
+/* Dark unless the page asks for light. A production build merges the light rule above into :is(), which outranks a single
+ * attribute, so the last two selectors repeat theirs to stay ahead of it. */
+:root:not([data-theme="light"]):has(.or-root:not([data-embedded], [data-first="light"])),
+:root:not([data-theme="light"]) .or-root:not([data-first="light"]),
+.dark:not([data-theme="light"]) .or-root:not([data-first="light"]),
+[data-theme="dark"][data-theme] .or-root,
+.or-root.or-root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #000000;
   --surface: #121216;

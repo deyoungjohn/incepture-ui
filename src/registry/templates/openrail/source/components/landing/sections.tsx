@@ -433,13 +433,13 @@ export function LandingFooter() {
             <ul className="mt-3 space-y-2">
               {m.items.map((it) => (
                 <li key={it.label}>
-                  <a
+                  <Link
                     href={it.href}
                     {...(it.external ? { target: "_blank", rel: "noreferrer" } : {})}
                     className="text-[14px] hover:text-accent-text"
                   >
                     {it.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

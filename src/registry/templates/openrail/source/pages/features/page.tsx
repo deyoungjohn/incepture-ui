@@ -1,3 +1,4 @@
+import Link from "@or/lib/preview-next-link";
 import { Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 import { FEATURE_MOCKS } from "@or/components/landing/feature-mocks";
@@ -102,12 +103,12 @@ function Hero() {
           <ul className="mx-auto mt-9 flex max-w-[760px] flex-wrap justify-center gap-2.5">
             {FEATURES.map((f) => (
               <li key={f.id}>
-                <a
+                <Link
                   href={featureHref(f.id)}
                   className="inline-flex h-10 items-center rounded-full border border-border bg-surface/80 px-4 text-[13px] font-medium hover:border-accent hover:text-accent-text"
                 >
                   {f.title}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -161,12 +162,12 @@ export default function FeaturesPage() {
                   </h2>
                   <p className="mt-4 max-w-[46ch] text-[16px] leading-7 text-muted">{f.subtitle}</p>
                   {f.href ? (
-                    <a
+                    <Link
                       href={f.href}
                       className="mt-5 inline-flex h-11 items-center rounded-full bg-accent px-5 text-[14px] font-semibold text-on-accent hover:bg-accent-hover"
                     >
                       See the Agent MCP page
-                    </a>
+                    </Link>
                   ) : null}
                 </Reveal>
                 <Reveal

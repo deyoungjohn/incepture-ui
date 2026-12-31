@@ -113,13 +113,6 @@ export function LiveOnchainStats() {
               className="text-fg underline decoration-line underline-offset-2 hover:text-accent-text"
             >
               /stats
-            </Link>{" "}
-            and{" "}
-            <Link
-              href="/stats.json"
-              className="text-fg underline decoration-line underline-offset-2 hover:text-accent-text"
-            >
-              /stats.json
             </Link>
             .
           </p>

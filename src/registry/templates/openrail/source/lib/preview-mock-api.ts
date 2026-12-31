@@ -289,6 +289,30 @@ function demoPaySession(body: BodyInit | null | undefined): PaySession {
   };
 }
 
+/** A checkout that stays open for as long as the page does. */
+const CHECKOUT_EXPIRES_AT = new Date(Date.now() + 45 * 60 * 1000).toISOString();
+
+const demoCheckout = (id: string) => ({
+  ...DEMO_PAY_CLAIM,
+  id,
+  token_id: id,
+  claim_account: `${id}.openrail.near`,
+  merchant: "belmonte-demo.near",
+  merchant_name: "Belmonte Apparels",
+  order_ref: "#1042",
+  amount_usd: "40.50",
+  amount_due: "40500000",
+  outstanding: "40500000",
+  paid_total: "0",
+  surplus: "0",
+  status: "pending",
+  expires_at: CHECKOUT_EXPIRES_AT,
+  return_url: null,
+  server_time: new Date().toISOString(),
+  sessions: [],
+  routes: DEMO_ROUTES,
+});
+
 export function mockOpenrailFetch(input: string, init?: RequestInit): Promise<Response> {
   const method = (init?.method ?? "GET").toUpperCase();
   let path = "/";
@@ -445,6 +469,9 @@ export function mockOpenrailFetch(input: string, init?: RequestInit): Promise<Re
         ],
       }),
     );
+  }
+  if (path.startsWith("/v1/public/checkouts/")) {
+    return Promise.resolve(json(200, demoCheckout(decodeURIComponent(path.split("/")[4] ?? ""))));
   }
   if (path.startsWith("/v1/pay/")) {
     if (path.includes("/claims/")) {

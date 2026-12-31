@@ -100,7 +100,7 @@ export function LandingNav({ extra }: { extra?: React.ReactNode } = {}) {
                   <ul className="rounded-2xl border border-border bg-surface p-2">
                     {m.items.map((it) => (
                       <li key={it.label}>
-                        <a
+                        <Link
                           href={it.href}
                           {...(it.external ? { target: "_blank", rel: "noreferrer" } : {})}
                           className="flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-surface-2"
@@ -115,19 +115,19 @@ export function LandingNav({ extra }: { extra?: React.ReactNode } = {}) {
                           {it.external ? (
                             <ArrowUpRight aria-hidden size={14} className="mt-1 text-muted" />
                           ) : null}
-                        </a>
+                        </Link>
                       </li>
                     ))}
                     {m.overview ? (
                       <li className="mt-1 border-t border-border pt-1">
-                        <a
+                        <Link
                           href={m.overview.href}
                           onClick={() => setOpen(null)}
                           className="flex items-center justify-between rounded-xl px-3 py-2.5 text-[14px] font-semibold text-accent-text hover:bg-surface-2"
                         >
                           {m.overview.label}
                           <ArrowUpRight aria-hidden size={14} className="rotate-45" />
-                        </a>
+                        </Link>
                       </li>
                     ) : null}
                   </ul>
@@ -175,13 +175,13 @@ export function LandingNav({ extra }: { extra?: React.ReactNode } = {}) {
               <div key={m.label} className="mb-3">
                 <p className="caption mb-1 font-semibold">
                   {m.overview ? (
-                    <a
+                    <Link
                       href={m.overview.href}
                       onClick={() => setMobile(false)}
                       className="hover:underline"
                     >
                       {m.label}
-                    </a>
+                    </Link>
                   ) : (
                     m.label
                   )}
@@ -189,14 +189,14 @@ export function LandingNav({ extra }: { extra?: React.ReactNode } = {}) {
                 <ul className="grid grid-cols-2 gap-1">
                   {m.items.map((it) => (
                     <li key={it.label}>
-                      <a
+                      <Link
                         href={it.href}
                         {...(it.external ? { target: "_blank", rel: "noreferrer" } : {})}
                         onClick={() => setMobile(false)}
                         className="block rounded-lg px-2 py-2 text-[14px] hover:bg-surface-2"
                       >
                         {it.label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

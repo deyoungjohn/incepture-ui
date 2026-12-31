@@ -578,6 +578,95 @@ export const REGISTRY_ITEMS: RegistryItemMeta[] = [
     ],
   },
   {
+    slug: "plumb-agentic",
+    index: "07",
+    title: "Plumb Agentic Program Template",
+    categorySlug: "templates",
+    category: "Templates",
+    runtime: "client",
+    summary:
+      "Agent platform landing page on graphite #282828 (dark) or limestone #EFECE6 (light), ruled with fine vertical lines and one blue, #3F77E8. Weights slide along the rules, a full product window sits under a 104px headline, and square-cut monospace labels introduce line-art steps, four product panels, a striped lens and scan-line readouts. Closes with a role-by-role index and a ruled call to action.",
+    keywords: [
+      "template",
+      "ai",
+      "agents",
+      "program-management",
+      "enterprise",
+      "saas",
+      "industrial",
+      "grid",
+      "light",
+      "dark",
+      "responsive",
+    ],
+    dependencies: ["lucide-react"],
+    designSystem: {
+      aesthetic:
+        "Square-cornered industrial layout on graphite #282828 or limestone #EFECE6, built from 1px vertical rules about 11px apart, with punched-hole dots, scan-line numerals and a single signal blue.",
+      themeMode: "dual",
+      fonts: [
+        {
+          role: "Display / UI Sans",
+          family: "Instrument Sans",
+          weights: "400, 500, 550, 600, 700",
+          usage: "Tight-tracked (-0.04em) headlines up to 134px, body copy, and product screens.",
+        },
+        {
+          role: "Monospace",
+          family: "Kode Mono",
+          weights: "400, 500, 700",
+          usage: "Uppercase eyebrows, captions, status labels, and scan-line readouts.",
+        },
+      ],
+      colors: [
+        { name: "Signal Blue", value: "#3F77E8", usage: "Primary actions, sliding weights, and the result panel" },
+        { name: "Graphite (Dark)", value: "#282828", usage: "Primary dark canvas" },
+        { name: "Limestone (Light)", value: "#EFECE6", usage: "Primary light canvas" },
+        { name: "Raised Band", value: "#303030", usage: "How it works and core features sections in dark mode" },
+        { name: "Pit", value: "#1F1F1F", usage: "Closing call to action in dark mode" },
+        { name: "Bone", value: "#DCD6CA", usage: "Line-art icons and the lens mark" },
+      ],
+      radii: [
+        { token: "control", value: "0px" },
+        { token: "card", value: "0px" },
+        { token: "pill", value: "9999px" },
+      ],
+      edgeCasesHandled: [
+        "Full dual-mode light (limestone) and dark (graphite) theme toggle via rectangle View Transition",
+        "Sized by container queries, and product screens scale to fit any width",
+        "One control pauses all page motion; reduced motion shows every section still and complete",
+        "Collapsible menu and a swipe-friendly logo row on small screens",
+      ],
+    },
+    templatePages: [
+      {
+        subpath: "",
+        label: "Landing Page",
+        description: "Complete 11-section responsive agent platform landing page in Light & Dark Mode.",
+      },
+    ],
+    files: [
+      {
+        srcRelativePath: "registry/templates/plumb-agentic/install-page.tsx",
+        targetPath: "app/plumb-agentic/page.tsx",
+        label: "install-page.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/plumb-agentic/landing-page.tsx",
+        targetPath: "components/incepture/templates/plumb-agentic/landing-page.tsx",
+        label: "landing-page.tsx",
+        type: "registry:page",
+      },
+      {
+        srcRelativePath: "registry/templates/plumb-agentic/tokens.css",
+        targetPath: "components/incepture/templates/plumb-agentic/tokens.css",
+        label: "tokens.css",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
     slug: "skyline-saas",
     index: "01",
     title: "Skyline Cloud SaaS Template",

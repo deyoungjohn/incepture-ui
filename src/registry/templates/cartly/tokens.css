@@ -24,6 +24,8 @@
   --font-dm-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-figtree: "Figtree", ui-sans-serif, system-ui, sans-serif;
 
+  --line: rgb(22 21 19 / 0.11);
+  --line-strong: rgb(22 21 19 / 0.22);
   --bg: #fcfbfa;
   --surface: #ffffff;
   --surface-2: #f5f2ee;
@@ -87,11 +89,15 @@
   --ring: var(--accent);
 }
 
-:root.dark:not([data-theme="light"]):has(.ct-root:not([data-embedded])),
-:root[data-theme="dark"]:has(.ct-root:not([data-embedded])),
+/* Dark unless the page asks for light. A production build merges the light rule above into :is(), which outranks a single
+ * attribute, so the last two selectors repeat theirs to stay ahead of it. */
+:root:not([data-theme="light"]):has(.ct-root:not([data-embedded])),
+:root:not([data-theme="light"]) .ct-root,
 .dark:not([data-theme="light"]) .ct-root,
-[data-theme="dark"] .ct-root,
-.ct-root[data-theme="dark"] {
+[data-theme="dark"][data-theme] .ct-root,
+.ct-root.ct-root[data-theme="dark"] {
+  --line: rgb(255 255 255 / 0.11);
+  --line-strong: rgb(255 255 255 / 0.24);
   --bg: #121110;
   --surface: #1c1917;
   --surface-2: #262320;

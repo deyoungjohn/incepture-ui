@@ -300,12 +300,18 @@ export function CartlyRealPreview({ subpath }: { subpath: string[] }) {
   const router = useRouter();
   const [activeSubpath, setActiveSubpath] = useState<string[]>(subpath);
 
-  // 1) Sync data-theme="dark" on <html> when host uses .dark class so Cartly's Dark Mode activates immediately.
+  // 1) Dark by default, as tokens.css is, unless the visitor chose light before.
   useEffect(() => {
     const html = document.documentElement;
-    if (!html.dataset.theme) {
-      html.dataset.theme = html.classList.contains("dark") ? "dark" : "light";
+    if (html.dataset.theme) return;
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem("cartly-theme");
+    } catch {
+      // ignore storage errors
     }
+    html.dataset.theme = stored === "light" ? "light" : "dark";
+    html.classList.toggle("dark", stored !== "light");
   }, []);
 
   // 2) Intercept Cartly relative /api/* fetches BEFORE child effects fire (zero 404 HTML errors).
@@ -328,12 +334,16 @@ export function CartlyRealPreview({ subpath }: { subpath: string[] }) {
     };
   }
   useEffect(() => {
-    const w = window as unknown as { __ctOrigFetch?: typeof window.fetch };
+    const w = window as unknown as { __ctOrigFetch?: typeof window.fetch; __ctMounts?: number };
+    w.__ctMounts = (w.__ctMounts ?? 0) + 1;
     return () => {
-      if (w.__ctOrigFetch) {
+      w.__ctMounts = (w.__ctMounts ?? 1) - 1;
+      // In development React unmounts and remounts at once, so wait to see whether the page is really gone.
+      setTimeout(() => {
+        if (w.__ctMounts || !w.__ctOrigFetch) return;
         window.fetch = w.__ctOrigFetch;
         delete w.__ctOrigFetch;
-      }
+      });
     };
   }, []);
 

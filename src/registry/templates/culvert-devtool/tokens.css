@@ -38,11 +38,13 @@
   --cv-code-string: #15803d;
 }
 
-:root.dark:not([data-theme="light"]):has(.cv-root:not([data-embedded])),
-:root[data-theme="dark"]:has(.cv-root:not([data-embedded])),
+/* Dark unless the page asks for light. A production build merges the light rule above into :is(), which outranks a single
+ * attribute, so the last two selectors repeat theirs to stay ahead of it. */
+:root:not([data-theme="light"]):has(.cv-root:not([data-embedded])),
+:root:not([data-theme="light"]) .cv-root,
 .dark:not([data-theme="light"]) .cv-root,
-[data-theme="dark"] .cv-root,
-.cv-root[data-theme="dark"] {
+[data-theme="dark"][data-theme] .cv-root,
+.cv-root.cv-root[data-theme="dark"] {
   --cv-canvas: #0c0a0a;
   --cv-line: #292728;
   --cv-panel: #1c1a18;

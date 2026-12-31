@@ -11,6 +11,7 @@ import { CartlyRealPreview } from "./cartly/cartly-preview";
 import { TemperRealPreview } from "./temper/temper-preview";
 import { SignalStudioLanding } from "./signal-studio/landing-page";
 import { CulvertLanding } from "./culvert-devtool/landing-page";
+import { PlumbLanding } from "./plumb-agentic/landing-page";
 
 function renderTemplatePage(slug: string, subpath: string[]) {
   if (slug === "skyline-saas") {
@@ -39,6 +40,10 @@ function renderTemplatePage(slug: string, subpath: string[]) {
 
   if (slug === "culvert-devtool") {
     return <CulvertLanding />;
+  }
+
+  if (slug === "plumb-agentic") {
+    return <PlumbLanding />;
   }
 
   return (

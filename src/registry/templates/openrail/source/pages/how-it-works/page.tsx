@@ -4,6 +4,7 @@ import Link from "@or/lib/preview-next-link";
 import { LandingNav } from "@or/components/landing/nav";
 import { Reveal } from "@or/components/motion/reveal";
 import { LandingFooter } from "@or/components/landing/sections";
+import { isPublicFile, publicFileProps } from "@or/lib/public-files";
 import { CHECK, INTRO, LINKS, STEPS } from "@or/lib/how-it-works";
 
 
@@ -21,7 +22,7 @@ export default function HowItWorksPage() {
         <p className="mt-5 text-[17px] leading-7 text-muted">{INTRO}</p>
         <p className="mt-4 inline-flex flex-wrap items-center gap-1.5 text-[14px] text-muted">
           <FileText aria-hidden size={15} /> For agents and language models, the same page is at{" "}
-          <a href="/how-it-works.md" className="font-mono text-accent-text hover:underline">
+          <a {...publicFileProps("/how-it-works.md")} className="font-mono text-accent-text hover:underline">
             /how-it-works.md
           </a>
         </p>
@@ -45,7 +46,7 @@ export default function HowItWorksPage() {
                       </li>
                     ))}
                   </ul>
-                  <a
+                  <Link
                     href={s.more.href}
                     {...(s.more.href.startsWith("http")
                       ? { target: "_blank", rel: "noreferrer" }
@@ -53,7 +54,7 @@ export default function HowItWorksPage() {
                     className="mt-4 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-accent-text hover:underline"
                   >
                     Read more: {s.more.label} <ArrowUpRight aria-hidden size={15} />
-                  </a>
+                  </Link>
                 </article>
               </Reveal>
             </li>
@@ -81,16 +82,18 @@ export default function HowItWorksPage() {
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {LINKS.map(([label, href]) => {
               const external = href.startsWith("http");
+              const file = isPublicFile(href);
+              const Anchor = file ? "a" : Link;
               return (
                 <li key={href}>
-                  <a
-                    href={href}
+                  <Anchor
+                    {...(file ? publicFileProps(href) : { href })}
                     {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
                     className="flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-4 py-3 text-[15px] font-medium hover:bg-surface-2"
                   >
                     {label}
                     <ArrowUpRight aria-hidden size={15} className="shrink-0 text-muted" />
-                  </a>
+                  </Anchor>
                 </li>
               );
             })}

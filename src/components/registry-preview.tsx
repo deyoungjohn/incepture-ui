@@ -5,6 +5,7 @@ import { CartlyEmbeddedPreview } from "@/registry/templates/cartly/cartly-previe
 import { TemperEmbeddedPreview } from "@/registry/templates/temper/temper-preview";
 import { SignalStudioLanding } from "@/registry/templates/signal-studio/landing-page";
 import { CulvertLanding } from "@/registry/templates/culvert-devtool/landing-page";
+import { PlumbLanding } from "@/registry/templates/plumb-agentic/landing-page";
 import { ObsidianCryptoLanding } from "@/registry/templates/obsidian-crypto/landing-page";
 import { SkylineSaasLanding } from "@/registry/templates/skyline-saas/landing-page";
 import { SupportAlwaysOnCta } from "@/registry/support-always-on-cta";
@@ -50,6 +51,8 @@ export function RegistryPreview({
       return <SignalStudioLanding embedded />;
     case "culvert-devtool":
       return <CulvertLanding embedded />;
+    case "plumb-agentic":
+      return <PlumbLanding embedded />;
     case "obsidian-crypto":
       return <ObsidianCryptoLanding />;
     case "skyline-saas":
